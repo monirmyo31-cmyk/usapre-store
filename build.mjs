@@ -206,7 +206,7 @@ const product = t => `
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
 <section class="band"><div class="wrap"><h2>More tools on the wall</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
-<script src="video.js?v=2" defer></script>`;
+<script src="video.js?v=3" defer></script>`;
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
 <p>Last updated: December 20, 2026</p>

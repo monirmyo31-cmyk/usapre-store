@@ -3,7 +3,7 @@
 (() => {
   const v = document.querySelector('.film video'); if (!v) return;
   const b = document.querySelector('.playbtn'), m = document.querySelector('.vmsg'), s = v.querySelector('source');
-  const url = s.src, MAX = 8, QUIET = 7000;
+  const url = s.src, small = url.replace('.mp4', '-s.mp4'), MAX = 8, QUIET = 5000, SLOW = 80; // SLOW: KB a second
   let state = 'idle', wanted = false, pct = 0, file = null, step = 0, codes = [], guard;
   const say = t => { if (m.textContent !== t) m.textContent = t; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -29,26 +29,32 @@
 
   const download = async () => {
     state = 'loading'; pct = 0;
-    let parts = [], got = 0, total = 0, why = '';
+    let parts = [], got = 0, total = 0, why = '', from = url;
     for (let n = 0; n < MAX; n++) {
-      const stop = new AbortController();
+      const stop = new AbortController(), t0 = Date.now(), g0 = got;
+      let crawl = false;
       let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), QUIET); };
       try {
         alive();
-        const r = await fetch(url, { signal: stop.signal, headers: got ? { Range: 'bytes=' + got + '-' } : {} });
+        const r = await fetch(from, { signal: stop.signal, credentials: n % 2 ? 'omit' : 'same-origin', headers: got ? { Range: 'bytes=' + got + '-' } : {} });
         if (!r.ok) throw new Error('error ' + r.status);
         if (r.status !== 206) { parts = []; got = 0; total = +r.headers.get('content-length') || 0; }
         const read = r.body.getReader();
         for (;;) {
           const { done, value } = await read.read(); if (done) break;
           alive(); parts.push(value); got += value.length;
+          const ms = Date.now() - t0, pace = (got - g0) / ms;
+          // Some connections crawl. Drop it and take the small version over a new one.
+          if (from === url && ms > 2000 && pace < SLOW && (total - got) / pace > 4000) { crawl = true; stop.abort(); throw new Error('crawl'); }
           if (total) { pct = Math.min(99, Math.floor(got / total * 100)); if (wanted) say('Loading the video... ' + pct + '%'); }
         }
         if (total && got < total) throw new Error('cut off');
         clearTimeout(timer);
         return ready(new Blob(parts, { type: 'video/mp4' }));
       } catch (e) {
-        clearTimeout(timer); why = e.name === 'AbortError' ? 'too slow' : /^error|cut/.test(e.message) ? e.message : 'no connection';
+        clearTimeout(timer);
+        if (from === url && (crawl || n > 0 || e.name === 'AbortError')) { from = small; parts = []; got = total = 0; if (crawl) continue; }
+        why = e.name === 'AbortError' ? 'too slow' : /^error|cut/.test(e.message) ? e.message : 'no connection';
         if (total && got >= total) { parts = []; got = 0; }
         await wait(400 * (n + 1));
       }
