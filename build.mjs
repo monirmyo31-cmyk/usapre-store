@@ -25,7 +25,7 @@ const art = {
 const tools = [
   { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', who: 'For trades, repair shops and local service businesses',
     short: 'Answers the calls you miss, takes the message and books the visit.',
-    lead: "When you can't pick up, an AI assistant answers for your business, helps the caller and passes you the details.",
+    lead: "When you can't pick up, an assistant answers for your business, helps the caller and passes you the details.",
     status: 'Set up with you, one business at a time. You keep your own number.', cta: 'Get it set up', job: "I miss calls while I'm working",
     feats: [['Answers missed calls', 'Callers reach an assistant that knows your services, hours and service area.'],
       ['Takes real messages', 'Name, number and what they need. Urgent jobs are flagged first.'],
@@ -35,15 +35,15 @@ const tools = [
     demo: `<div class="card"><i>Urgent</i><b>Dana, (216) 555-0142</b><p>Walk-in cooler is warm and stock is at risk. Asked for someone today.</p><div class="chips"><span>Call back</span><span>Read the call</span></div></div><div class="card"><b>Visit request, Tuesday 10:00 AM</b><p>Ice machine not filling. New customer, address saved.</p><div class="chips"><span class="on">Confirm</span><span>Cancel</span></div></div>`,
     facts: ['$79 a month includes 200 minutes of answered calls. Extra minutes are 35 cents each.', 'Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
   { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', who: 'For insurance agents and agencies',
-    short: 'Books callers onto your calendar and lines up your leads so you can talk.',
-    lead: 'An AI assistant answers people who call you and books a time to talk. When you call your leads, the dialer does the dialing and you do the talking.',
+    short: 'Dials your leads for you and shows who it is while it rings.',
+    lead: 'It calls your leads one after another and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.',
     status: 'Early access: set up with you and tested together before you use it on real calls.', cta: 'Ask for early access', job: 'I spend my day dialing instead of talking',
-    feats: [['Answers and books', 'People who call in pick a day and time with you, and you get a short summary.'],
-      ['Power dialer', 'It dials your list one lead at a time. When a person answers, they are talking to you.'],
+    feats: [['Power dialer', 'It dials your list one lead at a time. When a person answers, they are talking to you.'],
       ['Lead card on every call', 'Name, state, notes and their local time, on screen while it rings.'],
       ['One-tap results', 'Appointment set, call back, not interested. Then the next lead dials. Export the list to Excel any time.'],
-      ['Do-not-call list', 'People who ask not to be called go on the list and are skipped.']],
-    demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Asked for a call after lunch.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
+      ['Do-not-call list', 'People who ask not to be called go on the list and are skipped.'],
+      ['Books call-backs', 'When a lead calls you back, they pick a day and time, and you get a short summary.']],
+    demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Clicked a benefits card on Facebook.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
     facts: ['With the power dialer, you talk to your leads yourself.', '$99 a month is for one agent. Phone service charges are separate and paid by you, on an account we set up together.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
   { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', who: 'For car dealerships',
     short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles, and the ad is ready to post.",
@@ -129,14 +129,14 @@ const pack = t => `<li class="pack t-${t.id}"><div class="top"><h3><a href="${pa
 
 const shows = [
   { id: 'voicemail', tab: 'A missed call', title: 'A missed call becomes a booked visit', head: 'Incoming call, 6:42 PM',
-    steps: [['them', 'Hi, our walk-in cooler stopped getting cold.'], ['us', "Sorry about that. I'm the AI assistant for the shop. Is there food at risk right now?"], ['them', 'Yes, we open at eleven tomorrow.'], ['us', 'I can request 8:00 AM tomorrow. What name and address should I put down?']],
+    steps: [['them', 'Hi, our walk-in cooler stopped getting cold.'], ['us', "Sorry about that. I'm the assistant for the shop. Is there food at risk right now?"], ['them', 'Yes, we open at eleven tomorrow.'], ['us', 'I can request 8:00 AM tomorrow. What name and address should I put down?']],
     out: ['Visit request', 'Tomorrow, 8:00 AM', 'Walk-in cooler not cooling. Food at risk.', 'Waiting for you to confirm'] },
   { id: 'monster', tab: 'A car to list', title: 'One line becomes a finished ad', head: 'New car',
     steps: [['them', '2023 Accord EX-L hybrid, 32k miles, white, black leather'], ['us', 'Found it: 2023 Honda Accord EX-L Hybrid.'], ['us', 'Filled in the engine, drive, interior and features.'], ['them', 'Price it at $27,500']],
     out: ['Ad ready', '2023 Honda Accord EX-L Hybrid', '32,000 miles. White, black leather. $27,500.', 'Copy for Facebook or Craigslist'] },
-  { id: 'setter', tab: 'A caller to book', title: 'A caller becomes an appointment', head: 'Incoming call, 12:15 PM',
-    steps: [['us', "Hi, I'm the AI assistant. How can I help?"], ['them', 'I got a card in the mail about benefits.'], ['us', 'I can set a time for an agent to call you. What day works?'], ['them', 'Thursday, after three.']],
-    out: ['Appointment set', 'Thursday, 3:30 PM', 'Asked about the benefits card.', 'Added to your calendar'] },
+  { id: 'setter', tab: 'Leads to call', title: 'Your leads, dialed for you', head: 'Robert, Ohio. Picked up.',
+    steps: [['them', 'Hello?'], ['us', "Hi Robert, it's Chris. You clicked a card on Facebook about benefits."], ['them', 'Yes, I did.'], ['us', 'What day is good to go over it?'], ['them', 'Thursday, after three.']],
+    out: ['Appointment set', 'Thursday, 3:30 PM', 'Clicked a benefits card on Facebook.', 'Saved. The next lead is dialing.'] },
 ];
 const show = (s, i) => `<div class="show t-${s.id}" id="show${i}" role="tabpanel" aria-labelledby="tab${i}"${i ? ' hidden' : ''}><div class="phone"><p class="cap">${s.head}</p>${s.steps.map(([w, x]) => `<p class="say ${w}">${x}</p>`).join('')}</div><div class="result"><h3>${s.title}</h3><div class="ticket"><span>${s.out[0]}</span><b>${s.out[1]}</b><p>${s.out[2]}</p><em>${s.out[3]}</em></div><div class="acts"><a class="btn" href="${pageHref(tools.find(t => t.id === s.id))}">See ${tools.find(t => t.id === s.id).name}</a><button class="btn alt replay" type="button">Play it again</button></div></div></div>`;
 const watch = `<section class="band watch" id="watch"><div class="wrap"><div class="wtop"><h2>Watch them work</h2><div class="tabs" role="tablist" aria-label="Examples">${shows.map((s, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="show${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${s.tab}</button>`).join('')}</div></div>${shows.map(show).join('')}<p class="made">Examples with made-up details.</p></div></section>`;
@@ -199,7 +199,7 @@ const product = t => `
 <div class="info"><h1>${t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts">${t.id === 'monster' ? `<a class="btn" href="${href(t)}">Just me</a><a class="btn" href="index.html?tool=monster&amp;plan=team#counter">Whole dealership</a>` : `<a class="btn" href="${href(t)}">${t.cta}</a>`}${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
-<video controls playsinline preload="none" width="1920" height="1080" poster="video/${t.id}.jpg" aria-label="${t.name} example video"><source src="video/${t.id}.mp4" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt" srclang="en" label="English"></video>
+<video controls playsinline preload="auto" width="1280" height="720" poster="video/${t.id}.jpg?v=2" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=2" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=2" srclang="en" label="English"></video>
 <p>Example with made-up details. The voices are AI.</p></div></section>
 <section class="band" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
@@ -208,7 +208,7 @@ const product = t => `
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
 <p>Last updated: December 20, 2026</p>
-<p>USA Preservation LLC sells software tools for businesses, including an AI phone assistant that answers missed calls for local businesses.</p>
+<p>USA Preservation LLC sells software tools for businesses, including a phone assistant that uses AI to answer missed calls for local businesses.</p>
 <h2>What we collect</h2><p>When you call a business that uses our service, we collect your phone number, what you tell the assistant (such as your name, address and the reason for your call), and a text transcript of the call.</p>
 <h2>How we use it</h2><p>We use this information only to pass your message or booking request to the business you called, and to send that business a text message about your call.</p>
 <h2>Text messages</h2><p>Text messages are sent only to the business owner about calls to their business. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
