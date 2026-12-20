@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for price"
   voicemail: ['$79', '/month', '+ $399 one-time setup'],
-  setter: ['$99', '/month per agent', '+ $199 one-time setup'],
+  setter: ['$99', '/month per agent', '+ $499 one-time setup'],
   monster: ['$99', '/month', 'All your staff included. No setup fee.'],
   callready: ['$9', '', 'Pay once'],
 };
