@@ -26,7 +26,7 @@ const tools = [
   { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', who: 'For trades, repair shops and local service businesses',
     short: 'Answers the calls you miss, takes the message and books the visit.',
     lead: "When you can't pick up, an assistant answers for your business, helps the caller and passes you the details.",
-    status: 'Set up with you, one business at a time. You keep your own number.', cta: 'Get it set up', job: "I miss calls while I'm working",
+    status: 'Pay online now. Then we set it up with you, one business at a time. You keep your own number.', cta: 'Buy now', buy: 'https://buy.stripe.com/bJefZj1zla08eQKaMTbII00', job: "I miss calls while I'm working",
     feats: [['Answers missed calls', 'Callers reach an assistant that knows your services, hours and service area.'],
       ['Takes real messages', 'Name, number and what they need. Urgent jobs are flagged first.'],
       ['Books visits', 'It offers your open times and saves the visit as a request for you to confirm.'],
@@ -151,7 +151,7 @@ ${watch}
 <ul class="jobs">${tools.map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}<span>${t.name}</span></a></li>`).join('')}</ul></div></section>
 <section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
 <div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
-<div><h3>Have it set up for you</h3><p>Voicemail Assistant, Appointment Setter, Marketplace Car Lister</p><ol><li>Tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
+<div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Appointment Setter, Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
 <div><h3>Tell us what you want</h3><p>Website Builder, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
 </div></div></section>
 <section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
