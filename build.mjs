@@ -199,7 +199,7 @@ const product = t => `
 <div class="info"><h1>${t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts">${t.id === 'monster' ? `<a class="btn" href="${href(t)}">Just me</a><a class="btn" href="index.html?tool=monster&amp;plan=team#counter">Whole dealership</a>` : `<a class="btn" href="${href(t)}">${t.cta}</a>`}${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
-<video controls playsinline preload="auto" width="1280" height="720" poster="video/${t.id}.jpg?v=2" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=2" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=2" srclang="en" label="English"></video>
+<video controls playsinline preload="auto" width="1280" height="720" poster="video/${t.id}.jpg?v=3" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=3" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=3" srclang="en" label="English"></video>
 <p>Example with made-up details. The voices are AI.</p></div></section>
 <section class="band" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
