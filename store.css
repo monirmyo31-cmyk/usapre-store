@@ -163,3 +163,12 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}legend{fo
 .film{background:var(--mist)}.film .wrap{width:min(1080px,100% - 40px)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:26px;border-radius:14px;background:var(--ink);box-shadow:6px 12px 0 rgba(16,25,43,.18)}
 .film p{margin-top:24px;color:var(--mute);font-size:.95rem}
+
+.screen{position:relative}
+.playbtn{font:inherit;position:absolute;inset:0;width:100%;border:0;border-radius:14px;background:rgba(16,25,43,.28);cursor:pointer;display:grid;place-items:center;padding:0}
+.playbtn[hidden]{display:none}
+.playbtn span{background:#ffe14a;color:#10192b;font-weight:800;font-size:1.15rem;line-height:1;padding:18px 26px;border-radius:12px}
+.playbtn span::before{content:"";display:inline-block;border-left:15px solid #10192b;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-right:12px;vertical-align:-3px}
+.playbtn:focus-visible{outline:4px solid #ffe14a;outline-offset:3px}
+.film .vmsg{margin-top:22px;color:var(--ink);font-weight:700}.film .vmsg:empty{display:none}
+.film .vlink a{color:var(--ink);display:inline-block;padding:10px 0}
