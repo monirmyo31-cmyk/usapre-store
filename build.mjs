@@ -4,7 +4,10 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'hello@usapre.com';   // where "Get it set up" requests go
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for price"
-  voicemail: '', setter: '', monster: '', callready: '$9',
+  voicemail: ['$79', '/month', '+ $199 one-time setup'],
+  setter: ['$99', '/month per agent', '+ $199 one-time setup'],
+  monster: ['$99', '/month', 'All your staff included. No setup fee.'],
+  callready: ['$9', '', 'Pay once'],
 };
 
 const shadow = (y, r = 84) => `<ellipse cx="120" cy="${y}" rx="${r}" ry="8" fill="#b9c9e0"/>`;
@@ -28,7 +31,7 @@ const tools = [
       ['Knows your regulars', 'Import your contacts and known callers are greeted by name.'],
       ['Lets you practice first', 'Talk to your own assistant in the app and hear how it handles a customer.']],
     demo: `<div class="card"><i>Urgent</i><b>Dana, (216) 555-0142</b><p>Walk-in cooler is warm and stock is at risk. Asked for someone today.</p><div class="chips"><span>Call back</span><span>Read the call</span></div></div><div class="card"><b>Visit request, Tuesday 10:00 AM</b><p>Ice machine not filling. New customer, address saved.</p><div class="chips"><span class="on">Confirm</span><span>Cancel</span></div></div>`,
-    facts: ['Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
+    facts: ['$79 a month includes 200 minutes of answered calls. Extra minutes are 35 cents each.', 'Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
   { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', who: 'For insurance agents and agencies',
     short: 'Books callers onto your calendar and lines up your leads so you can talk.',
     lead: 'An AI assistant answers people who call you and books a time to talk. When you call your leads, the dialer does the dialing and you do the talking.',
@@ -39,7 +42,7 @@ const tools = [
       ['One-tap results', 'Appointment set, call back, not interested. Then the next lead dials. Export the list to Excel any time.'],
       ['Do-not-call list', 'People who ask not to be called go on the list and are skipped.']],
     demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Asked for a call after lunch.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
-    facts: ['With the power dialer, you talk to your leads yourself.', 'Calling needs a phone service account, which we set up together.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
+    facts: ['With the power dialer, you talk to your leads yourself.', '$99 a month is for one agent. Phone service charges are separate and paid by you, on an account we set up together.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
   { id: 'monster', name: 'Upload Monster', page: 'upload-monster', who: 'For car dealerships',
     short: "Snap the car, type the miles, and get an ad that's ready to post.",
     lead: "Take photos, add the mileage, and it fills in the car's details, suggests a price and writes the ad.",
@@ -50,7 +53,7 @@ const tools = [
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ["It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading runs on your own AI account key, usually about 5 to 10 cents a car. Setup covers how to get one.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+    facts: ['$99 a month covers one dealership and everyone who works there.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading runs on your own AI account key, usually about 5 to 10 cents a car. Setup covers how to get one.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
   { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, who: 'For businesses and creators who post video',
     short: 'Being built: upload your videos and get them back edited, captioned and ready to post.',
     lead: 'You film it and upload it. The tool is being built to handle the editing, captions and subtitles.',
@@ -74,7 +77,7 @@ const tools = [
     facts: ['On a computer it is one file that opens in Google Chrome. On a phone it is a private link you add to your home screen.', 'Speaking needs Chrome with internet, and Chrome may send your audio to Google to turn it into text. You can type instead.', "Feedback covers what you said. It doesn't grade your accent or grammar.", 'The recorded voices are AI-generated.', 'It is practice, not a certificate or a job promise.'] },
 ];
 
-const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : `<span class="price">${PRICE[t.id] ? `<b>${PRICE[t.id]}</b>` : 'Ask for price'}</span>`;
+const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span><span class="fee">${PRICE[t.id][2]}</span></div>` : '<span class="price">Ask for price</span>';
 const href = t => t.buy || `index.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
@@ -90,7 +93,7 @@ const shell = (title, desc, path, main) => `<!DOCTYPE html>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=2">
+<link rel="stylesheet" href="store.css?v=3">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
@@ -128,7 +131,7 @@ ${watch}
 <div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
 <div><h3>Have it set up for you</h3><p>Voicemail Assistant, Appointment Setter, Upload Monster</p><ol><li>Tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
 </div></div></section>
-<section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us which tool you want and a little about your business. We'll reply with the price and what setup looks like.</p></div>
+<section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us which tool you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
 <label for="who">Your name<input id="who" autocomplete="name" required></label>
 <label for="biz">Your business<input id="biz" autocomplete="organization"></label>
