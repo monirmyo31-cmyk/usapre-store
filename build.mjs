@@ -115,7 +115,7 @@ const shell = (title, desc, path, main) => `<!DOCTYPE html>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=10">
+<link rel="stylesheet" href="store.css?v=11">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
@@ -196,8 +196,11 @@ if(eyes&&!still)addEventListener('pointermove',e=>{const r=eyes.ownerSVGElement.
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
 <div class="pack"><div class="top"><h3>${t.name}</h3><span>${t.who}</span></div><div class="bubble">${art[t.id]}</div></div>
-<div class="info"><h1>${t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts">${t.id === 'monster' ? `<a class="btn" href="${href(t)}">Just me</a><a class="btn" href="index.html?tool=monster&amp;plan=team#counter">Whole dealership</a>` : `<a class="btn" href="${href(t)}">${t.cta}</a>`}${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#inside">See how it works</a>'}</div><p class="stat">${t.status}</p></div>
+<div class="info"><h1>${t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts">${t.id === 'monster' ? `<a class="btn" href="${href(t)}">Just me</a><a class="btn" href="index.html?tool=monster&amp;plan=team#counter">Whole dealership</a>` : `<a class="btn" href="${href(t)}">${t.cta}</a>`}${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
 </div></section>
+<section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
+<video controls playsinline preload="none" width="1920" height="1080" poster="video/${t.id}.jpg" aria-label="${t.name} example video"><source src="video/${t.id}.mp4" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt" srclang="en" label="English"></video>
+<p>Example with made-up details. The voices are AI.</p></div></section>
 <section class="band" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
