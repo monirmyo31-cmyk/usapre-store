@@ -38,7 +38,7 @@
 <button class="btn" type="submit">Write my email</button><p id="note" role="status">This opens your email app with the message filled in. Nothing is sent until you press send.</p></form>
 </div></section>
 <script>{
-const to="hello@usapre.com",$=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('tool');
+const to="support@usapre.com",$=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('tool');
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
 $('ask').addEventListener('submit',e=>{
   e.preventDefault();

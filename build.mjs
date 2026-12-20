@@ -2,7 +2,7 @@
 // "node build.mjs --release" fails while the contact address is missing.
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const CONTACT_EMAIL = 'hello@usapre.com';   // where "Get it set up" requests go
+const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for price"
   voicemail: ['$79', '/month', '+ $199 one-time setup'],
   setter: ['$99', '/month per agent', '+ $199 one-time setup'],
