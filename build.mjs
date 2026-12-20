@@ -3,10 +3,10 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
-const PRICE = {             // shown on the yellow sticker; '' = "Ask for price"
+const PRICE = {             // shown on the yellow sticker; '' = "Ask for a price"
   voicemail: ['$79', '/month', '+ $399 one-time setup'],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
-  monster: ['$99', '/month', 'All your staff included. No setup fee.'],
+  monster: '',
   callready: ['$9', '', 'Pay once'],
 };
 
@@ -53,7 +53,7 @@ const tools = [
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ['$99 a month covers one dealership and everyone who works there.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+    facts: ['Plans for one salesperson or the whole dealership. No setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
   { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, who: 'For businesses and creators who post video',
     short: 'Being built: upload your videos and get them back edited, captioned and ready to post.',
     lead: 'You film it and upload it. The tool is being built to handle the editing, captions and subtitles.',
@@ -77,7 +77,7 @@ const tools = [
     facts: ['On a computer it is one file that opens in Google Chrome. On a phone it is a private link you add to your home screen.', 'Speaking needs Chrome with internet, and Chrome may send your audio to Google to turn it into text. You can type instead.', "Feedback covers what you said. It doesn't grade your accent or grammar.", 'The recorded voices are AI-generated.', 'It is practice, not a certificate or a job promise.'] },
 ];
 
-const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span><span class="fee">${PRICE[t.id][2]}</span></div>` : '<span class="price">Ask for price</span>';
+const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span><span class="fee">${PRICE[t.id][2]}</span></div>` : '<span class="price">Ask for a price</span>';
 const href = t => t.buy || `index.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
