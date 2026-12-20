@@ -43,8 +43,8 @@ const tools = [
       ['Do-not-call list', 'People who ask not to be called go on the list and are skipped.']],
     demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Asked for a call after lunch.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
     facts: ['With the power dialer, you talk to your leads yourself.', '$99 a month is for one agent. Phone service charges are separate and paid by you, on an account we set up together.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
-  { id: 'monster', name: 'Upload Monster', page: 'upload-monster', who: 'For car dealerships',
-    short: "Snap the car, type the miles, and get an ad that's ready to post.",
+  { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', who: 'For car dealerships',
+    short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles, and the ad is ready to post.",
     lead: "Take photos, add the mileage, and it fills in the car's details, suggests a price and writes the ad.",
     status: 'Works on iPhone, Android, Windows and Mac.', cta: 'Get it set up', job: 'Listing every car takes too long',
     feats: [['Reads the car from photos', 'Make, model, colors, features, and the VIN or mileage if a photo shows it.'],
@@ -129,7 +129,7 @@ ${watch}
 <ul class="jobs">${tools.map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}<span>${t.name}</span></a></li>`).join('')}</ul></div></section>
 <section class="band mist" id="buying"><div class="wrap"><h2>Two ways to buy</h2><div class="ways">
 <div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
-<div><h3>Have it set up for you</h3><p>Voicemail Assistant, Appointment Setter, Upload Monster</p><ol><li>Tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
+<div><h3>Have it set up for you</h3><p>Voicemail Assistant, Appointment Setter, Marketplace Car Lister</p><ol><li>Tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
 </div></div></section>
 <section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us which tool you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
@@ -184,6 +184,8 @@ mkdirSync('img', { recursive: true });
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
 writeFileSync('index.html', shell('USA Preservation | The tool store for your business', 'Tools that answer missed calls, book appointments and write car listings. Pick a tool and put it to work in your business.', '', home));
 for (const t of tools) writeFileSync(pageHref(t), shell(`${t.name} | USA Preservation`, t.short, pageHref(t), product(t)));
+// Old address of the car tool, kept so links already sent out still work.
+writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USA Preservation</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
 writeFileSync('privacy.html', shell('Privacy policy | USA Preservation', 'How USA Preservation handles information.', 'privacy.html', privacy));
 
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`)].filter(Boolean);
