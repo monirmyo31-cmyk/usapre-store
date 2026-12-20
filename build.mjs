@@ -6,7 +6,7 @@ const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests 
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for a price"
   voicemail: ['$79', '/month', '+ $399 one-time setup'],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
-  monster: '',
+  monster: ['$19.99', '/month per person', 'Whole dealership: 30% off. No setup fee.'],
   callready: ['$9', '', 'Pay once'],
 };
 
@@ -53,7 +53,7 @@ const tools = [
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ['Plans for one salesperson or the whole dealership. No setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+    facts: ['$19.99 a month covers one person. With 2 or more people, the dealership pays 30% less for each one. No setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
   { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, who: 'For businesses and creators who post video',
     short: 'Being built: upload your videos and get them back edited, captioned and ready to post.',
     lead: 'You film it and upload it. The tool is being built to handle the editing, captions and subtitles.',
@@ -93,7 +93,7 @@ const shell = (title, desc, path, main) => `<!DOCTYPE html>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=3">
+<link rel="stylesheet" href="store.css?v=5">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
@@ -139,7 +139,8 @@ ${watch}
 <button class="btn" type="submit">Write my email</button><p id="note" role="status">This opens your email app with the message filled in. Nothing is sent until you press send.</p></form>
 </div></section>
 <script>{
-const to=${JSON.stringify(CONTACT_EMAIL)},$=i=>document.getElementById(i),q=new URLSearchParams(location.search).get('tool');
+const to=${JSON.stringify(CONTACT_EMAIL)},$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool'),people=Number(ask.get('people'));
+if(q==='monster'&&Number.isInteger(people)&&people>=2&&people<=200)$('msg').value='We want it for '+people+' people. The price on your site was $'+(Math.round(people*1999*7/10)/100).toFixed(2)+' a month.';
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
 $('ask').addEventListener('submit',e=>{
   e.preventDefault();
@@ -159,11 +160,28 @@ const eyes=document.querySelector('.eyes');
 if(eyes&&!still)addEventListener('pointermove',e=>{const r=eyes.ownerSVGElement.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/3,d=Math.hypot(x,y)||1,k=Math.min(7,d/20);eyes.setAttribute('transform','translate('+x/d*k+' '+y/d*k+')')},{passive:true});
 }</script>`;
 
+// Dealership price: $19.99 for each person, minus 30%. Worked out in cents so it never shows a stray fraction.
+const teamPrice = `
+<section class="band" id="team"><div class="wrap two"><div><h2>Price for the whole dealership</h2><p class="teamlead">Type how many people will use it. You get 30% off $19.99 for each person.</p></div>
+<form id="teamform" class="team"><label for="people">How many people?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1" value="30"></label>
+<p class="teamout" role="status"><b id="teamtotal">$419.79</b> a month</p><p class="teamwhy" id="teamwhy">30 people at $19.99 is $599.70. You save $179.91.</p>
+<button class="btn" type="submit">Ask for this price</button></form></div></section>
+<script>{
+const $=i=>document.getElementById(i),box=$('people'),usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const count=()=>{const n=Number(box.value);return Number.isInteger(n)&&n>=2&&n<=200?n:0};
+const work=()=>{const n=count(),full=n*1999,now=Math.round(full*7/10);
+  $('teamtotal').textContent=n?usd(now):'$0';
+  $('teamwhy').textContent=n?n+' people at $19.99 is '+usd(full)+'. You save '+usd(full-now)+'.':box.value==='1'?'For one person it is $19.99 a month.':'Type a number from 2 to 200.';};
+box.addEventListener('input',work);work();
+$('teamform').noValidate=true;
+$('teamform').addEventListener('submit',e=>{e.preventDefault();const n=count();if(!n){box.focus();return}location.href='index.html?tool=monster&people='+n+'#counter'});
+}</script>`;
+
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
 <div class="pack"><div class="top"><h3>${t.name}</h3><span>${t.who}</span></div><div class="bubble">${art[t.id]}</div></div>
 <div class="info"><h1>${t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#inside">See how it works</a>'}</div><p class="stat">${t.status}</p></div>
-</div></section>
+</div></section>${t.id === 'monster' ? teamPrice : ''}
 <section class="band" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>

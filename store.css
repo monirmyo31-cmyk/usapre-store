@@ -144,6 +144,12 @@ footer a{padding:10px 0}
 
 /* prices */
 .cost{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.price b{margin-right:4px}.wall .price{font-size:.95rem;font-stretch:100%}
+.price b{margin-right:6px;flex:none}.wall .price{font-size:.95rem;font-stretch:100%}
 .fee{font-size:.95rem;font-weight:600;line-height:1.3}
 .wall .fee{min-height:2.6em}
+
+/* dealership price */
+.teamlead{margin-top:14px;font-size:1.1rem;color:var(--mute);max-width:38ch}
+.team{background:var(--mist);box-shadow:none}.team input{font-size:1.5rem;font-weight:800;max-width:170px}
+.teamout{font-weight:700;font-size:1.1rem}.teamout b{font-size:2.6rem;font-weight:900;font-stretch:112%;line-height:1.1}
+.teamwhy{color:var(--mute);margin-top:-8px}.team .btn{justify-self:start}
