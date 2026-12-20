@@ -74,6 +74,7 @@ footer{background:var(--ink);color:#d5deec;padding:40px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
 footer b{color:#fff;margin-right:auto;font-stretch:125%;font-size:1.15rem}
 footer a{padding:10px 0}
+footer .mail{color:#ffe14a;font-weight:700;font-size:1.1rem}
 
 /* product page */
 .prod{display:grid;grid-template-columns:minmax(0,370px) 1fr;gap:32px clamp(32px,6vw,88px);align-items:center}

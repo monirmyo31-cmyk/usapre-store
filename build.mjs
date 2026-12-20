@@ -115,12 +115,12 @@ const shell = (title, desc, path, main) => `<!DOCTYPE html>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=11">
+<link rel="stylesheet" href="store.css?v=12">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
 <main>${main}</main>
-<footer><div class="wrap"><b>USA Preservation</b>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USA Preservation LLC</span></div></footer>
+<footer><div class="wrap"><b>USA Preservation</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USA Preservation LLC</span></div></footer>
 </body>
 </html>
 `;

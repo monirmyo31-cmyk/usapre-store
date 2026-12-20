@@ -10,7 +10,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=11">
+<link rel="stylesheet" href="store.css?v=12">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
@@ -71,6 +71,6 @@ const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){seen.d
 const eyes=document.querySelector('.eyes');
 if(eyes&&!still)addEventListener('pointermove',e=>{const r=eyes.ownerSVGElement.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/3,d=Math.hypot(x,y)||1,k=Math.min(7,d/20);eyes.setAttribute('transform','translate('+x/d*k+' '+y/d*k+')')},{passive:true});
 }</script></main>
-<footer><div class="wrap"><b>USA Preservation</b><a href="voicemail-assistant.html">Voicemail Assistant</a><a href="appointment-setter.html">Appointment Setter</a><a href="marketplace-car-lister.html">Marketplace Car Lister</a><a href="website-builder.html">Website Builder</a><a href="marketing.html">Marketing</a><a href="callready.html">CallReady</a><a href="video-editing-tool.html">Video Editing Tool</a><a href="privacy.html">Privacy policy</a><span>&copy; 2026 USA Preservation LLC</span></div></footer>
+<footer><div class="wrap"><b>USA Preservation</b><a class="mail" href="mailto:support@usapre.com">support@usapre.com</a><a href="voicemail-assistant.html">Voicemail Assistant</a><a href="appointment-setter.html">Appointment Setter</a><a href="marketplace-car-lister.html">Marketplace Car Lister</a><a href="website-builder.html">Website Builder</a><a href="marketing.html">Marketing</a><a href="callready.html">CallReady</a><a href="video-editing-tool.html">Video Editing Tool</a><a href="privacy.html">Privacy policy</a><span>&copy; 2026 USA Preservation LLC</span></div></footer>
 </body>
 </html>
