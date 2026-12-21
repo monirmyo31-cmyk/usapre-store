@@ -56,7 +56,7 @@ const tools = [
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
     facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
-  { id: 'website', name: 'Website Builder', page: 'website-builder', service: true, who: 'For businesses that need a website',
+  { id: 'website', name: 'Website Redesigner', page: 'website-redesigner', service: true, who: 'For businesses that need a website',
     short: 'Tell us exactly what kind of website you want, and we build it for you.',
     lead: "You don't build it yourself. Tell us what kind of website you want and we build it for your business.",
     status: 'Every website is different, so contact us first and we give you a price for yours.', cta: 'Tell us what you want', job: 'I need a website',
@@ -158,7 +158,7 @@ ${watch}
 <section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
 <div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
 <div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Appointment Setter, Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
-<div><h3>Tell us what you want</h3><p>Website Builder, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
+<div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
 </div></div></section>
 <section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
@@ -240,6 +240,7 @@ const day = new Date().toISOString().slice(0, 10);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'privacy.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
+writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');
 writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
 writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
 
