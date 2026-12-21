@@ -124,12 +124,12 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=14">
+<link rel="stylesheet" href="store.css?v=15">
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
 <main>${main}</main>
-<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USAPRE</span></div></footer>
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USAPRE</span></div></footer>${path ? '' : '<a class="dock" href="#counter">Ask for help</a>'}
 </body>
 </html>
 `;
@@ -153,7 +153,7 @@ const watch = `<section class="band watch" id="watch"><div class="wrap"><div cla
 const home = `
 <section class="board" id="tools"><div class="wrap">
 <div class="head"><h1>The tool store for your business</h1><p>Tools that answer your calls, book your appointments and write your listings. Need a better website or ads? We do those for you.</p></div>
-<ul class="wall">${tools.map(pack).join('\n')}</ul>
+<div class="pick"><b>What do you need fixed?</b><ul>${tools.filter(t => !['callready', 'video'].includes(t.id)).map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}</a></li>`).join('')}</ul></div><ul class="wall">${tools.map(pack).join('\n')}</ul>
 </div></section>
 ${watch}
 <section class="band"><div class="wrap find"><div><h2>What do you need fixed?</h2><p>Start with the problem and go straight to the right tool.</p></div>
