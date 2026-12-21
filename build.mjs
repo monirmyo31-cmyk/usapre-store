@@ -106,7 +106,8 @@ const pageHref = t => `${t.page}.html`;
 const SITE = 'https://usapre.com/';
 const SOCIAL = ['https://www.facebook.com/profile.php?id=61598060512797'];   // add Instagram / YouTube here when they exist
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USA Preservation LLC', alternateName: 'USAPRE', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/icon.svg', sameAs: SOCIAL };
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/icon.svg', sameAs: SOCIAL,
+  address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
 const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,7 +116,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="https://usapre.com/${path}">${GOOGLE_VERIFY ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ''}
-<meta property="og:site_name" content="USA Preservation"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
+<meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,9 +124,9 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="stylesheet" href="store.css?v=13">
 </head>
 <body>
-<header class="sign"><div class="wrap"><a class="logo" href="index.html">USA Preservation</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
 <main>${main}</main>
-<footer><div class="wrap"><b>USA Preservation</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USA Preservation LLC</span></div></footer>
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USAPRE</span></div></footer>
 </body>
 </html>
 `;
@@ -215,7 +216,7 @@ const product = t => `
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
 <p>Last updated: December 20, 2026</p>
-<p>USA Preservation LLC sells software tools for businesses, including a phone assistant that uses AI to answer missed calls for local businesses.</p>
+<p>USAPRE (registered as USA Preservation LLC) sells software tools for businesses, including a phone assistant that uses AI to answer missed calls for local businesses.</p>
 <h2>What we collect</h2><p>When you call a business that uses our service, we collect your phone number, what you tell the assistant (such as your name, address and the reason for your call), and a text transcript of the call.</p>
 <h2>How we use it</h2><p>We use this information only to pass your message or booking request to the business you called, and to send that business a text message about your call.</p>
 <h2>Text messages</h2><p>Text messages are sent only to the business owner about calls to their business. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
@@ -226,21 +227,21 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 
 mkdirSync('img', { recursive: true });
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
-const HOME_DESC = 'Business tools from USA Preservation: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-writeFileSync('index.html', shell('USA Preservation | Business tools: missed-call assistant, appointment setter, car lister', HOME_DESC, '', home, 'video/voicemail.jpg',
-  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USA Preservation', url: SITE, publisher: { '@id': SITE + '#org' } }] }));
+const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
+writeFileSync('index.html', shell('USAPRE | Business tools: missed-call assistant, appointment setter, car lister', HOME_DESC, '', home, 'video/voicemail.jpg',
+  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] }));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
   const ld = { '@context': 'https://schema.org', '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.who.replace(/^For /, '') }, provider: ORG, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'video/' + t.id + '.jpg' };
   if (num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock' };
-  writeFileSync(pageHref(t), shell(`${t.name} ${t.who.replace(/^For /, 'for ')} | USA Preservation`, `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', ld));
+  writeFileSync(pageHref(t), shell(`${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', ld));
 }
 const day = new Date().toISOString().slice(0, 10);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'privacy.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
-writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USA Preservation</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
-writeFileSync('privacy.html', shell('Privacy policy | USA Preservation', 'How USA Preservation handles information.', 'privacy.html', privacy));
+writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
+writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
 
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`)].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
