@@ -104,7 +104,7 @@ const href = t => t.buy || `index.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
 const SITE = 'https://usapre.com/';
-const SOCIAL = ['https://www.facebook.com/profile.php?id=61598060512797'];   // add Instagram / YouTube here when they exist
+const SOCIAL = ['https://www.facebook.com/profile.php?id=61598060512797', 'https://www.youtube.com/@usaprecom'];   // add Instagram / YouTube here when they exist
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
 const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/icon.svg', sameAs: SOCIAL,
   address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
