@@ -123,13 +123,12 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="store.css?v=16">
+<link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="store.css?v=17">
 <script src="stats.js?v=2" defer></script>
 </head>
 <body>
-<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
 <main>${main}</main>
 <footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
 </body>
@@ -140,7 +139,7 @@ const pack = t => `<li class="pack t-${t.id}"><div class="top"><h3><a href="${pa
 
 // The contact page: the form, then how buying works.
 const contact = `
-<section class="band counter" id="counter"><div class="wrap"><div><h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">Contact us</h1><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
+<section class="band counter" id="counter"><div class="wrap"><div><h1>Contact us</h1><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
 <div id="plans" hidden><fieldset><legend>Pick your plan</legend>
 <label class="plan"><input type="radio" name="plan" value="one" checked><span>Just me</span><b>$19 a month</b></label>
@@ -190,17 +189,17 @@ $('ask').addEventListener('submit',async e=>{
 
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
-<div class="pack"><div class="top"><h3>${t.name}</h3><span>${t.who}</span></div><div class="bubble">${art[t.id]}</div></div>
-<div class="info"><h1>${t.h1 || t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
+<div class="info"><h1>${t.h1 || t.name}</h1><p class="who">${t.h1 ? t.name : t.who}</p><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
+<div class="shot"><img src="img/tools/${t.id}.jpg" width="1200" height="1248" alt="" fetchpriority="high"></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
 <div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=3" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=3" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=3" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
 <p class="vmsg" role="status"></p><p class="vlink"><a href="video/${t.id}.mp4?v=3">Video not playing? Open it by itself</a></p>
 <p>Example with made-up details. The voices are AI.</p></div></section>
-<section class="band" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
+<section class="band t-${t.id}" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
-<section class="band"><div class="wrap"><h2>More tools on the wall</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>More tools</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
 <script src="video.js?v=3" defer></script>`;
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
@@ -246,7 +245,7 @@ const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment 
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] });
 const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
-writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preconnect"')) + `<link rel="stylesheet" href="home.css?v=${V}">
+writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="stylesheet" href="home.css?v=${V}">
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
 <script src="stats.js?v=2" defer></script>
 <script src="home.js?v=${V}" defer></script>
