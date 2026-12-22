@@ -156,11 +156,11 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=19">
+<link rel="stylesheet" href="store.css?v=20">
 <script src="stats.js?v=3" defer></script>
 </head>
 <body>
-<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE<img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
 <main>${main}</main>
 <footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
 </body>
@@ -327,7 +327,7 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 <script type="module" src="home.js?v=${V}"></script>
 </head>
 <body>
-<header><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
+<header><a class="logo" href="index.html">USAPRE<img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
 <main>
 <section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"><div class="pane on" style="--room:${ROOM.intro[0]}"><h1>Tools that work while you work.</h1><p>Real tools for American businesses. They answer, book, post and sell.</p><div class="cta"><a class="go" href="#needs" data-go="1">See the tools</a></div>${shot('intro', true)}</div>${homeTools.map(paneOf).join('')}</div><script>{const e=document.querySelector('.pane');e.style.setProperty('--cut',e.firstElementChild.offsetTop+'px')}</script><i id="beam" aria-hidden="true"></i>
 <div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs">${homeTools.map(t => `<button type="button" aria-label="${t.name}">${t.name}</button>`).join('')}</div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
