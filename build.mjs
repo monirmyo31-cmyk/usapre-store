@@ -246,6 +246,14 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <h2>Delivery</h2><p>Texts can be delayed or not arrive. Wireless carriers are not liable for delayed or undelivered messages.</p>
 <h2>Privacy</h2><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p></div></section>`;
 
+const optin = `<section class="band"><div class="wrap legal"><h1>How business owners agree to call alert texts</h1>
+<p>Last updated: December 22, 2026</p>
+<p>USAPRE (registered as USA Preservation LLC) texts business owners about calls our Voicemail Assistant answered for them. Owners agree by phone. We do not text callers or the public, and we do not send marketing texts in this program.</p>
+<h2>What we do</h2><p>Before we turn on texts for a business, we speak with the owner by phone, read the script below and ask which cell number to use. We turn texts on only if the owner says yes. If the owner says no, we do not text them.</p>
+<h2>The script we read</h2>
+<p>"This is USAPRE. When our Voicemail Assistant answers a call you missed, we can text you the caller's name, phone number and message, or their booking request. You'll usually get one text for each caller, so how many you get depends on your calls. Message and data rates may apply. You can reply STOP at any time to end the texts, or HELP for help. Our terms and privacy policy are at usapre.com. Do you agree to get these texts, and what cell number should we send them to?"</p>
+<h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
+
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
 writeFileSync('index.html', shell('USAPRE | Business tools: missed-call assistant, appointment setter, car lister', HOME_DESC, '', home, 'video/voicemail.jpg',
@@ -264,6 +272,7 @@ writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta char
 writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
 writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
 writeFileSync('terms.html', shell('Terms of service | USAPRE', 'Terms for USAPRE call alert text messages.', 'terms.html', terms));
+writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
 
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`)].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
