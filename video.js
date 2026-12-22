@@ -74,5 +74,6 @@
   v.addEventListener('playing', () => { say(''); b.hidden = true; v.controls = true; });
   v.addEventListener('loadedmetadata', () => { clearTimeout(guard); if (wanted) say(''); });
   v.addEventListener('error', () => { if (state === 'ready') next(v.error ? v.error.code : 0); });
-  download();
+  // starts downloading when the video is about to come into view, so the page itself opens fast
+  if (window.IntersectionObserver) { const near = new IntersectionObserver(e => { if (e[0].isIntersecting) { near.disconnect(); if (state === 'idle') download(); } }, { rootMargin: '400px' }); near.observe(v); } else download();
 })();

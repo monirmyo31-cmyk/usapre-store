@@ -15,7 +15,7 @@
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
     gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.append(s);
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; const add = () => document.head.append(s); if (document.readyState === 'complete') add(); else addEventListener('load', () => setTimeout(add, 0));
   };
   const stop = () => {
     window['ga-disable-' + ID] = true;

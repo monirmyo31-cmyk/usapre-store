@@ -1,6 +1,6 @@
 // Builds the store pages. Edit the settings below, then run:  node build.mjs
 // "node build.mjs --release" fails while the contact address is missing.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
 const FORM_KEY = 'a52c77fd-1d8d-43bd-b6a0-152c8e2ed6d3';   // public key of the form delivery service (sends the store form to CONTACT_EMAIL)
@@ -104,6 +104,37 @@ const tools = [
 ];
 
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
+const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', callready: 'CallReady interview practice on a tablet with a headset', setter: 'A calendar and a phone showing a booked appointment', video: 'A video being edited and captioned on a monitor' };
+const CANCEL = ['How do I cancel?', `Email ${CONTACT_EMAIL} before your next monthly charge. There is no cancellation fee, and it keeps working until the end of the month you paid for.`];
+const FAQ = {
+  voicemail: [['What does the Voicemail Assistant do?', 'It answers calls your business misses, talks with the caller, takes the message and books a visit for you to confirm. You see the messages, bookings and call transcripts in a phone app.'],
+    ['How much does it cost?', '$79 a month plus a $399 one-time setup fee. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each.'],
+    ['Do I keep my own phone number?', 'Yes. Your phone carrier forwards the calls you do not answer to your assistant. Your customers call the same number as always.'], CANCEL],
+  monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. It fills in the details, suggests a price from similar cars for sale near you, and writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
+    ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has.'],
+    ['Does it post the ad for me?', 'It prepares the ad and you post it with copy buttons. Facebook Marketplace and Craigslist do not let outside apps post single cars for you.'], CANCEL],
+  website: [['What if my website is already good?', 'We keep your logo, your colors and what works, then make the first screen stronger, the buttons clearer and the phone view better.'],
+    ['What if I do not have a website?', 'Tell us what your business does and send your photos and logo. We build your first one.'],
+    ['How much does a redesign cost?', 'It depends on your website and what you want changed. We give you a price in writing first, and nothing starts until you say yes.'],
+    ['Does my website go down during the work?', 'No. Your current website stays up while we work on the new one, and you look it over before it goes live.']],
+  marketing: [['What does USAPRE do for my marketing?', 'We put together an ad plan for your business: what to advertise, who should see it and where it should run. Nothing runs until you say yes to it.'],
+    ['How much does it cost?', 'It depends on what you want to run. You know our price and your ad budget before you decide.'],
+    ['Do you promise results?', 'No. Nobody can promise how many customers an ad will bring, and we do not either.']],
+  callready: [['What is CallReady?', 'A speaking course for call center job interviews in English. You hear the interviewer or the customer, answer out loud, and see what you did well and what you missed.'],
+    ['How much does it cost?', '$9, paid once. There is no subscription, and there is a free sample to try first.'],
+    ['Does it work on a phone?', 'Yes. On a phone it is a private link you add to your home screen. On a computer it is one file that opens in Google Chrome.'],
+    ['Will it get me the job?', 'It is practice, not a certificate or a job promise.']],
+  setter: [['What will Appointment Setter do?', 'It dials your list one lead at a time and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.'],
+    ['Can I buy it now?', 'Not yet. Ask us to tell you when it is ready, and you pay nothing now.'],
+    ['Who is it for?', 'Insurance agents and agencies. You are responsible for your own licensing, calling permissions and company approvals.']],
+  video: [['What will the Video Editing Tool do?', 'You upload a raw video and get it back edited, captioned and ready to post.'],
+    ['Can I buy it now?', 'Not yet. It is still being built. Ask us to tell you when it is ready, and you pay nothing now.']],
+  home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls, Marketplace Car Lister writes car ads, and CallReady helps people practice for call center interviews. We also redesign websites and help with marketing.'],
+    ['How much do the tools cost?', 'Voicemail Assistant is $79 a month plus $399 one-time setup. Marketplace Car Lister is $19 a month for one person. CallReady is $9, paid once. Websites and marketing are priced for each business before any work starts.'],
+    ['Can the Voicemail Assistant use my phone number?', 'Yes. You keep your own number. Your phone carrier forwards the calls you do not answer to your assistant.'],
+    CANCEL, ['How do I reach USAPRE?', `Use the contact form on usapre.com or email ${CONTACT_EMAIL}. We reply by email.`]] };
+const qa = id => FAQ[id].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`)}</p></details>`).join('');
+const qaData = id => ({ '@type': 'FAQPage', mainEntity: FAQ[id].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const TERMS_NOTE = { voicemail: 'Renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>', callready: 'One payment, no renewal. <a href="terms.html#refunds">Terms and refunds</a>' };
 const href = t => t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
@@ -111,7 +142,7 @@ const pageHref = t => `${t.page}.html`;
 const SITE = 'https://usapre.com/';
 const SOCIAL = ['https://www.facebook.com/profile.php?id=61598060512797', 'https://www.youtube.com/@usaprecom', 'https://www.linkedin.com/company/usaprecom'];   // add Instagram / YouTube here when they exist
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/icon.svg', sameAs: SOCIAL,
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/logo.png', description: 'USAPRE makes tools for American businesses that answer missed calls and write car listings, and redesigns websites and runs marketing. Based in Strongsville, Ohio.', areaServed: 'US', sameAs: SOCIAL,
   address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
 const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null) => `<!DOCTYPE html>
 <html lang="en">
@@ -123,10 +154,10 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="canonical" href="https://usapre.com/${path}">${GOOGLE_VERIFY ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ''}
 <meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=18">
-<script src="stats.js?v=2" defer></script>
+<link rel="stylesheet" href="store.css?v=19">
+<script src="stats.js?v=3" defer></script>
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
@@ -191,7 +222,7 @@ $('ask').addEventListener('submit',async e=>{
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
 <div class="info"><h1>${t.h1 || t.name}</h1><p class="who">${t.h1 ? t.name : t.who}</p><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div>${TERMS_NOTE[t.id] ? `<p class="stat fine">${TERMS_NOTE[t.id]}</p>` : ''}<p class="stat">${t.status}</p></div>
-<div class="shot"><img src="img/tools/${t.id}.jpg" width="1200" height="1248" alt="" fetchpriority="high"></div>
+<div class="shot"><img src="img/tools/${t.id}.jpg" srcset="img/tools/${t.id}-600.webp 600w, img/tools/${t.id}-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" width="1200" height="1248" alt="${PIC[t.id]}" fetchpriority="high"></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
 <div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=3" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=3" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=3" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
@@ -200,8 +231,9 @@ const product = t => `
 <section class="band t-${t.id}" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
-<section class="band"><div class="wrap"><h2>More tools</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
-<script src="video.js?v=3" defer></script>`;
+<section class="band" id="questions"><div class="wrap"><h2>Questions</h2><div class="qa">${qa(t.id)}</div></div></section>
+<section class="band mist"><div class="wrap"><h2>More tools</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
+<script src="video.js?v=4" defer></script>`;
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
 <p>Last updated: December 22, 2026</p>
@@ -267,39 +299,54 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <p>"This is USAPRE. When our Voicemail Assistant answers a call you missed, we can text you the caller's name, phone number and message, or their booking request. You'll usually get one text for each caller, so how many you get depends on your calls. Message and data rates may apply. You can reply STOP at any time to end the texts, or HELP for help. Our terms and privacy policy are at usapre.com. Do you agree to get these texts, and what cell number should we send them to?"</p>
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
-writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
+writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path fill="#fff" d="M32 50.5Q27.1 50.5 23.5 48.6Q19.9 46.6 18 43Q16 39.4 16 34.4V14H23.5V34.4Q23.5 37.2 24.6 39.3Q25.6 41.4 27.5 42.5Q29.5 43.6 32 43.6Q34.6 43.6 36.5 42.5Q38.4 41.4 39.4 39.3Q40.5 37.2 40.5 34.4V14H47.9V34.4Q47.9 39.3 46 42.9Q44 46.6 40.4 48.5Q36.8 50.5 32 50.5Z"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 2;   // raise V when home.js or home.css changes
+const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 3;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
-  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] });
+  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
 const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
-writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="stylesheet" href="home.css?v=${V}">
+// [wall, floor] colors must match `look` in site-3d.js. Pictures in img/home are taken from the 3D itself (stills.py).
+const ROOM = { intro: ['#eef0ea', '#ccd5ca'], voicemail: ['#e3ebe2', '#b9cabb'], monster: ['#efe9dd', '#d3c5ab'], website: ['#e2eaec', '#b7c9ce'], marketing: ['#f1e5de', '#d9bcab'], callready: ['#e4e9f0', '#bcc8d8'], setter: ['#e8ebdc', '#c4cba6'], video: ['#ebe6ea', '#c8bcc8'] };
+const HOME = {   // order, one line and the everyday problem for each tool
+  voicemail: ['Answers the calls you miss, takes the message and books the visit.', 'I miss calls while I work'],
+  monster: ['Snap the car, type the miles, and the ad is ready to post.', 'Listing every car takes too long'],
+  website: ['Got a good website? We make it better. Got a bad one? We fix it up.', 'My website needs an upgrade'],
+  marketing: ['Tell us what you sell and we help you get it in front of people.', 'I want to run ads'],
+  callready: ['Practice the English interview out loud, with instant feedback.', 'I have an interview in English'],
+  setter: ['Dials your leads for you and shows who it is while it rings.', 'I spend my day dialing'],
+  video: ['Upload your video and get it back edited, captioned and ready to post.', 'My videos never get edited'] };
+const homeCost = { voicemail: '$79 a month + $399 one-time setup', monster: '$19 a month per person', callready: '$9, pay once' };
+const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
+const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
+const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${TERMS_NOTE[t.id] ? `<p class="fine">${TERMS_NOTE[t.id]}</p>` : ''}${shot(t.id)}</div>`;
+writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="preload" href="/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>${readFileSync('home.css', 'utf8')}</style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
-<script src="stats.js?v=2" defer></script>
-<script src="home.js?v=${V}" defer></script>
+<script src="stats.js?v=3" defer></script>
+<script type="module" src="home.js?v=${V}"></script>
 </head>
 <body>
 <header><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
 <main>
-<section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"></div><i id="beam" aria-hidden="true"></i>
-<div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs"></div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
-<section id="needs"><h2>What do you need fixed?</h2><ul></ul></section>
+<section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"><div class="pane on" style="--room:${ROOM.intro[0]}"><h1>Tools that work while you work.</h1><p>Real tools for American businesses. They answer, book, post and sell.</p><div class="cta"><a class="go" href="#needs" data-go="1">See the tools</a></div>${shot('intro', true)}</div>${homeTools.map(paneOf).join('')}</div><script>{const e=document.querySelector('.pane');e.style.setProperty('--cut',e.firstElementChild.offsetTop+'px')}</script><i id="beam" aria-hidden="true"></i>
+<div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs">${homeTools.map(t => `<button type="button" aria-label="${t.name}">${t.name}</button>`).join('')}</div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+<section id="needs"><h2>What do you need fixed?</h2><ul>${homeTools.map(t => `<li><button type="button">${HOME[t.id][1]}<span>${t.name}</span></button></li>`).join('')}</ul></section>
 <section id="how"><h2>We do the setup. You try it first.</h2><div class="steps"><div><h3>Tell us what you need</h3><p>Pick a tool, or just describe the problem.</p></div><div><h3>We set it up</h3><p>With your business name, your hours and your prices.</p></div><div><h3>You try it</h3><p>Test it yourself before your customers ever use it.</p></div></div></section>
+<section id="ask"><h2>Questions</h2><div>${qa('home')}</div></section>
 <section id="talk"><h2>Tell us about your business.</h2><a class="go" href="contact.html#counter">Talk to us</a></section>
 </main>
-<noscript><h1>Tools that work while you work.</h1><style>#list{position:static;width:auto;height:auto;clip-path:none;padding:24px}</style></noscript>
-<nav id="list" aria-label="All tools"><p>Tools that answer your calls, book your appointments and write your listings. Need a better website or ads? We do those for you.</p><ul>${tools.map(t => `<li><a href="${pageHref(t)}">${t.name}</a>: ${t.short} ${t.who}. ${costText(t)}.</li>`).join('')}</ul></nav>
-<footer><b>USAPRE</b><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Screens show made-up examples.</span></footer>
+<noscript><style>.stage{height:auto;min-height:0}#bar{display:none}#panes,.pane{position:relative;inset:auto}.pane{visibility:visible;padding-top:110px}.room img:not([src]){display:none}</style></noscript>
+<footer><b>USAPRE</b><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${homeTools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Screens show made-up examples.</span></footer>
 </body>
 </html>
 `);
 writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
-  const ld = { '@context': 'https://schema.org', '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.audience || t.who.replace(/^For /, '') }, provider: ORG, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'video/' + t.id + '.jpg' };
+  const ld = { '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.audience || t.who.replace(/^For /, '') }, provider: { '@id': SITE + '#org' }, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'img/tools/' + t.id + '.jpg' };
   if (!t.soon && num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock' };
-  writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', ld));
+  writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', { '@context': 'https://schema.org', '@graph': [ORG, ld, qaData(t.id), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'USAPRE', item: SITE }, { '@type': 'ListItem', position: 2, name: t.name, item: SITE + pageHref(t) }] }] }));
 }
 const day = new Date().toISOString().slice(0, 10);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'contact.html', 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
@@ -311,6 +358,8 @@ writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handl
 writeFileSync('terms.html', shell('Terms of service | USAPRE', 'USAPRE terms: prices, monthly billing, how to cancel, refunds, and call alert texts.', 'terms.html', terms));
 writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
 
+writeFileSync('404.html', shell('Page not found | USAPRE', 'That page is not here. Find the tool you need at usapre.com.', '404.html', `<section class="band"><div class="wrap legal"><h1>That page isn't here.</h1><p>The address may be old or have a typo. Here is everything we do.</p></div><div class="wrap"><div class="others">${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="contact.html">Contact us</a></div></div></section>`).replace('<link rel="canonical" href="https://usapre.com/404.html">', '<meta name="robots" content="noindex"><base href="/">'));
+writeFileSync('llms.txt', `# USAPRE\n\n> ${ORG.description} Legal name: USA Preservation LLC. Contact: ${CONTACT_EMAIL}. Address: 17785 Whitney Road, Strongsville, Ohio 44136.\n\n## Tools and services\n\n${homeTools.map(t => `- [${t.name}](${SITE}${pageHref(t)}): ${HOME[t.id][0]} ${t.audience ? `For ${t.audience[0].toLowerCase() + t.audience.slice(1)}` : t.who}. ${costText(t)}.`).join('\n')}\n\n## Questions\n\n${FAQ.home.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## More\n\n- [Contact](${SITE}contact.html)\n- [Terms, billing and refunds](${SITE}terms.html)\n- [Privacy policy](${SITE}privacy.html)\n`);
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`), !FORM_KEY && 'form key'].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
 if (process.argv.includes('--release') && !(CONTACT_EMAIL && FORM_KEY)) process.exit(1);
