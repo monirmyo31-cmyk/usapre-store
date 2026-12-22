@@ -50,7 +50,7 @@
 <button class="btn" type="submit">Send</button><p id="note" role="status">This goes straight to us. We reply to your email.</p></form>
 </div></section>
 <script>{
-const to="support@usapre.com",key="",$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
+const to="support@usapre.com",key="a52c77fd-1d8d-43bd-b6a0-152c8e2ed6d3",$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
 const whole=()=>document.querySelector('[name=plan]:checked').value==='team';
 const quote=()=>{if(!whole())return '$19 a month';const n=Number($('people').value);return Number.isInteger(n)&&n>=2&&n<=200?'$'+(n*1330/100).toLocaleString('en-US',{minimumFractionDigits:2}).replace('.00','')+' a month':''};
