@@ -241,8 +241,8 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 1;   // raise V when home.js or home.css changes
-// The front page is the 3D box shop. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
+const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 2;   // raise V when home.js or home.css changes
+// The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] });
 const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
@@ -252,14 +252,17 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preconnect"
 <script src="home.js?v=${V}" defer></script>
 </head>
 <body>
-<h1 aria-label="Open one. USAPRE, the tool store for your business."><span>Open</span><span>one.</span></h1>
-<canvas id="gl" aria-hidden="true"></canvas><p id="load" role="status">Loading the boxes</p>
-<header><a class="logo" href="index.html">USAPRE</a><button id="all" type="button" aria-pressed="false">See the whole shelf</button><a class="helpme" href="contact.html#counter">Ask for help</a></header>
-<div id="now" aria-live="polite"><h2>${tools[0].name}</h2><p>${tools[0].short}</p><b>${costText(tools[0])}</b></div>
-<div id="ctl"><button id="prev" type="button" aria-label="Previous box">←</button><button id="open" type="button">Open the box</button><button id="flip" type="button">Read the back</button><button id="next" type="button" aria-label="Next box">→</button></div>
-<aside id="panel"></aside>
+<header><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
+<main>
+<section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"></div><i id="beam" aria-hidden="true"></i>
+<div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs"></div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+<section id="needs"><h2>What do you need fixed?</h2><ul></ul></section>
+<section id="how"><h2>We do the setup. You try it first.</h2><div class="steps"><div><h3>Tell us what you need</h3><p>Pick a tool, or just describe the problem.</p></div><div><h3>We set it up</h3><p>With your business name, your hours and your prices.</p></div><div><h3>You try it</h3><p>Test it yourself before your customers ever use it.</p></div></div></section>
+<section id="talk"><h2>Tell us about your business.</h2><a class="go" href="contact.html#counter">Talk to us</a></section>
+</main>
+<noscript><h1>Tools that work while you work.</h1><style>#list{position:static;width:auto;height:auto;clip-path:none;padding:24px}</style></noscript>
 <nav id="list" aria-label="All tools"><p>Tools that answer your calls, book your appointments and write your listings. Need a better website or ads? We do those for you.</p><ul>${tools.map(t => `<li><a href="${pageHref(t)}">${t.name}</a>: ${t.short} ${t.who}. ${costText(t)}.</li>`).join('')}</ul></nav>
-<footer id="foot"><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Demos use made-up details.</span></footer>
+<footer><b>USAPRE</b><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Screens show made-up examples.</span></footer>
 </body>
 </html>
 `);
