@@ -3,6 +3,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
+const FORM_KEY = '';   // public key of the form delivery service (sends the store form to CONTACT_EMAIL)
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for a price"
   voicemail: ['$79', '/month', '+ $399 one-time setup'],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
@@ -125,7 +126,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <link rel="stylesheet" href="store.css?v=16">
-<script src="stats.js?v=1" defer></script>
+<script src="stats.js?v=2" defer></script>
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
@@ -171,13 +172,14 @@ ${watch}
 <label class="plan"><input type="radio" name="plan" value="team"><span>Whole dealership</span><b>$499 setup</b></label></fieldset>
 <div id="reps" hidden><label for="people">How many reps do you have?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1"></label><p class="teamout" role="status"></p><p class="setupfee" hidden>Plus a $499 one-time setup fee.</p></div></div>
 <label for="who">Your name<input id="who" autocomplete="name" required></label>
+<label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
 <label for="biz">Your business<input id="biz" autocomplete="organization"></label>
 <label for="site" id="site-row" hidden>Your website now<input id="site" inputmode="url" autocomplete="url" placeholder="yourbusiness.com, or none yet"></label>
 <label for="msg"><span id="ask-what">What do you need it to do?</span><textarea id="msg"></textarea></label>
-<button class="btn" type="submit">Write my email</button><p id="note" role="status">This opens your email app with the message filled in. Nothing is sent until you press send.</p></form>
+<button class="btn" type="submit">Send</button><p id="note" role="status">This goes straight to us. We reply to your email.</p></form>
 </div></section>
 <script>{
-const to=${JSON.stringify(CONTACT_EMAIL)},$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
+const to=${JSON.stringify(CONTACT_EMAIL)},key=${JSON.stringify(FORM_KEY)},$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
 const whole=()=>document.querySelector('[name=plan]:checked').value==='team';
 const quote=()=>{if(!whole())return '$19 a month';const n=Number($('people').value);return Number.isInteger(n)&&n>=2&&n<=200?'$'+(n*1330/100).toLocaleString('en-US',{minimumFractionDigits:2}).replace('.00','')+' a month':''};
@@ -185,13 +187,24 @@ const asks={website:'What do you want to change?',marketing:'What do you want to
 const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('plans').hidden=$('tool').value!=='monster';$('site-row').hidden=$('tool').value!=='website';$('reps').hidden=!whole();document.querySelector('.teamout').textContent=quote()||($('people').value?'Type a number from 2 to 200.':'');document.querySelector('.setupfee').hidden=!quote()};
 if(ask.get('plan')==='team')document.querySelector('[value=team]').checked=true;
 $('tool').addEventListener('change',plans);$('people').addEventListener('input',plans);document.querySelectorAll('[name=plan]').forEach(r=>r.addEventListener('change',plans));plans();
-$('ask').addEventListener('submit',e=>{
+$('ask').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!to){$('note').textContent="Preview only: the store's contact address has not been added yet.";return}
   const t=$('tool').selectedOptions[0].text,car=$('tool').value==='monster';
   if(car&&!quote()){$('people').focus();return}
-  location.href='mailto:'+to+'?subject='+encodeURIComponent('Tool request: '+t)+'&body='+encodeURIComponent('Tool: '+t+(car?'\\nPlan: '+(whole()?'Whole dealership, '+$('people').value+' reps':'One person')+'\\nPrice: '+quote()+(whole()?', plus $499 one-time setup':''):'')+'\\nName: '+$('who').value+'\\nBusiness: '+$('biz').value+($('tool').value==='website'?'\\nWebsite now: '+($('site').value||'none given'):'')+'\\n\\n'+$('msg').value);
-  $('note').textContent='If your email app did not open, write to '+to+'.';
+  const row={access_key:key,subject:'Tool request: '+t,from_name:'usapre.com',email:$('mail').value,Tool:t};
+  if(car){row.Plan=whole()?'Whole dealership, '+$('people').value+' reps':'One person';row.Price=quote()+(whole()?', plus $499 one-time setup':'')}
+  row.Name=$('who').value;row.Business=$('biz').value||'none given';
+  if($('tool').value==='website')row['Website now']=$('site').value||'none given';
+  row.Message=$('msg').value||'none given';
+  const send=$('ask').querySelector('[type=submit]'),stop=new AbortController(),late=setTimeout(()=>stop.abort(),20000);
+  send.disabled=true;$('note').textContent='Sending...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(row),signal:stop.signal});
+    if(!r.ok||!(await r.json()).success)throw 0;
+    $('note').textContent='Sent. We will reply to '+row.email+'.';$('msg').value='';
+    document.dispatchEvent(new CustomEvent('asked',{detail:$('tool').value||'not_sure'}));
+  }catch{$('note').textContent='That did not send. Please try again, or write to '+to+'.'}
+  clearTimeout(late);send.disabled=false;
 });
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('.show')];
 let timer;
@@ -225,12 +238,12 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 <h2>What we collect</h2><p>When you call a business that uses our service, we collect your phone number, what you tell the assistant (such as your name, address and the reason for your call), and a text transcript of the call.</p>
 <h2>How we use it</h2><p>We use this information only to pass your message or booking request to the business you called, and to send that business a text message about your call.</p>
 <h2>Text messages</h2><p>Text messages are sent only to the business owner about calls to their business. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
-<h2>Asking about a tool</h2><p>If you email us about a tool, we use what you send to reply to you and set the tool up. The form on this site only fills in an email for you. It does not store what you type.</p>
+<h2>Asking about a tool</h2><p>If you use the form on this site or email us, we use what you send to reply to you and set the tool up. A form delivery service passes the form to us by email. It keeps a copy for up to three years, and may record your IP address, browser and the page you sent it from.</p>
 <h2 id="stats">Visitor statistics and cookies</h2><p>We use Google Analytics to understand how people use this website. It uses cookies and collects your approximate location (such as country, region and city, worked out from your internet connection), your type of device and browser, the site or ad that sent you here, the pages you view and for how long, and the buttons you press. It does not collect your exact GPS location or what you type in our form.</p>
 <p>Google processes this information for us. We keep Google's advertising features turned off. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. If you are in Europe, we ask before turning this on.</p>
 <p><span id="stats-now" role="status"></span></p><p><button class="btn" type="button" id="stats-switch" hidden>Turn them off</button></p>
 <h2>Purchases</h2><p>Online purchases are completed on our checkout provider's site, under that provider's own privacy policy.</p>
-<h2>Sharing</h2><p>We do not sell personal information. Information is shared only with the business you called and with the service providers we need to run the phone line, the assistant and this website, including Google for visitor statistics.</p>
+<h2>Sharing</h2><p>We do not sell personal information. Information is shared only with the business you called and with the service providers we need to run the phone line, the assistant and this website, including Google for visitor statistics and the service that delivers our form.</p>
 <h2>Your choices</h2><p>You can ask the business you called to delete the details from your call.</p></div></section>`;
 
 mkdirSync('img', { recursive: true });
@@ -274,6 +287,6 @@ writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handl
 writeFileSync('terms.html', shell('Terms of service | USAPRE', 'Terms for USAPRE call alert text messages.', 'terms.html', terms));
 writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
 
-const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`)].filter(Boolean);
+const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`), !FORM_KEY && 'form key'].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
-if (process.argv.includes('--release') && !CONTACT_EMAIL) process.exit(1);
+if (process.argv.includes('--release') && !(CONTACT_EMAIL && FORM_KEY)) process.exit(1);

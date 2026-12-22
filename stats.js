@@ -43,8 +43,7 @@
     else if (/#counter$/.test(a.href)) send('ask_click', { from_page: page, tool: new URL(a.href).searchParams.get('tool') || 'any' });
     else if (a.protocol === 'mailto:') send('email_click', { from_page: page });
   });
-  const form = document.getElementById('ask');
-  if (form) form.addEventListener('submit', () => { if (/^If your email app/.test(document.getElementById('note').textContent)) send('generate_lead', { tool: document.getElementById('tool').value || 'not_sure' }); });
+  document.addEventListener('asked', e => send('generate_lead', { tool: e.detail }));
   let played = false;
   document.addEventListener('play', () => { if (!played) { played = true; send('video_play', { from_page: page }); } }, true);
 
