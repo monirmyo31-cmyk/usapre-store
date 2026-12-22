@@ -83,7 +83,7 @@ const tools = [
   { id: 'callready', name: 'CallReady', page: 'callready', who: 'For Arabic speakers going for call center jobs',
     short: 'Practice the English interview out loud, with instant feedback.',
     lead: 'A speaking course for call center interviews. You hear the interviewer or the customer, answer out loud, and see what you did well and what you missed.',
-    status: 'Pay once and start right away. No subscription.', cta: 'Buy now', buy: 'https://monirmyo.gumroad.com/l/callready', free: 'https://monirmyo.gumroad.com/l/callready-free', job: 'I have a call center interview in English',
+    status: 'Start right away after you pay.', cta: 'Buy now', buy: 'https://monirmyo.gumroad.com/l/callready', free: 'https://monirmyo.gumroad.com/l/callready-free', job: 'I have a call center interview in English',
     feats: [['25 interview questions', 'Each has a follow-up that pushes back, like a real interviewer.'],
       ['20 customer calls', 'Turn by turn, from friendly to furious.'],
       ['6 levels', 'From phone screening to Team Leader. Every level is open from day one.'],
@@ -104,6 +104,7 @@ const tools = [
 ];
 
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
+const TERMS_NOTE = { voicemail: 'Renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>', callready: 'One payment, no renewal. <a href="terms.html#refunds">Terms and refunds</a>' };
 const href = t => t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
@@ -124,7 +125,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=17">
+<link rel="stylesheet" href="store.css?v=18">
 <script src="stats.js?v=2" defer></script>
 </head>
 <body>
@@ -189,7 +190,7 @@ $('ask').addEventListener('submit',async e=>{
 
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
-<div class="info"><h1>${t.h1 || t.name}</h1><p class="who">${t.h1 ? t.name : t.who}</p><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
+<div class="info"><h1>${t.h1 || t.name}</h1><p class="who">${t.h1 ? t.name : t.who}</p><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div>${TERMS_NOTE[t.id] ? `<p class="stat fine">${TERMS_NOTE[t.id]}</p>` : ''}<p class="stat">${t.status}</p></div>
 <div class="shot"><img src="img/tools/${t.id}.jpg" width="1200" height="1248" alt="" fetchpriority="high"></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
@@ -219,15 +220,43 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 mkdirSync('img', { recursive: true });
 const terms = `<section class="band"><div class="wrap legal"><h1>Terms of service</h1>
 <p>Last updated: December 22, 2026</p>
-<p>These terms cover the call alert text messages sent by USAPRE (registered as USA Preservation LLC) as part of the Voicemail Assistant.</p>
-<h2>What the program is</h2><p>The program is called USAPRE Voicemail Assistant call alerts. Our phone assistant answers calls that a business owner misses. After a call, we text the owner the caller's name, phone number and message, or their booking request. We do not send marketing texts in this program.</p>
-<h2>Who gets the texts</h2><p>Only business owners who use the Voicemail Assistant and have agreed to get these texts on the cell number they gave us.</p>
-<h2>How often</h2><p>Message frequency varies. It depends on how many calls the assistant answers, usually one text for each caller.</p>
-<h2>Cost</h2><p>Message and data rates may apply, depending on your mobile plan.</p>
-<h2>How to stop</h2><p>Reply STOP to any of these texts to end them. Reply START to get them again.</p>
-<h2>How to get help</h2><p>Reply HELP to any of these texts, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
-<h2>Delivery</h2><p>Texts can be delayed or not arrive. Wireless carriers are not liable for delayed or undelivered messages.</p>
-<h2>Privacy</h2><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
+<p>These terms cover what you buy from USAPRE (registered as USA Preservation LLC), and the call alert texts sent as part of the Voicemail Assistant. By paying, you agree to them for yourself or for the business you are buying for.</p>
+<ul class="jump"><li><a href="#paying">Paying</a></li><li><a href="#cancel">Canceling</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#using">Using the tools</a></li><li><a href="#texts">Call alert texts</a></li></ul>
+<h2 id="paying">Paying</h2>
+<div class="rates"><table><thead><tr><th scope="col">Tool</th><th scope="col">Setup, one time</th><th scope="col">Price</th></tr></thead><tbody>
+<tr><th scope="row">Voicemail Assistant</th><td>$399</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
+<tr><th scope="row">Marketplace Car Lister</th><td>None for one person. $499 for a dealership (2 or more people).</td><td>$19 a month for one person. For a dealership, the monthly total depends on how many reps you have, and we tell you the total before you pay.</td></tr>
+<tr><th scope="row">CallReady</th><td>None</td><td>$9, paid once.</td></tr>
+<tr><th scope="row">Website Redesigner, Marketing</th><td colspan="2">We give you a price in writing first. It says what is included, when you pay, and what happens if you cancel. Nothing starts until you say yes.</td></tr></tbody></table></div>
+<p>Setup and the first month are charged when you buy. Checkout shows the total before you pay. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
+<h3>Monthly plans renew by themselves</h3><p>We charge your card every month, starting from the day you buy, until you cancel. There is no long contract and no cancellation fee.</p>
+<h3>If a payment fails</h3><p>We may pause your tool until the payment goes through.</p>
+<h3>If a price changes</h3><p>We email you at least 30 days before you pay a new monthly price, so you can cancel first.</p>
+<h2 id="cancel">Canceling</h2><p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> from the address you bought with and say you want to cancel. Do this before your next monthly charge. Your tool keeps working until the end of the month you already paid for, and you are not charged again.</p>
+<h2 id="refunds">Refunds</h2>
+<h3>Setup fees</h3><p>All setup fees are non-refundable.</p>
+<h3>Monthly price</h3><p>We do not refund part of a month. Cancel any time to stop the next charge.</p>
+<h3>If we can't turn your tool on</h3><p>We refund the monthly price you paid.</p>
+<h3>Charged twice or by mistake</h3><p>We refund the wrong charge in full.</p>
+<h3>CallReady</h3><p>If it does not work on your phone or computer and we can't fix it, write to us within 30 days of buying and we refund you.</p>
+<h3>How to ask</h3><p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> with the name and email you used at checkout. These rules do not take away any refund rights the law gives you.</p>
+<h2 id="using">Using the tools</h2>
+<h3>What we ask of you</h3><p>Give us correct information and keep it up to date. Follow the laws and rules for your own business, including calling, texting, call recording, licensing and advertising rules, and the rules of any site you post on. Only call or text people you are allowed to contact. Keep your passwords private.</p>
+<h3>What the tools can and can't do</h3><p>Some of our tools use AI, and AI can make mistakes. Check prices, hours, bookings and car details before you rely on them. The Voicemail Assistant is not an emergency service and can't call 911. Marketplace Car Lister prepares the ad, and you check it and post it. We do not promise a number of calls, bookings, customers or sales.</p>
+<h3>When something goes down</h3><p>Our tools depend on phone, internet and other services that can stop working. We work to get your tool back, but we can't promise it never stops.</p>
+<h3>Your information</h3><p>Your business information and your customers' information stay yours. Our <a href="privacy.html">privacy policy</a> explains how we handle it.</p>
+<h3>Turning off an account</h3><p>We can turn off an account used for fraud, spam, illegal calls or to harm others. If we close a tool for any other reason, we give you 30 days' notice and refund the time you paid for and did not get.</p>
+<h3>Limits</h3><p>The tools are provided as they are. As far as the law allows, we are not responsible for lost sales, lost calls or other indirect losses, and the most we owe you for a problem is what you paid us in the three months before it happened.</p>
+<h3>Law and changes</h3><p>The laws of Ohio apply to these terms. If we change them, we post the new version here and email customers on a monthly plan at least 30 days before it applies to them.</p>
+<h2 id="texts">Call alert texts</h2><p>This part covers the call alert text messages sent by USAPRE (registered as USA Preservation LLC) as part of the Voicemail Assistant.</p>
+<h3>What the program is</h3><p>The program is called USAPRE Voicemail Assistant call alerts. Our phone assistant answers calls that a business owner misses. After a call, we text the owner the caller's name, phone number and message, or their booking request. We do not send marketing texts in this program.</p>
+<h3>Who gets the texts</h3><p>Only business owners who use the Voicemail Assistant and have agreed to get these texts on the cell number they gave us.</p>
+<h3>How often</h3><p>Message frequency varies. It depends on how many calls the assistant answers, usually one text for each caller.</p>
+<h3>Cost</h3><p>Message and data rates may apply, depending on your mobile plan.</p>
+<h3>How to stop</h3><p>Reply STOP to any of these texts to end them. Reply START to get them again.</p>
+<h3>How to get help</h3><p>Reply HELP to any of these texts, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<h3>Delivery</h3><p>Texts can be delayed or not arrive. Wireless carriers are not liable for delayed or undelivered messages.</p>
+<h3>Privacy</h3><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
 <h2>Credits</h2><p>The 3D car on our home page is based on <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Darmstadt Graphics Group and Khronos, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We changed the paint, removed the logos and added our plates.</p></div></section>`;
 
 const optin = `<section class="band"><div class="wrap legal"><h1>How business owners agree to call alert texts</h1>
@@ -279,7 +308,7 @@ writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.
 writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');
 writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
 writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
-writeFileSync('terms.html', shell('Terms of service | USAPRE', 'Terms for USAPRE call alert text messages.', 'terms.html', terms));
+writeFileSync('terms.html', shell('Terms of service | USAPRE', 'USAPRE terms: prices, monthly billing, how to cancel, refunds, and call alert texts.', 'terms.html', terms));
 writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
 
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`), !FORM_KEY && 'form key'].filter(Boolean);
