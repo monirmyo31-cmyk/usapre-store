@@ -104,7 +104,7 @@ const tools = [
 ];
 
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
-const href = t => t.buy || `index.html?tool=${t.id}#counter`;
+const href = t => t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
 const SITE = 'https://usapre.com/';
@@ -129,43 +129,18 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <script src="stats.js?v=2" defer></script>
 </head>
 <body>
-<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
 <main>${main}</main>
-<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>${path ? '' : '<a class="dock" href="#counter">Ask for help</a>'}
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
 </body>
 </html>
 `;
 
 const pack = t => `<li class="pack t-${t.id}"><div class="top"><h3><a href="${pageHref(t)}">${t.name}</a></h3><span>${t.who}</span></div><div class="bubble">${art[t.id]}</div><div class="body"><p>${t.short}</p><div class="buy">${price(t)}<a class="btn" href="${href(t)}">${t.cta}</a><a class="more" href="${pageHref(t)}">See what it does</a></div></div></li>`;
 
-const shows = [
-  { id: 'voicemail', tab: 'A missed call', title: 'A missed call becomes a booked visit', head: 'Incoming call, 6:42 PM',
-    steps: [['them', 'Hi, our walk-in cooler stopped getting cold.'], ['us', "Sorry about that. I'm the assistant for the shop. Is there food at risk right now?"], ['them', 'Yes, we open at eleven tomorrow.'], ['us', 'I can request 8:00 AM tomorrow. What name and address should I put down?']],
-    out: ['Visit request', 'Tomorrow, 8:00 AM', 'Walk-in cooler not cooling. Food at risk.', 'Waiting for you to confirm'] },
-  { id: 'monster', tab: 'A car to list', title: 'One line becomes a finished ad', head: 'New car',
-    steps: [['them', '2023 Accord EX-L hybrid, 32k miles, white, black leather'], ['us', 'Found it: 2023 Honda Accord EX-L Hybrid.'], ['us', 'Filled in the engine, drive, interior and features.'], ['them', 'Price it at $27,500']],
-    out: ['Ad ready', '2023 Honda Accord EX-L Hybrid', '32,000 miles. White, black leather. $27,500.', 'Copy for Facebook or Craigslist'] },
-  { id: 'setter', tab: 'Leads to call', title: 'Your leads, dialed for you', head: 'Robert, Ohio. Picked up.',
-    steps: [['them', 'Hello?'], ['us', "Hi Robert, it's Chris. You clicked a card on Facebook about benefits."], ['them', 'Yes, I did.'], ['us', 'What day is good to go over it?'], ['them', 'Thursday, after three.']],
-    out: ['Appointment set', 'Thursday, 3:30 PM', 'Clicked a benefits card on Facebook.', 'Saved. The next lead is dialing.'] },
-];
-const show = (s, i) => `<div class="show t-${s.id}" id="show${i}" role="tabpanel" aria-labelledby="tab${i}"${i ? ' hidden' : ''}><div class="phone"><p class="cap">${s.head}</p>${s.steps.map(([w, x]) => `<p class="say ${w}">${x}</p>`).join('')}</div><div class="result"><h3>${s.title}</h3><div class="ticket"><span>${s.out[0]}</span><b>${s.out[1]}</b><p>${s.out[2]}</p><em>${s.out[3]}</em></div><div class="acts"><a class="btn" href="${pageHref(tools.find(t => t.id === s.id))}">See ${tools.find(t => t.id === s.id).name}</a><button class="btn alt replay" type="button">Play it again</button></div></div></div>`;
-const watch = `<section class="band watch" id="watch"><div class="wrap"><div class="wtop"><h2>Watch them work</h2><div class="tabs" role="tablist" aria-label="Examples">${shows.map((s, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="show${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${s.tab}</button>`).join('')}</div></div>${shows.map(show).join('')}<p class="made">Examples with made-up details.</p></div></section>`;
-
-const home = `
-<section class="board" id="tools"><div class="wrap">
-<div class="head"><h1>The tool store for your business</h1><p>Tools that answer your calls, book your appointments and write your listings. Need a better website or ads? We do those for you.</p></div>
-<div class="pick"><b>What do you need fixed?</b><ul>${tools.filter(t => !['callready', 'video'].includes(t.id)).map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}</a></li>`).join('')}</ul></div><ul class="wall">${tools.map(pack).join('\n')}</ul>
-</div></section>
-${watch}
-<section class="band"><div class="wrap find"><div><h2>What do you need fixed?</h2><p>Start with the problem and go straight to the right tool.</p></div>
-<ul class="jobs">${tools.map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}<span>${t.name}</span></a></li>`).join('')}</ul></div></section>
-<section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
-<div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
-<div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
-<div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
-</div></div></section>
-<section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
+// The contact page: the form, then how buying works.
+const contact = `
+<section class="band counter" id="counter"><div class="wrap"><div><h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">Contact us</h1><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
 <div id="plans" hidden><fieldset><legend>Pick your plan</legend>
 <label class="plan"><input type="radio" name="plan" value="one" checked><span>Just me</span><b>$19 a month</b></label>
@@ -206,16 +181,12 @@ $('ask').addEventListener('submit',async e=>{
   }catch{$('note').textContent='That did not send. Please try again, or write to '+to+'.'}
   clearTimeout(late);send.disabled=false;
 });
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('.show')];
-let timer;
-const play=p=>{clearInterval(timer);const parts=[...p.querySelectorAll('.say,.ticket')];parts.forEach(e=>e.classList.remove('wait'));if(still)return;parts.forEach(e=>e.classList.add('wait'));let n=0;const next=()=>{parts[n++].classList.remove('wait');if(n===parts.length)clearInterval(timer)};next();timer=setInterval(next,1100)};
-const pick=i=>{tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;panels[j].hidden=j!==i});play(panels[i])};
-tabs.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=(i+d+tabs.length)%tabs.length;pick(j);tabs[j].focus()}}});
-document.querySelectorAll('.replay').forEach((b,i)=>b.onclick=()=>play(panels[i]));
-const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){seen.disconnect();play(panels.find(p=>!p.hidden))}},{threshold:.35});seen.observe(document.getElementById('watch'));
-const eyes=document.querySelector('.eyes');
-if(eyes&&!still)addEventListener('pointermove',e=>{const r=eyes.ownerSVGElement.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/3,d=Math.hypot(x,y)||1,k=Math.min(7,d/20);eyes.setAttribute('transform','translate('+x/d*k+' '+y/d*k+')')},{passive:true});
-}</script>`;
+}</script>
+<section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
+<div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
+<div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
+<div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
+</div></div></section>`;
 
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
@@ -257,7 +228,8 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <h2>How to stop</h2><p>Reply STOP to any of these texts to end them. Reply START to get them again.</p>
 <h2>How to get help</h2><p>Reply HELP to any of these texts, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
 <h2>Delivery</h2><p>Texts can be delayed or not arrive. Wireless carriers are not liable for delayed or undelivered messages.</p>
-<h2>Privacy</h2><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p></div></section>`;
+<h2>Privacy</h2><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
+<h2>Credits</h2><p>The 3D car on our home page is based on <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> by Darmstadt Graphics Group and Khronos, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We changed the paint, removed the logos and added our plates.</p></div></section>`;
 
 const optin = `<section class="band"><div class="wrap legal"><h1>How business owners agree to call alert texts</h1>
 <p>Last updated: December 22, 2026</p>
@@ -269,8 +241,29 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-writeFileSync('index.html', shell('USAPRE | Business tools: missed-call assistant, appointment setter, car lister', HOME_DESC, '', home, 'video/voicemail.jpg',
-  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] }));
+const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 1;   // raise V when home.js or home.css changes
+// The front page is the 3D box shop. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
+const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
+  { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'USAPRE', url: SITE, publisher: { '@id': SITE + '#org' } }] });
+const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
+writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preconnect"')) + `<link rel="stylesheet" href="home.css?v=${V}">
+<script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
+<script src="stats.js?v=2" defer></script>
+<script src="home.js?v=${V}" defer></script>
+</head>
+<body>
+<h1 aria-label="Open one. USAPRE, the tool store for your business."><span>Open</span><span>one.</span></h1>
+<canvas id="gl" aria-hidden="true"></canvas><p id="load" role="status">Loading the boxes</p>
+<header><a class="logo" href="index.html">USAPRE</a><button id="all" type="button" aria-pressed="false">See the whole shelf</button><a class="helpme" href="contact.html#counter">Ask for help</a></header>
+<div id="now" aria-live="polite"><h2>${tools[0].name}</h2><p>${tools[0].short}</p><b>${costText(tools[0])}</b></div>
+<div id="ctl"><button id="prev" type="button" aria-label="Previous box">←</button><button id="open" type="button">Open the box</button><button id="flip" type="button">Read the back</button><button id="next" type="button" aria-label="Next box">→</button></div>
+<aside id="panel"></aside>
+<nav id="list" aria-label="All tools"><p>Tools that answer your calls, book your appointments and write your listings. Need a better website or ads? We do those for you.</p><ul>${tools.map(t => `<li><a href="${pageHref(t)}">${t.name}</a>: ${t.short} ${t.who}. ${costText(t)}.</li>`).join('')}</ul></nav>
+<footer id="foot"><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Demos use made-up details.</span></footer>
+</body>
+</html>
+`);
+writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
   const ld = { '@context': 'https://schema.org', '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.audience || t.who.replace(/^For /, '') }, provider: ORG, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'video/' + t.id + '.jpg' };
@@ -278,7 +271,7 @@ for (const t of tools) {
   writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', ld));
 }
 const day = new Date().toISOString().slice(0, 10);
-writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'contact.html', 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
 writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');

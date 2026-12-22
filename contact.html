@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact USAPRE | Ask about a tool</title>
+<meta name="description" content="Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.">
+<link rel="canonical" href="https://usapre.com/contact.html">
+<meta property="og:site_name" content="USAPRE"><meta property="og:title" content="Contact USAPRE | Ask about a tool"><meta property="og:description" content="Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email."><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/contact.html"><meta property="og:image" content="https://usapre.com/img/home.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Contact USAPRE | Ask about a tool"><meta name="twitter:description" content="Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email."><meta name="twitter:image" content="https://usapre.com/img/home.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="store.css?v=16">
+<script src="stats.js?v=2" defer></script>
+</head>
+<body>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
+<main>
+<section class="band counter" id="counter"><div class="wrap"><div><h1 style="font-size:clamp(2.2rem,4vw,3.2rem)">Contact us</h1><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
+<form id="ask"><label for="tool">Tool<select id="tool"><option value="voicemail">Voicemail Assistant</option><option value="setter">Appointment Setter (coming soon)</option><option value="monster">Marketplace Car Lister</option><option value="website">Website Redesigner</option><option value="marketing">Marketing</option><option value="callready">CallReady</option><option value="video">Video Editing Tool (coming soon)</option><option value="">Not sure yet</option></select></label>
+<div id="plans" hidden><fieldset><legend>Pick your plan</legend>
+<label class="plan"><input type="radio" name="plan" value="one" checked><span>Just me</span><b>$19 a month</b></label>
+<label class="plan"><input type="radio" name="plan" value="team"><span>Whole dealership</span><b>$499 setup</b></label></fieldset>
+<div id="reps" hidden><label for="people">How many reps do you have?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1"></label><p class="teamout" role="status"></p><p class="setupfee" hidden>Plus a $499 one-time setup fee.</p></div></div>
+<label for="who">Your name<input id="who" autocomplete="name" required></label>
+<label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
+<label for="biz">Your business<input id="biz" autocomplete="organization"></label>
+<label for="site" id="site-row" hidden>Your website now<input id="site" inputmode="url" autocomplete="url" placeholder="yourbusiness.com, or none yet"></label>
+<label for="msg"><span id="ask-what">What do you need it to do?</span><textarea id="msg"></textarea></label>
+<button class="btn" type="submit">Send</button><p id="note" role="status">This goes straight to us. We reply to your email.</p></form>
+</div></section>
+<script>{
+const to="support@usapre.com",key="a52c77fd-1d8d-43bd-b6a0-152c8e2ed6d3",$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
+if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
+const whole=()=>document.querySelector('[name=plan]:checked').value==='team';
+const quote=()=>{if(!whole())return '$19 a month';const n=Number($('people').value);return Number.isInteger(n)&&n>=2&&n<=200?'$'+(n*1330/100).toLocaleString('en-US',{minimumFractionDigits:2}).replace('.00','')+' a month':''};
+const asks={website:'What do you want to change?',marketing:'What do you want to promote?'};
+const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('plans').hidden=$('tool').value!=='monster';$('site-row').hidden=$('tool').value!=='website';$('reps').hidden=!whole();document.querySelector('.teamout').textContent=quote()||($('people').value?'Type a number from 2 to 200.':'');document.querySelector('.setupfee').hidden=!quote()};
+if(ask.get('plan')==='team')document.querySelector('[value=team]').checked=true;
+$('tool').addEventListener('change',plans);$('people').addEventListener('input',plans);document.querySelectorAll('[name=plan]').forEach(r=>r.addEventListener('change',plans));plans();
+$('ask').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=$('tool').selectedOptions[0].text,car=$('tool').value==='monster';
+  if(car&&!quote()){$('people').focus();return}
+  const row={access_key:key,subject:'Tool request: '+t,from_name:'usapre.com',email:$('mail').value,Tool:t};
+  if(car){row.Plan=whole()?'Whole dealership, '+$('people').value+' reps':'One person';row.Price=quote()+(whole()?', plus $499 one-time setup':'')}
+  row.Name=$('who').value;row.Business=$('biz').value||'none given';
+  if($('tool').value==='website')row['Website now']=$('site').value||'none given';
+  row.Message=$('msg').value||'none given';
+  const send=$('ask').querySelector('[type=submit]'),stop=new AbortController(),late=setTimeout(()=>stop.abort(),20000);
+  send.disabled=true;$('note').textContent='Sending...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(row),signal:stop.signal});
+    if(!r.ok||!(await r.json()).success)throw 0;
+    $('note').textContent='Sent. We will reply to '+row.email+'.';$('msg').value='';
+    document.dispatchEvent(new CustomEvent('asked',{detail:$('tool').value||'not_sure'}));
+  }catch{$('note').textContent='That did not send. Please try again, or write to '+to+'.'}
+  clearTimeout(late);send.disabled=false;
+});
+}</script>
+<section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
+<div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
+<div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
+<div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
+</div></div></section></main>
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:support@usapre.com">support@usapre.com</a><a href="voicemail-assistant.html">Voicemail Assistant</a><a href="appointment-setter.html">Appointment Setter</a><a href="marketplace-car-lister.html">Marketplace Car Lister</a><a href="website-redesigner.html">Website Redesigner</a><a href="marketing.html">Marketing</a><a href="callready.html">CallReady</a><a href="video-editing-tool.html">Video Editing Tool</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
+</body>
+</html>
