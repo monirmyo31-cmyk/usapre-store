@@ -45,40 +45,40 @@ const tools = [
       ['Books call-backs', 'When a lead calls you back, they pick a day and time, and you get a short summary.']],
     demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Clicked a benefits card on Facebook.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
     facts: ['With the power dialer, you talk to your leads yourself.', 'No price is shown yet and no payment is taken.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
-  { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', soon: true, who: 'For car dealerships',
+  { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', who: 'For car dealerships',
     short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles, and the ad is ready to post.",
     lead: "Take photos, add the mileage, and it fills in the car's details, suggests a price and writes the ad.",
-    status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'Listing every car takes too long',
+    status: 'Works on iPhone, Android, Windows and Mac.', cta: "Let's set it up", job: 'Listing every car takes too long',
     feats: [['Reads the car from photos', 'Make, model, colors, features, and the VIN or mileage if a photo shows it.'],
       ['Fills in the specs', 'Trim, engine, drive and equipment, from the photos, the VIN or one typed line.'],
       ['Suggests a price', 'It looks at similar cars for sale near you and shows you the links.'],
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ['No price is shown yet and no payment is taken.', 'Made for iPhone, Android, Windows and Mac.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
-  { id: 'website', name: 'Website Redesigner', page: 'website-redesigner', soon: true, service: true, who: 'Upgrade your website right now',
+    facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+  { id: 'website', name: 'Website Redesigner', page: 'website-redesigner', service: true, who: 'Upgrade your website right now',
     h1: 'Upgrade your website right now', audience: 'Businesses with a website that could look better', seoTitle: 'Website Redesigner: upgrade your business website | USAPRE',
-    seoDesc: 'Send us your website and we redesign it. Good sites get better, bad ones get fixed. No website yet? We build your first one. Coming soon.',
+    seoDesc: 'Send us your website and we redesign it. Good sites get better, bad ones get fixed. No website yet? We build your first one. Ask for a price.',
     short: 'Got a good website? We make it better. Got a bad one? We fix it up so you can be proud to send people there.',
     lead: 'People look you up before they call. Send us your website and we redesign it, so they like what they see.',
-    status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'My website needs an upgrade',
+    status: 'Every website is different, so send us yours and we give you a price.', cta: 'Talk to us about your website', job: 'My website needs an upgrade',
     feats: [['Your site is already good', 'We keep your logo, your colors and what works. Then we make the first screen hit harder, the buttons clearer and the phone view better.'],
       ['Your site looks bad', 'We rebuild the look from the ground up around your business and your photos. Your phone number, address, services and prices carry over.'],
       ["You don't have a site", 'Tell us what you do and send your photos and logo. We build your first one.'],
       ['Your customers are on their phones', 'We design it for a small screen too, so calling you takes one tap.'],
       ['You see it before anyone else', 'You look over the new version and ask for changes before it goes live.']],
     demo: `<div class="card"><i>Before</i><b>A roofing company's old website</b><p>Tiny words, dozens of menu buttons, and the phone number is hard to find.</p></div><div class="card"><b>After</b><p>Big photos of the work, five clear sections, and a call button that stays on the screen.</p><div class="chips"><span class="on">Looks good</span><span>Change something</span></div></div>`,
-    facts: ['No price is shown yet and no payment is taken.', "We don't make up reviews, awards or numbers. What your site says about you stays true.", 'Small or blurry photos hold a website back. Send the biggest ones you have.', 'Your current website stays up while we work on the new one.'] },
-  { id: 'marketing', name: 'Marketing', page: 'marketing', soon: true, service: true, who: 'For businesses that want more customers',
+    facts: ['There is no set price. It depends on your website and what you want changed.', 'You know the price before you decide.', "We don't make up reviews, awards or numbers. What your site says about you stays true.", 'Small or blurry photos hold a website back. Send the biggest ones you have.', 'Your current website stays up while we work on the new one.'] },
+  { id: 'marketing', name: 'Marketing', page: 'marketing', service: true, who: 'For businesses that want more customers',
     short: 'Want to run ads for your business? Tell us what you sell and we help you get it in front of people.',
     lead: "Tell us what you want to promote and who you want to reach. We put together a plan for your ads and go over it with you.",
-    status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'I want to run ads for my business',
+    status: 'Every business is different, so contact us first and we give you a price for yours.', cta: 'Contact us now', job: 'I want to run ads for my business',
     feats: [['Start with your goal', 'More calls, more bookings, more sales, or getting your name out there.'],
       ['Get a plan', 'What to advertise, who should see it and where it should run.'],
       ['Get a price', 'We tell you what it costs before any work starts.'],
       ['Run your ads', 'Nothing runs until you say yes to it.']],
     demo: `<div class="card"><i>Request</i><b>Ads for a repair shop</b><p>We want more calls from people who live near us.</p></div><div class="card"><b>Your ad plan</b><p>Ready for you to look over</p><div class="chips"><span class="on">Looks good</span><span>Change something</span></div></div>`,
-    facts: ['No price is shown yet and no payment is taken.', "Nobody can promise how many customers an ad will bring, and we don't either."] },
+    facts: ['There is no set price. It depends on what you want to run.', 'You know the price and your ad budget before you decide.', "Nobody can promise how many customers an ad will bring, and we don't either."] },
   { id: 'callready', name: 'CallReady', page: 'callready', who: 'For Arabic speakers going for call center jobs',
     short: 'Practice the English interview out loud, with instant feedback.',
     lead: 'A speaking course for call center interviews. You hear the interviewer or the customer, answer out loud, and see what you did well and what you missed.',
@@ -159,13 +159,17 @@ const home = `
 ${watch}
 <section class="band"><div class="wrap find"><div><h2>What do you need fixed?</h2><p>Start with the problem and go straight to the right tool.</p></div>
 <ul class="jobs">${tools.map(t => `<li class="t-${t.id}"><a href="${pageHref(t)}">${t.job}<span>${t.name}</span></a></li>`).join('')}</ul></div></section>
-<section class="band mist" id="buying"><div class="wrap"><h2>How buying works</h2><div class="ways">
+<section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
 <div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
-<div><h3>Have it set up for you</h3><p>Voicemail Assistant</p><ol><li>Pay online at checkout.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
-<div><h3>Coming soon</h3><p>${tools.filter(t => t.soon).map(t => t.name).join(', ')}</p><ol><li>Press "Tell me when it's ready" on the one you want.</li><li>Send us the email it writes for you.</li><li>We email you when it's ready. You pay nothing now.</li></ol></div>
+<div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
+<div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
 </div></div></section>
-<section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Ask us about a tool, or tell us which one you're waiting for. We'll reply by email.</p></div>
+<section class="band counter" id="counter"><div class="wrap"><div><h2>Ask at the counter</h2><p>Tell us what you want and a little about your business. We'll reply with the next steps to get you set up.</p></div>
 <form id="ask"><label for="tool">Tool<select id="tool">${tools.map(t => `<option value="${t.id}">${t.name}${t.soon ? ' (coming soon)' : ''}</option>`).join('')}<option value="">Not sure yet</option></select></label>
+<div id="plans" hidden><fieldset><legend>Pick your plan</legend>
+<label class="plan"><input type="radio" name="plan" value="one" checked><span>Just me</span><b>$19 a month</b></label>
+<label class="plan"><input type="radio" name="plan" value="team"><span>Whole dealership</span><b>$499 setup</b></label></fieldset>
+<div id="reps" hidden><label for="people">How many reps do you have?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1"></label><p class="teamout" role="status"></p><p class="setupfee" hidden>Plus a $499 one-time setup fee.</p></div></div>
 <label for="who">Your name<input id="who" autocomplete="name" required></label>
 <label for="biz">Your business<input id="biz" autocomplete="organization"></label>
 <label for="site" id="site-row" hidden>Your website now<input id="site" inputmode="url" autocomplete="url" placeholder="yourbusiness.com, or none yet"></label>
@@ -175,14 +179,18 @@ ${watch}
 <script>{
 const to=${JSON.stringify(CONTACT_EMAIL)},$=i=>document.getElementById(i),ask=new URLSearchParams(location.search),q=ask.get('tool');
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
+const whole=()=>document.querySelector('[name=plan]:checked').value==='team';
+const quote=()=>{if(!whole())return '$19 a month';const n=Number($('people').value);return Number.isInteger(n)&&n>=2&&n<=200?'$'+(n*1330/100).toLocaleString('en-US',{minimumFractionDigits:2}).replace('.00','')+' a month':''};
 const asks={website:'What do you want to change?',marketing:'What do you want to promote?'};
-const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('site-row').hidden=$('tool').value!=='website';};
-$('tool').addEventListener('change',plans);plans();
+const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('plans').hidden=$('tool').value!=='monster';$('site-row').hidden=$('tool').value!=='website';$('reps').hidden=!whole();document.querySelector('.teamout').textContent=quote()||($('people').value?'Type a number from 2 to 200.':'');document.querySelector('.setupfee').hidden=!quote()};
+if(ask.get('plan')==='team')document.querySelector('[value=team]').checked=true;
+$('tool').addEventListener('change',plans);$('people').addEventListener('input',plans);document.querySelectorAll('[name=plan]').forEach(r=>r.addEventListener('change',plans));plans();
 $('ask').addEventListener('submit',e=>{
   e.preventDefault();
   if(!to){$('note').textContent="Preview only: the store's contact address has not been added yet.";return}
-  const t=$('tool').selectedOptions[0].text;
-  location.href='mailto:'+to+'?subject='+encodeURIComponent('Tool request: '+t)+'&body='+encodeURIComponent('Tool: '+t+'\\nName: '+$('who').value+'\\nBusiness: '+$('biz').value+($('tool').value==='website'?'\\nWebsite now: '+($('site').value||'none given'):'')+'\\n\\n'+$('msg').value);
+  const t=$('tool').selectedOptions[0].text,car=$('tool').value==='monster';
+  if(car&&!quote()){$('people').focus();return}
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('Tool request: '+t)+'&body='+encodeURIComponent('Tool: '+t+(car?'\\nPlan: '+(whole()?'Whole dealership, '+$('people').value+' reps':'One person')+'\\nPrice: '+quote()+(whole()?', plus $499 one-time setup':''):'')+'\\nName: '+$('who').value+'\\nBusiness: '+$('biz').value+($('tool').value==='website'?'\\nWebsite now: '+($('site').value||'none given'):'')+'\\n\\n'+$('msg').value);
   $('note').textContent='If your email app did not open, write to '+to+'.';
 });
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('.show')];
