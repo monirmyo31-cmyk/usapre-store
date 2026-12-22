@@ -130,7 +130,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE</a><nav aria-label="Main"><a href="index.html#tools">All tools</a><a href="index.html#buying">How buying works</a><a class="help" href="index.html#counter">Ask for help</a></nav></div></header><div class="awning" aria-hidden="true"></div>
 <main>${main}</main>
-<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><span>&copy; 2026 USAPRE</span></div></footer>${path ? '' : '<a class="dock" href="#counter">Ask for help</a>'}
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>${path ? '' : '<a class="dock" href="#counter">Ask for help</a>'}
 </body>
 </html>
 `;
@@ -234,6 +234,18 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 <h2>Your choices</h2><p>You can ask the business you called to delete the details from your call.</p></div></section>`;
 
 mkdirSync('img', { recursive: true });
+const terms = `<section class="band"><div class="wrap legal"><h1>Terms of service</h1>
+<p>Last updated: December 22, 2026</p>
+<p>These terms cover the call alert text messages sent by USAPRE (registered as USA Preservation LLC) as part of the Voicemail Assistant.</p>
+<h2>What the program is</h2><p>The program is called USAPRE Voicemail Assistant call alerts. Our phone assistant answers calls that a business owner misses. After a call, we text the owner the caller's name, phone number and message, or their booking request. We do not send marketing texts in this program.</p>
+<h2>Who gets the texts</h2><p>Only business owners who use the Voicemail Assistant and have agreed to get these texts on the cell number they gave us.</p>
+<h2>How often</h2><p>Message frequency varies. It depends on how many calls the assistant answers, usually one text for each caller.</p>
+<h2>Cost</h2><p>Message and data rates may apply, depending on your mobile plan.</p>
+<h2>How to stop</h2><p>Reply STOP to any of these texts to end them. Reply START to get them again.</p>
+<h2>How to get help</h2><p>Reply HELP to any of these texts, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<h2>Delivery</h2><p>Texts can be delayed or not arrive. Wireless carriers are not liable for delayed or undelivered messages.</p>
+<h2>Privacy</h2><p>Our <a href="privacy.html">privacy policy</a> explains how we handle information. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p></div></section>`;
+
 writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e5aa8"/><path d="M14 48V18h8l10 15 10-15h8v30h-9V33l-9 13-9-13v15z" fill="#ffe14a"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
 writeFileSync('index.html', shell('USAPRE | Business tools: missed-call assistant, appointment setter, car lister', HOME_DESC, '', home, 'video/voicemail.jpg',
@@ -245,12 +257,13 @@ for (const t of tools) {
   writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', ld));
 }
 const day = new Date().toISOString().slice(0, 10);
-writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'privacy.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
 writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');
 writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
 writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
+writeFileSync('terms.html', shell('Terms of service | USAPRE', 'Terms for USAPRE call alert text messages.', 'terms.html', terms));
 
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`)].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
