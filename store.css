@@ -181,3 +181,9 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}legend{fo
 @keyframes hang{0%{transform:rotate(5deg)}30%{transform:rotate(-3deg)}60%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}@keyframes ring{0%,60%,100%{transform:rotate(0)}64%,72%,80%{transform:rotate(-3deg)}68%,76%,84%{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:no-preference){.wall .pack{animation:hang 1.3s ease-out both}.wall .pack:nth-child(2n){animation-delay:.12s}.wall .pack:nth-child(3n){animation-delay:.22s}.wall .pack:first-child .bubble svg{animation:ring 3.4s 1.4s infinite;transform-origin:50% 85%}}
 .dock{display:none}@media(max-width:700px){.dock{display:flex;position:fixed;inset:auto 0 0;z-index:6;background:var(--tag);color:var(--ink);min-height:58px;align-items:center;justify-content:center;font-weight:800;text-decoration:none}body:has(.dock) footer{padding-bottom:90px}}
+
+/* visitor statistics question (Europe only) and privacy page switch */
+.okstats{position:fixed;inset:auto 16px 16px auto;z-index:7;display:flex;flex-wrap:wrap;gap:10px;width:min(420px,100% - 32px);padding:16px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px}
+.okstats p{flex:1 0 100%;font-size:1rem}.okstats .btn{flex:1;min-height:46px}
+@media(max-width:700px){body:has(.dock) .okstats{bottom:74px}}
+.legal .btn{margin-top:10px}
