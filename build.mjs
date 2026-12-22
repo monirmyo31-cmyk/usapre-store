@@ -37,7 +37,7 @@ const tools = [
   { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', who: 'For insurance agents and agencies',
     short: 'Dials your leads for you and shows who it is while it rings.',
     lead: 'It calls your leads one after another and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.',
-    status: 'Early access: set up with you and tested together before you use it on real calls.', cta: 'Ask for early access', job: 'I spend my day dialing instead of talking',
+    status: 'Early access: set up with you and tested together before you use it on real calls.', cta: "Tell me when it's ready", job: 'I spend my day dialing instead of talking',
     feats: [['Power dialer', 'It dials your list one lead at a time. When a person answers, they are talking to you.'],
       ['Lead card on every call', 'Name, state, notes and their local time, on screen while it rings.'],
       ['One-tap results', 'Appointment set, call back, not interested. Then the next lead dials. Export the list to Excel any time.'],
@@ -48,7 +48,7 @@ const tools = [
   { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', who: 'For car dealerships',
     short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles, and the ad is ready to post.",
     lead: "Take photos, add the mileage, and it fills in the car's details, suggests a price and writes the ad.",
-    status: 'Works on iPhone, Android, Windows and Mac.', cta: 'Get it set up', job: 'Listing every car takes too long',
+    status: 'Works on iPhone, Android, Windows and Mac.', cta: "Tell me when it's ready", job: 'Listing every car takes too long',
     feats: [['Reads the car from photos', 'Make, model, colors, features, and the VIN or mileage if a photo shows it.'],
       ['Fills in the specs', 'Trim, engine, drive and equipment, from the photos, the VIN or one typed line.'],
       ['Suggests a price', 'It looks at similar cars for sale near you and shows you the links.'],
@@ -61,7 +61,7 @@ const tools = [
     seoDesc: 'Send us your website and we redesign it. Good sites get better, bad ones get fixed. No website yet? We build your first one. Ask for a price.',
     short: 'Got a good website? We make it better. Got a bad one? We fix it up so you can be proud to send people there.',
     lead: 'People look you up before they call. Send us your website and we redesign it, so they like what they see.',
-    status: 'Every website is different, so send us yours and we give you a price.', cta: 'Upgrade my website', job: 'My website needs an upgrade',
+    status: 'Every website is different, so send us yours and we give you a price.', cta: "Tell me when it's ready", job: 'My website needs an upgrade',
     feats: [['Your site is already good', 'We keep your logo, your colors and what works. Then we make the first screen hit harder, the buttons clearer and the phone view better.'],
       ['Your site looks bad', 'We rebuild the look from the ground up around your business and your photos. Your phone number, address, services and prices carry over.'],
       ["You don't have a site", 'Tell us what you do and send your photos and logo. We build your first one.'],
@@ -72,7 +72,7 @@ const tools = [
   { id: 'marketing', name: 'Marketing', page: 'marketing', service: true, who: 'For businesses that want more customers',
     short: 'Want to run ads for your business? Tell us what you sell and we help you get it in front of people.',
     lead: "Tell us what you want to promote and who you want to reach. We put together a plan for your ads and go over it with you.",
-    status: 'Every business is different, so contact us first and we give you a price for yours.', cta: 'Talk to us about ads', job: 'I want to run ads for my business',
+    status: 'Every business is different, so contact us first and we give you a price for yours.', cta: "Tell me when it's ready", job: 'I want to run ads for my business',
     feats: [['Start with your goal', 'More calls, more bookings, more sales, or getting your name out there.'],
       ['Get a plan', 'What to advertise, who should see it and where it should run.'],
       ['Get a price', 'We tell you what it costs before any work starts.'],
@@ -207,7 +207,7 @@ if(eyes&&!still)addEventListener('pointermove',e=>{const r=eyes.ownerSVGElement.
 const product = t => `
 <section class="board t-${t.id}"><div class="wrap prod">
 <div class="pack"><div class="top"><h3>${t.name}</h3><span>${t.who}</span></div><div class="bubble">${art[t.id]}</div></div>
-<div class="info"><h1>${t.h1 || t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts">${t.id === 'monster' ? `<a class="btn" href="${href(t)}">Just me</a><a class="btn" href="index.html?tool=monster&amp;plan=team#counter">Whole dealership</a>` : `<a class="btn" href="${href(t)}">${t.cta}</a>`}${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
+<div class="info"><h1>${t.h1 || t.name}</h1><p class="lead">${t.lead}</p>${price(t)}<div class="acts"><a class="btn" href="${href(t)}">${t.cta}</a>${t.free ? `<a class="btn alt" href="${t.free}">Try the free sample</a>` : '<a class="btn alt" href="#video">Watch the video</a>'}</div><p class="stat">${t.status}</p></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
 <div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=3" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=3" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=3" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
