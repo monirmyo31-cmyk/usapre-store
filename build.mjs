@@ -282,7 +282,7 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 10;   // raise V when home.js changes
+const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 11;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
@@ -304,7 +304,8 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 <style>${readFileSync('home.css', 'utf8')}</style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
 <script src="stats.js?v=3" defer></script>
-<script type="module" src="home.js?v=${V}"></script>
+<script>/* a dropped connection: ask for the page's script again, up to 8 times */function again(n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='home.js?v=${V}&r='+n;s.onerror=function(){n<8&&again(n+1)};document.head.append(s)},600*n)}</script>
+<script type="module" src="home.js?v=${V}" onerror="again(1)"></script>
 </head>
 <body>
 <header><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg?v=2" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"><img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
