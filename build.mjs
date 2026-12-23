@@ -125,7 +125,7 @@ const href = t => t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
 const SITE = 'https://usapre.com/';
-const SOCIAL = ['https://www.facebook.com/profile.php?id=61598060512797', 'https://www.youtube.com/@usaprecom', 'https://www.linkedin.com/company/usaprecom'];   // add Instagram / YouTube here when they exist
+const SOCIAL = ['https://www.facebook.com/profile.php?id=61598185731571', 'https://www.youtube.com/@usaprecom', 'https://www.linkedin.com/company/usaprecom'];   // add Instagram / YouTube here when they exist
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
 const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/logo.png', description: 'USAPRE makes tools for American businesses that answer missed calls and write car listings, and redesigns websites and runs marketing. Based in Strongsville, Ohio.', areaServed: 'US', sameAs: SOCIAL,
   address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
