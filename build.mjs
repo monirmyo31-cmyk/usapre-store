@@ -209,9 +209,9 @@ const product = t => `
 <div class="shot"><img src="img/tools/${t.id}.jpg" srcset="img/tools/${t.id}-600.webp 600w, img/tools/${t.id}-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" width="1200" height="1248" alt="${PIC[t.id]}" fetchpriority="high"></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
-<div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=3" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=3" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=3" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
-<p class="vmsg" role="status"></p><p class="vlink"><a href="video/${t.id}.mp4?v=3">Video not playing? Open it by itself</a></p>
-<p>Example with made-up details. The voices are AI.</p></div></section>
+<div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=4" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=4" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=4" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
+<p class="vmsg" role="status"></p><p class="vlink"><a href="video/${t.id}.mp4?v=4">Video not playing? Open it by itself</a></p>
+<p>Example with made-up details.</p></div></section>
 <section class="band t-${t.id}" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
