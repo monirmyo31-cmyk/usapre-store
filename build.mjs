@@ -139,7 +139,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="canonical" href="https://usapre.com/${path}">${GOOGLE_VERIFY ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ''}
 <meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
-<link rel="icon" href="/img/icon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="/img/icon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=3"><meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="store.css?v=22">
 <script src="stats.js?v=3" defer></script>
@@ -282,7 +282,7 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 9;   // raise V when home.js changes
+const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 10;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
@@ -293,9 +293,9 @@ const HOME = {   // order, one line and the everyday problem for each tool
   voicemail: ['Answers the calls you miss, takes the message and books the visit.', 'I miss calls while I work'],
   monster: ['Snap the car, type the miles, and the ad is ready to post.', 'Listing every car takes too long'],
   website: ['Got a good website? We make it better. Got a bad one? We fix it up.', 'My website needs an upgrade'],
-  marketing: ['Tell us what you sell and we help you get it in front of people.', 'I want to run ads'],
-  setter: ['Dials your leads for you and shows who it is while it rings.', 'I spend my day dialing'],
-  video: ['Upload your video and get it back edited, captioned and ready to post.', 'My videos never get edited'] };
+  marketing: ['Tell us what you sell and we help you get it in front of people.', 'We need more customers'],
+  setter: ['Dials your leads for you and shows who it is while it rings.', 'I want to automate my dialing'],
+  video: ['Upload your video and get it back edited, captioned and ready to post.', 'I need to hire someone to edit my videos'] };
 const homeCost = { voicemail: '$79 a month + $399 one-time setup', monster: '$19 a month per person' };
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
@@ -335,6 +335,7 @@ for (const g of guides) {
 // CallReady is sold on Gumroad only. Old links to its page go there.
 writeFileSync('callready.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>CallReady</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=https://monirmyo.gumroad.com/l/callready"><p><a href="https://monirmyo.gumroad.com/l/callready">CallReady</a></p></html>');
 const day = new Date().toISOString().slice(0, 10);
+writeFileSync('site.webmanifest', JSON.stringify({ name: 'USAPRE', short_name: 'USAPRE', start_url: '/', display: 'browser', background_color: '#eff2eb', theme_color: '#0f3d2e', icons: [{ src: '/img/striped-u-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/striped-u-512.png', sizes: '512x512', type: 'image/png' }, { src: '/img/striped-u-mask-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }));
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), ...guides.map(g => g.page), 'contact.html', 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
