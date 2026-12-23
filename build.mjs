@@ -56,7 +56,7 @@ const tools = [
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+    facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have. The $499 setup covers one dealership location. Each extra location has its own setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
   { id: 'website', name: 'Website Redesigner', page: 'website-redesigner', service: true, who: 'Upgrade your website right now',
     h1: 'Upgrade your website right now', audience: 'Businesses with a website that could look better', seoTitle: 'Website Redesigner: upgrade your business website | USAPRE',
     seoDesc: 'Send us your website and we redesign it. Good sites get better, bad ones get fixed. No website yet? We build your first one. Ask for a price.',
@@ -111,7 +111,7 @@ const FAQ = {
     ['How much does it cost?', '$79 a month plus a $399 one-time setup fee. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each.'],
     ['Do I keep my own phone number?', 'Yes. Your phone carrier forwards the calls you do not answer to your assistant. Your customers call the same number as always.'], CANCEL],
   monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. It fills in the details, suggests a price from similar cars for sale near you, and writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
-    ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has.'],
+    ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has. The $499 setup covers one dealership location. Each extra location has its own setup fee.'],
     ['Does it post the ad for me?', 'It prepares the ad and you post it with copy buttons. Facebook Marketplace and Craigslist do not let outside apps post single cars for you.'], CANCEL],
   website: [['What if my website is already good?', 'We keep your logo, your colors and what works, then make the first screen stronger, the buttons clearer and the phone view better.'],
     ['What if I do not have a website?', 'Tell us what your business does and send your photos and logo. We build your first one.'],
@@ -176,7 +176,7 @@ const contact = `
 <div id="plans" hidden><fieldset><legend>Pick your plan</legend>
 <label class="plan"><input type="radio" name="plan" value="one" checked><span>Just me</span><b>$19 a month</b></label>
 <label class="plan"><input type="radio" name="plan" value="team"><span>Whole dealership</span><b>$499 setup</b></label></fieldset>
-<div id="reps" hidden><label for="people">How many reps do you have?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1"></label><p class="teamout" role="status"></p><p class="setupfee" hidden>Plus a $499 one-time setup fee.</p></div></div>
+<div id="reps" hidden><label for="people">How many reps do you have?<input id="people" type="number" inputmode="numeric" min="2" max="200" step="1"></label><p class="teamout" role="status"></p><p class="setupfee" hidden>Plus a $499 one-time setup fee. It covers one dealership location. Each extra location has its own setup fee.</p></div></div>
 <label for="who">Your name<input id="who" autocomplete="name" required></label>
 <label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
 <label for="biz">Your business<input id="biz" autocomplete="organization"></label>
