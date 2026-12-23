@@ -282,7 +282,7 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 11;   // raise V when home.js changes
+const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 12;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
