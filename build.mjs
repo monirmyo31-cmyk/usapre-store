@@ -154,13 +154,13 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="canonical" href="https://usapre.com/${path}">${GOOGLE_VERIFY ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ''}
 <meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
-<link rel="icon" href="/img/icon-96.png" sizes="96x96" type="image/png"><link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="/img/icon-96.png?v=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=21">
+<link rel="stylesheet" href="store.css?v=22">
 <script src="stats.js?v=3" defer></script>
 </head>
 <body>
-<header class="sign"><div class="wrap"><a class="logo" href="index.html">USAPRE<img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"><img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
 <main>${main}</main>
 <footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
 </body>
@@ -299,7 +299,6 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <p>"This is USAPRE. When our Voicemail Assistant answers a call you missed, we can text you the caller's name, phone number and message, or their booking request. You'll usually get one text for each caller, so how many you get depends on your calls. Message and data rates may apply. You can reply STOP at any time to end the texts, or HELP for help. Our terms and privacy policy are at usapre.com. Do you agree to get these texts, and what cell number should we send them to?"</p>
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
-writeFileSync('img/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path fill="#fff" d="M32 50.5Q27.1 50.5 23.5 48.6Q19.9 46.6 18 43Q16 39.4 16 34.4V14H23.5V34.4Q23.5 37.2 24.6 39.3Q25.6 41.4 27.5 42.5Q29.5 43.6 32 43.6Q34.6 43.6 36.5 42.5Q38.4 41.4 39.4 39.3Q40.5 37.2 40.5 34.4V14H47.9V34.4Q47.9 39.3 46 42.9Q44 46.6 40.4 48.5Q36.8 50.5 32 50.5Z"/></svg>');
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
 const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 8;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
@@ -327,7 +326,7 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 <script type="module" src="home.js?v=${V}"></script>
 </head>
 <body>
-<header><a class="logo" href="index.html">USAPRE<img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
+<header><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"><img class="flag" src="img/flag.svg" alt="" width="38" height="20"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
 <main>
 <section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"><div class="pane on" style="--room:${ROOM.intro[0]}"><h1>Tools that work while you work.</h1><p>Real tools for American businesses. They answer, book, post and sell.</p><div class="cta"><a class="go" href="#needs" data-go="1">See the tools</a></div>${shot('intro', true)}</div>${homeTools.map(paneOf).join('')}</div><script>{const e=document.querySelector('.pane');e.style.setProperty('--cut',e.firstElementChild.offsetTop+'px')}</script><i id="beam" aria-hidden="true"></i>
 <div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs">${homeTools.map(t => `<button type="button" aria-label="${t.name}">${t.name}</button>`).join('')}</div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
