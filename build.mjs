@@ -1,5 +1,6 @@
 // Builds the store pages. Edit the settings below, then run:  node build.mjs
 // "node build.mjs --release" fails while the contact address is missing.
+import { guides } from './guides.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
@@ -8,7 +9,6 @@ const PRICE = {             // shown on the yellow sticker; '' = "Ask for a pric
   voicemail: ['$79', '/month', '+ $399 one-time setup'],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
   monster: ['$19', '/month per person', ''],
-  callready: ['$9', '', 'Pay once'],
 };
 
 const shadow = (y, r = 84) => `<ellipse cx="120" cy="${y}" rx="${r}" ry="8" fill="#b9c9e0"/>`;
@@ -18,13 +18,12 @@ const art = {
   setter: svg('Calendar with a booked appointment', `${shadow(154)}<rect x="46" y="28" width="148" height="122" rx="10" fill="#fff" stroke="#10192b" stroke-width="4"/><path d="M46 62V38a10 10 0 0 1 10-10h128a10 10 0 0 1 10 10v24z" fill="#127a50"/><g fill="#10192b"><rect x="76" y="16" width="9" height="26" rx="4.5"/><rect x="155" y="16" width="9" height="26" rx="4.5"/></g><g fill="#d5e0ef">${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${63 + c * 30}" y="${72 + r * 24}" width="24" height="17" rx="3"/>`).join('')).join('')}</g><rect x="117" y="91" width="36" height="27" rx="5" fill="#ffe14a" stroke="#10192b" stroke-width="3"/><path d="M127 104l6 6 11-12" fill="none" stroke="#10192b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
   monster: svg('Orange monster with a car in its mouth', `${shadow(156, 86)}<path d="M66 40L54 12l30 14zM174 40l12-28-30 14z" fill="#10192b"/><path d="M52 154V76c0-82 136-82 136 0v78l-17-11-17 11-17-11-17 11-17-11-17 11-17-11z" fill="#f5922a"/><path d="M160 27c18 10 28 27 28 49v78l-17-11-11 7z" fill="#d97714"/><g fill="#fff"><circle cx="97" cy="54" r="17"/><circle cx="143" cy="54" r="17"/></g><g class="eyes" fill="#10192b"><circle cx="98" cy="56" r="8"/><circle cx="142" cy="56" r="8"/></g><path d="M66 82h108v22c0 34-108 34-108 0z" fill="#10192b"/><path d="M72 82h12l-6 11zM156 82h12l-6 11z" fill="#fff"/><path d="M80 115v-6c1-7 6-9 13-10l10-11h30l13 11c10 1 14 3 14 10v6z" fill="#fff"/><path d="M99 99l7-7h10v7zM120 92h11l8 7h-19z" fill="#1e5aa8"/><g fill="#10192b" stroke="#fff" stroke-width="3"><circle cx="99" cy="115" r="7"/><circle cx="142" cy="115" r="7"/></g>`),
   video: svg('Film clapperboard with a captioned video', `${shadow(156)}<rect x="44" y="58" width="152" height="94" rx="9" fill="#10192b"/><path d="M42 54l7-25a6 6 0 0 1 7-4l134 8-4 23z" fill="#10192b"/><path d="M62 27l-12 27h22l12-25zM106 30l-12 24h22l12-23zM150 33l-12 22h22l11-21z" fill="#fff"/><rect x="54" y="68" width="132" height="74" rx="5" fill="#7a2f8f"/><path d="M110 78l26 15-26 15z" fill="#ffe14a"/><rect x="74" y="118" width="92" height="16" rx="4" fill="#fff"/><path d="M82 126h26M114 126h16M136 126h22" stroke="#10192b" stroke-width="5" stroke-linecap="round"/>`),
-  callready: svg('Call center headset', `${shadow(158, 80)}<path d="M62 98V84c0-76 116-76 116 0v14" fill="none" stroke="#10192b" stroke-width="13"/><path d="M74 58c14-26 78-26 92 0" fill="none" stroke="#4b5b7a" stroke-width="4" stroke-linecap="round"/><rect x="46" y="84" width="33" height="52" rx="14" fill="#1e5aa8"/><rect x="161" y="84" width="33" height="52" rx="14" fill="#1e5aa8"/><path d="M180 84c8 0 14 6 14 14v24c0 8-6 14-14 14z" fill="#143f78"/><path d="M62 134c4 16 20 17 42 16" fill="none" stroke="#10192b" stroke-width="6" stroke-linecap="round"/><rect x="100" y="141" width="32" height="16" rx="8" fill="#d93a25"/><path d="M98 76h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6h-22l-10 9v-9h-12a6 6 0 0 1-6-6V82a6 6 0 0 1 6-6z" fill="#ffe14a"/><path d="M103 87h34M103 97h22" stroke="#10192b" stroke-width="4" stroke-linecap="round"/>`),
   website: svg('Web page under construction with a crane hook', `${shadow(154, 88)}<rect x="40" y="40" width="160" height="110" rx="9" fill="#fff" stroke="#10192b" stroke-width="4"/><path d="M40 62V49a9 9 0 0 1 9-9h142a9 9 0 0 1 9 9v13z" fill="#0b7285"/><g fill="#fff"><circle cx="53" cy="51" r="4"/><circle cx="66" cy="51" r="4"/><circle cx="79" cy="51" r="4"/></g><rect x="52" y="72" width="62" height="10" rx="3" fill="#10192b"/><g fill="#d5e0ef"><rect x="52" y="90" width="56" height="7" rx="3"/><rect x="52" y="102" width="46" height="7" rx="3"/></g><rect x="52" y="118" width="40" height="18" rx="4" fill="#d93a25"/><rect x="126" y="104" width="62" height="34" rx="5" fill="none" stroke="#8fa2bd" stroke-width="3" stroke-dasharray="7 6"/><path d="M157 4v34" stroke="#10192b" stroke-width="4"/><path d="M157 38l-25 22M157 38l25 22" stroke="#10192b" stroke-width="3"/><rect x="126" y="60" width="62" height="34" rx="5" fill="#ffe14a" stroke="#10192b" stroke-width="3"/><path d="M136 86l12-13 9 8 7-6 13 11z" fill="#10192b"/>`),
   marketing: svg('Megaphone announcing an ad', `${shadow(156, 82)}<path d="M84 104l12 42a7 7 0 0 0 7 5h11a7 7 0 0 0 7-9l-11-36z" fill="#10192b"/><path d="M66 60h34v52H66a18 18 0 0 1-18-18V78a18 18 0 0 1 18-18z" fill="#fff" stroke="#10192b" stroke-width="4"/><path d="M98 58l66-34v122l-66-34z" fill="#b02a6b"/><path d="M98 92l66 12v42l-66-34z" fill="#8a1f53"/><rect x="158" y="16" width="14" height="138" rx="7" fill="#10192b"/><path d="M184 58l18-13M188 85h24M184 112l18 13" stroke="#ffe14a" stroke-width="9" stroke-linecap="round"/><path d="M60 78v16" stroke="#8fa2bd" stroke-width="5" stroke-linecap="round"/>`),
 };
 
 const tools = [
-  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', who: 'For trades, repair shops and local service businesses',
+  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', seoTitle: 'Missed Call Answering Service for Small Business | USAPRE', seoDesc: 'Voicemail Assistant answers the calls your business misses, takes the message and books the visit. Keep your number. $79 a month plus $399 setup.', who: 'For trades, repair shops and local service businesses',
     short: 'Answers the calls you miss, takes the message and books the visit.',
     lead: "When you can't pick up, an assistant answers for your business, helps the caller and passes you the details.",
     status: 'Pay online now. Then we set it up with you, one business at a time. You keep your own number.', cta: 'Buy now', buy: 'https://buy.stripe.com/bJefZj1zla08eQKaMTbII00', job: "I miss calls while I'm working",
@@ -35,7 +34,7 @@ const tools = [
       ['Lets you practice first', 'Talk to your own assistant in the app and hear how it handles a customer.']],
     demo: `<div class="card"><i>Urgent</i><b>Dana, (216) 555-0142</b><p>Walk-in cooler is warm and stock is at risk. Asked for someone today.</p><div class="chips"><span>Call back</span><span>Read the call</span></div></div><div class="card"><b>Visit request, Tuesday 10:00 AM</b><p>Ice machine not filling. New customer, address saved.</p><div class="chips"><span class="on">Confirm</span><span>Cancel</span></div></div>`,
     facts: ['$79 a month includes 200 minutes of answered calls. Extra minutes are 35 cents each.', 'Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
-  { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', soon: true, who: 'For insurance agents and agencies',
+  { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', soon: true, seoTitle: 'Power Dialer for Insurance Agents, Coming Soon | USAPRE', seoDesc: 'Appointment Setter dials your insurance leads one after another and shows who it is while it rings. Coming soon. Ask us to tell you when it is ready.', who: 'For insurance agents and agencies',
     short: 'Dials your leads for you and shows who it is while it rings.',
     lead: 'It calls your leads one after another and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.',
     status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'I spend my day dialing instead of talking',
@@ -46,19 +45,19 @@ const tools = [
       ['Books call-backs', 'When a lead calls you back, they pick a day and time, and you get a short summary.']],
     demo: `<div class="card"><b>Now talking with Robert</b><p>Ohio, 2:14 PM his time. Clicked a benefits card on Facebook.</p><div class="chips"><span class="on">Appointment set</span><span>Call back</span><span>Not interested</span><span>Do not call</span></div></div><div class="card"><b>Booked for Thursday, 3:30 PM</b><p>Wants to go over benefits with his wife on the call.</p></div>`,
     facts: ['With the power dialer, you talk to your leads yourself.', 'No price is shown yet and no payment is taken.', 'Leads are called during the day in their own time zone.', 'You are responsible for your own licensing, calling permissions and company approvals.', 'It does not give quotes or insurance advice.'] },
-  { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', who: 'For car dealerships',
-    short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles, and the ad is ready to post.",
-    lead: "Take photos, add the mileage, and it fills in the car's details, suggests a price and writes the ad.",
+  { id: 'monster', name: 'Marketplace Car Lister', page: 'marketplace-car-lister', seoTitle: 'Facebook Marketplace Car Listing Tool for Dealers | USAPRE', seoDesc: 'Marketplace Car Lister writes your Facebook Marketplace and Craigslist car ads from photos. $19 a month for one person, plans for whole dealerships.', who: 'For car dealerships',
+    short: "Facebook Marketplace ads from your car photos. Snap the car, type the miles and your price, and the ad is ready to post.",
+    lead: "Take photos, type the mileage and your price, and it fills in the car's details and writes the ad.",
     status: 'Works on iPhone, Android, Windows and Mac.', cta: "Let's set it up", job: 'Listing every car takes too long',
     feats: [['Reads the car from photos', 'Make, model, colors, features, and the VIN or mileage if a photo shows it.'],
       ['Fills in the specs', 'Trim, engine, drive and equipment, from the photos, the VIN or one typed line.'],
-      ['Suggests a price', 'It looks at similar cars for sale near you and shows you the links.'],
+      ['Uses your price', 'You type the mileage and what you want for the car. The ad uses your number.'],
       ['Writes each ad', 'Tabs for Facebook, Craigslist, Instagram and more, with one-tap copy buttons.'],
       ['Exports your inventory', 'Feed files for sites that take dealer inventory.']],
     demo: `<div class="card"><p>2023 Honda Accord EX-L hybrid, 32k miles, $27,500, white, black leather</p></div><div class="card"><b>2023 Honda Accord EX-L Hybrid</b><p>32,000 miles, white with black leather. $27,500.</p><div class="chips"><span class="on">Copy for Facebook</span><span>Copy for Craigslist</span><span>Instagram</span></div></div>`,
-    facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have. The $499 setup covers one dealership location. Each extra location has its own setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading and price lookup use your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
+    facts: ['Two plans. One person is $19 a month with no setup fee. A whole dealership, 2 or more people, pays a $499 one-time setup fee plus a monthly total based on how many reps you have. The $499 setup covers one dealership location. Each extra location has its own setup fee.', "It prepares the ad and you post it. Facebook Marketplace and Craigslist don't let outside apps post single cars for you.", 'Photo reading uses your own AI account, and we help you set it up.', 'If no VIN is visible, it may ask you to confirm the year.', 'Check the details and price before you post. Every field can be edited.', 'Inventory feeds need an account with each listing site.'] },
   { id: 'website', name: 'Website Redesigner', page: 'website-redesigner', service: true, who: 'Upgrade your website right now',
-    h1: 'Upgrade your website right now', audience: 'Businesses with a website that could look better', seoTitle: 'Website Redesigner: upgrade your business website | USAPRE',
+    h1: 'Upgrade your website right now', audience: 'Businesses with a website that could look better', seoTitle: 'Website Redesign Service for Small Business | USAPRE',
     seoDesc: 'Send us your website and we redesign it. Good sites get better, bad ones get fixed. No website yet? We build your first one. Ask for a price.',
     short: 'Got a good website? We make it better. Got a bad one? We fix it up so you can be proud to send people there.',
     lead: 'People look you up before they call. Send us your website and we redesign it, so they like what they see.',
@@ -70,7 +69,7 @@ const tools = [
       ['You see it before anyone else', 'You look over the new version and ask for changes before it goes live.']],
     demo: `<div class="card"><i>Before</i><b>A roofing company's old website</b><p>Tiny words, dozens of menu buttons, and the phone number is hard to find.</p></div><div class="card"><b>After</b><p>Big photos of the work, five clear sections, and a call button that stays on the screen.</p><div class="chips"><span class="on">Looks good</span><span>Change something</span></div></div>`,
     facts: ['There is no set price. It depends on your website and what you want changed.', 'You know the price before you decide.', "We don't make up reviews, awards or numbers. What your site says about you stays true.", 'Small or blurry photos hold a website back. Send the biggest ones you have.', 'Your current website stays up while we work on the new one.'] },
-  { id: 'marketing', name: 'Marketing', page: 'marketing', service: true, who: 'For businesses that want more customers',
+  { id: 'marketing', name: 'Marketing', page: 'marketing', service: true, seoTitle: 'Advertising Help for Small Business | USAPRE Marketing', seoDesc: 'Want more calls or bookings? We plan ads for your business, tell you the price first and run nothing until you say yes.', who: 'For businesses that want more customers',
     short: 'Want to run ads for your business? Tell us what you sell and we help you get it in front of people.',
     lead: "Tell us what you want to promote and who you want to reach. We put together a plan for your ads and go over it with you.",
     status: 'Every business is different, so contact us first and we give you a price for yours.', cta: 'Contact us now', job: 'I want to run ads for my business',
@@ -80,18 +79,8 @@ const tools = [
       ['Run your ads', 'Nothing runs until you say yes to it.']],
     demo: `<div class="card"><i>Request</i><b>Ads for a repair shop</b><p>We want more calls from people who live near us.</p></div><div class="card"><b>Your ad plan</b><p>Ready for you to look over</p><div class="chips"><span class="on">Looks good</span><span>Change something</span></div></div>`,
     facts: ['There is no set price. It depends on what you want to run.', 'You know the price and your ad budget before you decide.', "Nobody can promise how many customers an ad will bring, and we don't either."] },
-  { id: 'callready', name: 'CallReady', page: 'callready', who: 'For Arabic speakers going for call center jobs',
-    short: 'Practice the English interview out loud, with instant feedback.',
-    lead: 'A speaking course for call center interviews. You hear the interviewer or the customer, answer out loud, and see what you did well and what you missed.',
-    status: 'Start right away after you pay.', cta: 'Buy now', buy: 'https://monirmyo.gumroad.com/l/callready', free: 'https://monirmyo.gumroad.com/l/callready-free', job: 'I have a call center interview in English',
-    feats: [['25 interview questions', 'Each has a follow-up that pushes back, like a real interviewer.'],
-      ['20 customer calls', 'Turn by turn, from friendly to furious.'],
-      ['6 levels', 'From phone screening to Team Leader. Every level is open from day one.'],
-      ['Pronunciation drills', '24 sound pairs and 46 sentences to hear and repeat.'],
-      ['A model answer every time', 'With a short tip in Egyptian Arabic and English.']],
-    demoNote: 'CallReady on a phone', demo: `<img src="img/callready.png" width="1280" height="720" alt="CallReady: 6 levels, 25 interview questions with follow-ups, 20 customer calls, for computer and phone" style="border-radius:8px;height:auto">`,
-    facts: ['On a computer it is one file that opens in Google Chrome. On a phone it is a private link you add to your home screen.', 'Speaking needs Chrome with internet, and Chrome may send your audio to Google to turn it into text. You can type instead.', "Feedback covers what you said. It doesn't grade your accent or grammar.", 'The recorded voices are AI-generated.', 'It is practice, not a certificate or a job promise.'] },
-  { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, who: 'For businesses and creators who post video',
+
+  { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, seoTitle: 'Video Editing for Small Business, Coming Soon | USAPRE', seoDesc: 'Upload a raw video and get it back edited, captioned and ready to post. Coming soon. Ask us to tell you when it is ready.', who: 'For businesses and creators who post video',
     short: 'Being built: upload your videos and get them back edited, captioned and ready to post.',
     lead: 'You film it and upload it. The tool is being built to handle the editing, captions and subtitles.',
     status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'I film videos but never get them edited',
@@ -104,13 +93,13 @@ const tools = [
 ];
 
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost"><span class="price"><b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
-const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', callready: 'CallReady interview practice on a tablet with a headset', setter: 'A calendar and a phone showing a booked appointment', video: 'A video being edited and captioned on a monitor' };
+const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', setter: 'A calendar and a phone showing a booked appointment', video: 'A video being edited and captioned on a monitor' };
 const CANCEL = ['How do I cancel?', `Email ${CONTACT_EMAIL} before your next monthly charge. There is no cancellation fee, and it keeps working until the end of the month you paid for.`];
 const FAQ = {
   voicemail: [['What does the Voicemail Assistant do?', 'It answers calls your business misses, talks with the caller, takes the message and books a visit for you to confirm. You see the messages, bookings and call transcripts in a phone app.'],
     ['How much does it cost?', '$79 a month plus a $399 one-time setup fee. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each.'],
     ['Do I keep my own phone number?', 'Yes. Your phone carrier forwards the calls you do not answer to your assistant. Your customers call the same number as always.'], CANCEL],
-  monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. It fills in the details, suggests a price from similar cars for sale near you, and writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
+  monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. You type the mileage and your price, it fills in the details from the photos, and it writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
     ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has. The $499 setup covers one dealership location. Each extra location has its own setup fee.'],
     ['Does it post the ad for me?', 'It prepares the ad and you post it with copy buttons. Facebook Marketplace and Craigslist do not let outside apps post single cars for you.'], CANCEL],
   website: [['What if my website is already good?', 'We keep your logo, your colors and what works, then make the first screen stronger, the buttons clearer and the phone view better.'],
@@ -120,22 +109,18 @@ const FAQ = {
   marketing: [['What does USAPRE do for my marketing?', 'We put together an ad plan for your business: what to advertise, who should see it and where it should run. Nothing runs until you say yes to it.'],
     ['How much does it cost?', 'It depends on what you want to run. You know our price and your ad budget before you decide.'],
     ['Do you promise results?', 'No. Nobody can promise how many customers an ad will bring, and we do not either.']],
-  callready: [['What is CallReady?', 'A speaking course for call center job interviews in English. You hear the interviewer or the customer, answer out loud, and see what you did well and what you missed.'],
-    ['How much does it cost?', '$9, paid once. There is no subscription, and there is a free sample to try first.'],
-    ['Does it work on a phone?', 'Yes. On a phone it is a private link you add to your home screen. On a computer it is one file that opens in Google Chrome.'],
-    ['Will it get me the job?', 'It is practice, not a certificate or a job promise.']],
   setter: [['What will Appointment Setter do?', 'It dials your list one lead at a time and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.'],
     ['Can I buy it now?', 'Not yet. Ask us to tell you when it is ready, and you pay nothing now.'],
     ['Who is it for?', 'Insurance agents and agencies. You are responsible for your own licensing, calling permissions and company approvals.']],
   video: [['What will the Video Editing Tool do?', 'You upload a raw video and get it back edited, captioned and ready to post.'],
     ['Can I buy it now?', 'Not yet. It is still being built. Ask us to tell you when it is ready, and you pay nothing now.']],
-  home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls, Marketplace Car Lister writes car ads, and CallReady helps people practice for call center interviews. We also redesign websites and help with marketing.'],
-    ['How much do the tools cost?', 'Voicemail Assistant is $79 a month plus $399 one-time setup. Marketplace Car Lister is $19 a month for one person. CallReady is $9, paid once. Websites and marketing are priced for each business before any work starts.'],
+  home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls and Marketplace Car Lister writes car ads. We also redesign websites and help with marketing.'],
+    ['How much do the tools cost?', 'Voicemail Assistant is $79 a month plus $399 one-time setup. Marketplace Car Lister is $19 a month for one person. Websites and marketing are priced for each business before any work starts.'],
     ['Can the Voicemail Assistant use my phone number?', 'Yes. You keep your own number. Your phone carrier forwards the calls you do not answer to your assistant.'],
     CANCEL, ['How do I reach USAPRE?', `Use the contact form on usapre.com or email ${CONTACT_EMAIL}. We reply by email.`]] };
 const qa = id => FAQ[id].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`)}</p></details>`).join('');
 const qaData = id => ({ '@type': 'FAQPage', mainEntity: FAQ[id].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const TERMS_NOTE = { voicemail: 'Renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>', callready: 'One payment, no renewal. <a href="terms.html#refunds">Terms and refunds</a>' };
+const TERMS_NOTE = { voicemail: 'Renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>' };
 const href = t => t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
@@ -213,8 +198,7 @@ $('ask').addEventListener('submit',async e=>{
   clearTimeout(late);send.disabled=false;
 });
 }</script>
-<section class="band mist" id="buying"><div class="wrap"><h2>Three ways to buy</h2><div class="ways">
-<div><h3>Buy it and start now</h3><p>CallReady</p><ol><li>Pay online at checkout.</li><li>Open your download or your phone link.</li><li>Start using it right away.</li></ol></div>
+<section class="band mist" id="buying"><div class="wrap"><h2>Two ways to buy</h2><div class="ways">
 <div><h3>Have it set up for you</h3><p>Voicemail Assistant (pay online first), Marketplace Car Lister</p><ol><li>Pay online, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then start using it.</li></ol></div>
 <div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
 </div></div></section>`;
@@ -232,7 +216,7 @@ const product = t => `
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
 <section class="band mist"><div class="wrap"><h2>${t.soon ? 'Good to know' : 'Good to know before you buy'}</h2><ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join('')}</ul></div></section>
 <section class="band" id="questions"><div class="wrap"><h2>Questions</h2><div class="qa">${qa(t.id)}</div></div></section>
-<section class="band mist"><div class="wrap"><h2>More tools</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div></div></section>
+<section class="band mist"><div class="wrap"><h2>More tools</h2><div class="others">${tools.filter(o => o !== t).map(o => `<a class="t-${o.id}" href="${pageHref(o)}">${o.name}</a>`).join('')}</div>${guides.some(g => g.tool === t.id) ? `<h2 style="margin-top:44px">Helpful pages</h2><div class="others">${guides.filter(g => g.tool === t.id).map(g => `<a href="${g.page}">${g.name}</a>`).join('')}</div>` : ''}</div></section>
 <script src="video.js?v=4" defer></script>`;
 
 const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy policy</h1>
@@ -258,7 +242,6 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <div class="rates"><table><thead><tr><th scope="col">Tool</th><th scope="col">Setup, one time</th><th scope="col">Price</th></tr></thead><tbody>
 <tr><th scope="row">Voicemail Assistant</th><td>$399</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
 <tr><th scope="row">Marketplace Car Lister</th><td>None for one person. $499 for a dealership (2 or more people). The $499 setup covers one dealership location. Each extra location has its own setup fee.</td><td>$19 a month for one person. For a dealership, the monthly total depends on how many reps you have, and we tell you the total before you pay.</td></tr>
-<tr><th scope="row">CallReady</th><td>None</td><td>$9, paid once.</td></tr>
 <tr><th scope="row">Website Redesigner, Marketing</th><td colspan="2">We give you a price in writing first. It says what is included, when you pay, and what happens if you cancel. Nothing starts until you say yes.</td></tr></tbody></table></div>
 <p>Setup and the first month are charged when you buy. Checkout shows the total before you pay. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
 <h3>Monthly plans renew by themselves</h3><p>We charge your card every month, starting from the day you buy, until you cancel. There is no long contract and no cancellation fee.</p>
@@ -270,7 +253,6 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <h3>Monthly price</h3><p>We do not refund part of a month. Cancel any time to stop the next charge.</p>
 <h3>If we can't turn your tool on</h3><p>We refund the monthly price you paid.</p>
 <h3>Charged twice or by mistake</h3><p>We refund the wrong charge in full.</p>
-<h3>CallReady</h3><p>If it does not work on your phone or computer and we can't fix it, write to us within 30 days of buying and we refund you.</p>
 <h3>How to ask</h3><p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> with the name and email you used at checkout. These rules do not take away any refund rights the law gives you.</p>
 <h2 id="using">Using the tools</h2>
 <h3>What we ask of you</h3><p>Give us correct information and keep it up to date. Follow the laws and rules for your own business, including calling, texting, call recording, licensing and advertising rules, and the rules of any site you post on. Only call or text people you are allowed to contact. Keep your passwords private.</p>
@@ -300,22 +282,21 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Business tools: missed-call assistant, appointment setter, car lister', V = 8;   // raise V when home.js changes
+const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 9;   // raise V when home.js changes
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
 const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
 // [wall, floor] colors must match `look` in site-3d.js. Pictures in img/home are taken from the 3D itself (stills.py).
-const ROOM = { intro: ['#eef0ea', '#ccd5ca'], voicemail: ['#e3ebe2', '#b9cabb'], monster: ['#efe9dd', '#d3c5ab'], website: ['#e2eaec', '#b7c9ce'], marketing: ['#f1e5de', '#d9bcab'], callready: ['#e4e9f0', '#bcc8d8'], setter: ['#e8ebdc', '#c4cba6'], video: ['#ebe6ea', '#c8bcc8'] };
+const ROOM = { intro: ['#eef0ea', '#ccd5ca'], voicemail: ['#e3ebe2', '#b9cabb'], monster: ['#efe9dd', '#d3c5ab'], website: ['#e2eaec', '#b7c9ce'], marketing: ['#f1e5de', '#d9bcab'], setter: ['#e8ebdc', '#c4cba6'], video: ['#ebe6ea', '#c8bcc8'] };
 const HOME = {   // order, one line and the everyday problem for each tool
   voicemail: ['Answers the calls you miss, takes the message and books the visit.', 'I miss calls while I work'],
   monster: ['Snap the car, type the miles, and the ad is ready to post.', 'Listing every car takes too long'],
   website: ['Got a good website? We make it better. Got a bad one? We fix it up.', 'My website needs an upgrade'],
   marketing: ['Tell us what you sell and we help you get it in front of people.', 'I want to run ads'],
-  callready: ['Practice the English interview out loud, with instant feedback.', 'I have an interview in English'],
   setter: ['Dials your leads for you and shows who it is while it rings.', 'I spend my day dialing'],
   video: ['Upload your video and get it back edited, captioned and ready to post.', 'My videos never get edited'] };
-const homeCost = { voicemail: '$79 a month + $399 one-time setup', monster: '$19 a month per person', callready: '$9, pay once' };
+const homeCost = { voicemail: '$79 a month + $399 one-time setup', monster: '$19 a month per person' };
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
 const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${TERMS_NOTE[t.id] ? `<p class="fine">${TERMS_NOTE[t.id]}</p>` : ''}${shot(t.id)}</div>`;
@@ -347,8 +328,14 @@ for (const t of tools) {
   if (!t.soon && num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock' };
   writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', { '@context': 'https://schema.org', '@graph': [ORG, ld, qaData(t.id), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'USAPRE', item: SITE }, { '@type': 'ListItem', position: 2, name: t.name, item: SITE + pageHref(t) }] }] }));
 }
+for (const g of guides) {
+  const t = tools.find(t => t.id === g.tool), ld = { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebPage', name: g.h1, description: g.desc, url: SITE + g.page, about: { '@type': 'Service', name: t.name, url: SITE + pageHref(t), provider: { '@id': SITE + '#org' } } }, { '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@type': 'BreadcrumbList', itemListElement: [['USAPRE', SITE], [t.name, SITE + pageHref(t)], [g.name, SITE + g.page]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] };
+  writeFileSync(g.page, shell(g.title, g.desc, g.page, `<section class="band"><div class="wrap legal"><h1>${g.h1}</h1><p class="lead">${g.lead}</p>${g.body}<p style="margin-top:36px"><a class="btn" href="${pageHref(t)}">See ${t.name}</a></p></div></section><section class="band mist" id="questions"><div class="wrap"><h2>Questions</h2><div class="qa">${g.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`, 'img/tools/' + g.tool + '.jpg', ld));
+}
+// CallReady is sold on Gumroad only. Old links to its page go there.
+writeFileSync('callready.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>CallReady</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=https://monirmyo.gumroad.com/l/callready"><p><a href="https://monirmyo.gumroad.com/l/callready">CallReady</a></p></html>');
 const day = new Date().toISOString().slice(0, 10);
-writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), 'contact.html', 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...tools.map(pageHref), ...guides.map(g => g.page), 'contact.html', 'privacy.html', 'terms.html'].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 // Old address of the car tool, kept so links already sent out still work.
 writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');
@@ -358,7 +345,7 @@ writeFileSync('terms.html', shell('Terms of service | USAPRE', 'USAPRE terms: pr
 writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
 
 writeFileSync('404.html', shell('Page not found | USAPRE', 'That page is not here. Find the tool you need at usapre.com.', '404.html', `<section class="band"><div class="wrap legal"><h1>That page isn't here.</h1><p>The address may be old or have a typo. Here is everything we do.</p></div><div class="wrap"><div class="others">${tools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="contact.html">Contact us</a></div></div></section>`).replace('<link rel="canonical" href="https://usapre.com/404.html">', '<meta name="robots" content="noindex"><base href="/">'));
-writeFileSync('llms.txt', `# USAPRE\n\n> ${ORG.description} Legal name: USA Preservation LLC. Contact: ${CONTACT_EMAIL}. Address: 17785 Whitney Road, Strongsville, Ohio 44136.\n\n## Tools and services\n\n${homeTools.map(t => `- [${t.name}](${SITE}${pageHref(t)}): ${HOME[t.id][0]} ${t.audience ? `For ${t.audience[0].toLowerCase() + t.audience.slice(1)}` : t.who}. ${costText(t)}.`).join('\n')}\n\n## Questions\n\n${FAQ.home.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## More\n\n- [Contact](${SITE}contact.html)\n- [Terms, billing and refunds](${SITE}terms.html)\n- [Privacy policy](${SITE}privacy.html)\n`);
+writeFileSync('llms.txt', `# USAPRE\n\n> ${ORG.description} Legal name: USA Preservation LLC. Contact: ${CONTACT_EMAIL}. Address: 17785 Whitney Road, Strongsville, Ohio 44136.\n\n## Tools and services\n\n${homeTools.map(t => `- [${t.name}](${SITE}${pageHref(t)}): ${HOME[t.id][0]} ${t.audience ? `For ${t.audience[0].toLowerCase() + t.audience.slice(1)}` : t.who}. ${costText(t)}.`).join('\n')}\n\n## Questions\n\n${FAQ.home.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Guides\n\n${guides.map(g => `- [${g.name}](${SITE}${g.page}): ${g.desc}`).join('\n')}\n\n## More\n\n- [Contact](${SITE}contact.html)\n- [Terms, billing and refunds](${SITE}terms.html)\n- [Privacy policy](${SITE}privacy.html)\n`);
 const open = [!CONTACT_EMAIL && 'contact address', ...tools.filter(t => !t.soon && !PRICE[t.id]).map(t => `price for ${t.name}`), !FORM_KEY && 'form key'].filter(Boolean);
 console.log(open.length ? `Built. Still open: ${open.join(', ')}` : 'Built. Ready.');
 if (process.argv.includes('--release') && !(CONTACT_EMAIL && FORM_KEY)) process.exit(1);
