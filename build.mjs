@@ -1,7 +1,7 @@
 // Builds the store pages. Edit the settings below, then run:  node build.mjs
 // "node build.mjs --release" fails while the contact address is missing.
 import { guides } from './guides.mjs';
-import { SETUP, TRIAL } from './deal.mjs';
+import { SETUP, TRIAL, TRIAL_CHECKOUT } from './deal.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
@@ -24,7 +24,7 @@ const art = {
 };
 
 const tools = [
-  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', seoTitle: 'Missed Call Answering Service for Small Business | USAPRE', seoDesc: `Voicemail Assistant answers the calls your business misses, takes the message and books the visit. Keep your number. Try it free for ${TRIAL.days} days, no payment up front.`, who: 'For trades, repair shops and local service businesses',
+  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', seoTitle: 'Missed Call Answering Service for Small Business | USAPRE', seoDesc: `Voicemail Assistant answers the calls your business misses, takes the message and books the visit. Keep your number. Try it free for ${TRIAL.days} days.`, who: 'For trades, repair shops and local service businesses',
     short: 'Answers the calls you miss, takes the message and books the visit.',
     lead: "When you can't pick up, an assistant answers for your business, helps the caller and passes you the details.",
     status: 'We set it up with you, one business at a time. You keep your own number.', cta: 'Start my free trial', trial: 'free-trial.html', buy: 'https://buy.stripe.com/bJefZj1zla08eQKaMTbII00', job: "I miss calls while I'm working",
@@ -34,7 +34,7 @@ const tools = [
       ['Knows your regulars', 'Import your contacts and known callers are greeted by name.'],
       ['Lets you practice first', 'Talk to your own assistant in the app and hear how it handles a customer.']],
     demo: `<div class="card"><i>Urgent</i><b>Dana, (216) 555-0142</b><p>Walk-in cooler is warm and stock is at risk. Asked for someone today.</p><div class="chips"><span>Call back</span><span>Read the call</span></div></div><div class="card"><b>Visit request, Tuesday 10:00 AM</b><p>Ice machine not filling. New customer, address saved.</p><div class="chips"><span class="on">Confirm</span><span>Cancel</span></div></div>`,
-    facts: [`The free trial is ${TRIAL.days} days and up to ${TRIAL.minutes} minutes of answered calls. No card, no payment up front. It starts with the first missed call your phone sends to the assistant.`, '$79 a month includes 200 minutes of answered calls. Extra minutes are 35 cents each.', 'Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
+    facts: [`The free trial is ${TRIAL.days} days and up to ${TRIAL.minutes} minutes of answered calls. It starts when you finish checkout. Cancel before it ends and you pay nothing.`, '$79 a month includes 200 minutes of answered calls. Extra minutes are 35 cents each.', 'Your phone carrier forwards unanswered calls to the assistant. Nothing is installed on your phone for calls to work.', 'Your business gets its own assistant line.', 'You see messages, bookings and call transcripts in a simple phone app.', 'Text alerts need a carrier registration before they can be switched on. Until then, everything shows in the app.', 'The assistant is AI. Bookings are requests until you confirm them.'] },
   { id: 'setter', name: 'Appointment Setter', page: 'appointment-setter', soon: true, seoTitle: 'Power Dialer for Insurance Agents, Coming Soon | USAPRE', seoDesc: 'Appointment Setter dials your insurance leads one after another and shows who it is while it rings. Coming soon. Ask us to tell you when it is ready.', who: 'For insurance agents and agencies',
     short: 'Dials your leads for you and shows who it is while it rings.',
     lead: 'It calls your leads one after another and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.',
@@ -93,15 +93,15 @@ const tools = [
     facts: ['This tool is still being built, so details can change.', 'No price has been set and no payment is taken.'] },
 ];
 
-const FREE = `${TRIAL.days} days free, no payment up front.`;
+const FREE = `${TRIAL.days} days free.`;
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost">${t.trial ? `<b class="free">${FREE}</b>` : ''}<span class="price">${t.trial ? 'Then ' : ''}<b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
 const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', setter: 'A calendar and a phone showing a booked appointment', video: 'A video being edited and captioned on a monitor' };
 const CANCEL = ['How do I cancel?', `Email ${CONTACT_EMAIL} before your next monthly charge. There is no cancellation fee, and it keeps working until the end of the month you paid for.`];
-const TRY = `You get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. No card and no payment up front. We set it up with you, and the days start with the first missed call your phone sends to your assistant. If you want to keep it, you pay then. If not, nothing is charged.`;
+const TRY = `You get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. The days start when you finish checkout, and we set it up with you. Cancel before the ${TRIAL.days} days are up and you pay nothing. If you keep it, you pay the setup fee and the first month when the free days end.`;
 const FAQ = {
   voicemail: [['What does the Voicemail Assistant do?', 'It answers calls your business misses, talks with the caller, takes the message and books a visit for you to confirm. You see the messages, bookings and call transcripts in a phone app.'],
     ['How does the free trial work?', TRY],
-    ['How much does it cost?', `Nothing for the first ${TRIAL.days} days. After that it is $79 a month plus a ${SETUP.say}. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each. The setup price is the one shown at checkout on the day you pay.`],
+    ['How much does it cost?', `Nothing for the first ${TRIAL.days} days. After that it is $79 a month plus a ${SETUP.say}. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each. You keep the setup price shown at checkout on the day you start.`],
     ['Do I keep my own phone number?', 'Yes. Your phone carrier forwards the calls you do not answer to your assistant. Your customers call the same number as always.'], CANCEL],
   monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. You type the mileage and your price, it fills in the details from the photos, and it writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
     ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has. The $499 setup covers one dealership location. Each extra location has its own setup fee.'],
@@ -125,7 +125,7 @@ const FAQ = {
     CANCEL, ['How do I reach USAPRE?', `Use the contact form on usapre.com or email ${CONTACT_EMAIL}. We reply by email.`]] };
 const qa = id => FAQ[id].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`)}</p></details>`).join('');
 const qaData = id => ({ '@type': 'FAQPage', mainEntity: FAQ[id].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const TERMS_NOTE = { voicemail: 'No card needed. Rather pay now? <a href="https://buy.stripe.com/bJefZj1zla08eQKaMTbII00" target="_blank" rel="noopener">Buy it online</a>. It renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>' };
+const TERMS_NOTE = { voicemail: 'Cancel before the ' + TRIAL.days + ' days are up and you pay nothing. <a href="terms.html#trial">Free trial terms</a>. Rather start on the paid plan now? <a href="https://buy.stripe.com/bJefZj1zla08eQKaMTbII00" target="_blank" rel="noopener">Buy it online</a>. It renews at $79 a month until you cancel. The setup fee is non-refundable. <a href="terms.html#paying">Terms and refunds</a>' };
 const href = t => t.trial || t.buy || `contact.html?tool=${t.id}#counter`;
 const pageHref = t => `${t.page}.html`;
 
@@ -210,30 +210,32 @@ $('ask').addEventListener('submit',async e=>{
 
 // The free trial page: who they are, then we set it up with them.
 const trial = `
-<section class="band counter" id="counter"><div class="wrap"><div><h1>Try it free for ${TRIAL.days} days.</h1><p>Voicemail Assistant answers the calls you miss, takes the message and books the visit. No card, no payment up front.</p>
-<ol class="next"><li><b>We set it up with you</b>Your services, your hours, your own number.</li><li><b>You talk to it first</b>Hear how it handles a customer before they do.</li><li><b>Your ${TRIAL.days} days start</b>With the first missed call your phone sends to it. Up to ${TRIAL.minutes} minutes of calls.</li><li><b>Keep it or don't</b>Not for you? You pay nothing. To keep it, it's $79 a month ${SETUP.html}</li></ol></div>
+<section class="band counter" id="counter"><div class="wrap"><div><h1>Try it free for ${TRIAL.days} days.</h1><p>Voicemail Assistant answers the calls you miss, takes the message and books the visit.</p>
+<ol class="next"><li><b>Start your trial</b>Fill this in and finish at checkout. Your ${TRIAL.days} days start then, with up to ${TRIAL.minutes} minutes of calls.</li><li><b>We set it up with you</b>Your services, your hours, your own number.</li><li><b>You talk to it first</b>Hear how it handles a customer before they do.</li><li><b>Keep it or don't</b>Cancel before the ${TRIAL.days} days are up and you pay nothing. Keep it and it's $79 a month ${SETUP.html}</li></ol></div>
 <form id="ask"><div class="pair"><label for="first">First name<input id="first" autocomplete="given-name" required></label><label for="last">Last name<input id="last" autocomplete="family-name" required></label></div>
 <label for="biz">Business name<input id="biz" autocomplete="organization" required></label>
 <label for="tel">Phone your customers call<input id="tel" type="tel" autocomplete="tel" required></label>
 <label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
-<button class="btn" type="submit">Start my free trial</button><p id="note" role="status">We'll call or email you to set it up. By starting, you agree to our <a href="terms.html#trial">terms</a>.</p></form>
+<button class="btn" type="submit">Start my free trial</button><p id="note" role="status">Next is checkout, then we call or email you to set it up. By starting, you agree to our <a href="terms.html#trial">terms</a>.</p></form>
 </div></section>
 <script>{
 const to=${JSON.stringify(CONTACT_EMAIL)},$=i=>document.getElementById(i),f=$('ask'),v=i=>$(i).value.trim();
+// The same code goes in our email and on the checkout, so we can match the two. Nothing personal goes in the address.
+const code='trial-'+[...crypto.getRandomValues(new Uint8Array(6))].map(n=>n.toString(16).padStart(2,'0')).join(''),pay=${JSON.stringify(TRIAL_CHECKOUT)}+'?client_reference_id='+code;
 $('tel').addEventListener('input',()=>$('tel').setCustomValidity(''));
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   if(v('tel').replace(/\\D/g,'').length<10){$('tel').setCustomValidity('Type the whole number, with the area code.');$('tel').reportValidity();return}
-  const row={access_key:${JSON.stringify(FORM_KEY)},subject:'Free trial: '+v('biz'),from_name:'usapre.com',email:v('mail'),Tool:'Voicemail Assistant, ${TRIAL.days}-day free trial','First name':v('first'),'Last name':v('last'),Business:v('biz'),Phone:v('tel')};
+  const row={access_key:${JSON.stringify(FORM_KEY)},subject:'Free trial: '+v('biz'),from_name:'usapre.com',email:v('mail'),Tool:'Voicemail Assistant, ${TRIAL.days}-day free trial','First name':v('first'),'Last name':v('last'),Business:v('biz'),Phone:v('tel'),'Checkout code':code};
   const send=f.querySelector('[type=submit]'),stop=new AbortController(),late=setTimeout(()=>stop.abort(),20000);
   send.disabled=true;$('note').textContent='Sending...';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(row),signal:stop.signal});
     if(!r.ok||!(await r.json()).success)throw 0;
     document.dispatchEvent(new CustomEvent('asked',{detail:'voicemail_trial'}));
-    const h=document.createElement('h2'),p=document.createElement('p');h.textContent='Got it, '+v('first')+'.';h.tabIndex=-1;
-    p.textContent="We'll call or email you to set up your assistant for "+v('biz')+'. There is nothing to pay.';
-    f.replaceChildren(h,p);h.focus();
+    const h=document.createElement('h2'),p=document.createElement('p'),a=document.createElement('a');h.textContent='Almost done, '+v('first')+'.';h.tabIndex=-1;
+    p.textContent='Taking you to checkout to start your ${TRIAL.days} free days...';a.className='btn';a.href=pay;a.textContent='Go to checkout';
+    f.replaceChildren(h,p,a);h.focus();setTimeout(()=>{location.href=pay},700);
   }catch{$('note').textContent='That did not send. Please try again, or write to '+to+'.';send.disabled=false}
   clearTimeout(late);
 });
@@ -245,8 +247,8 @@ const product = t => `
 <div class="shot"><img src="img/tools/${t.id}.jpg" srcset="img/tools/${t.id}-600.webp 600w, img/tools/${t.id}-1200.webp 1200w" sizes="(max-width:800px) 100vw, 50vw" width="1200" height="1248" alt="${PIC[t.id]}" fetchpriority="high"></div>
 </div></section>
 <section class="band film t-${t.id}" id="video"><div class="wrap"><h2>${t.soon ? 'Watch how it is planned to work' : 'Watch how it works'}</h2>
-<div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=5" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=5" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=5" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
-<p class="vmsg" role="status"></p><p class="vlink"><a href="video/${t.id}.mp4?v=5">Video not playing? Open it by itself</a></p>
+<div class="screen"><video controls playsinline preload="none" width="1280" height="720" poster="video/${t.id}.jpg?v=6" aria-label="${t.name} example video"><source src="video/${t.id}.mp4?v=6" type="video/mp4"><track kind="captions" src="video/${t.id}.vtt?v=6" srclang="en" label="English"></video><button class="playbtn" type="button" hidden><span>Play video</span></button></div>
+<p class="vmsg" role="status"></p><p class="vlink"><a href="video/${t.id}.mp4?v=6">Video not playing? Open it by itself</a></p>
 <p>Example with made-up details.</p></div></section>
 <section class="band t-${t.id}" id="inside"><div class="wrap two"><div><h2>${t.soon ? 'What it will do' : t.service ? 'How it works' : 'What it does'}</h2><dl class="feat">${t.feats.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
 <div class="demo"><small>${t.demoNote || 'Example with made-up details'}</small>${t.demo}</div></div></section>
@@ -271,20 +273,20 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 
 mkdirSync('img', { recursive: true });
 const terms = `<section class="band"><div class="wrap legal"><h1>Terms of service</h1>
-<p>Last updated: December 25, 2026</p>
+<p>Last updated: December 26, 2026</p>
 <p>These terms cover what you buy or try from USAPRE (registered as USA Preservation LLC), and the call alert texts sent as part of the Voicemail Assistant. By paying or starting a free trial, you agree to them for yourself or for the business you are buying for.</p>
 <ul class="jump"><li><a href="#trial">Free trial</a></li><li><a href="#paying">Paying</a></li><li><a href="#cancel">Canceling</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#using">Using the tools</a></li><li><a href="#texts">Call alert texts</a></li></ul>
-<h2 id="trial">Free trial</h2><p>New Voicemail Assistant customers get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. We ask for no card and no payment up front. It is one free trial for each business.</p>
-<h3>When it starts</h3><p>The ${TRIAL.days} days start with the first missed call your phone sends to your assistant, or on another day we agree on with you.</p>
-<h3>When it ends</h3><p>It ends after ${TRIAL.days} days or when the ${TRIAL.minutes} minutes are used, whichever comes first. We never charge you by ourselves. To keep the assistant, you pay the setup fee and the first month at checkout, at the prices shown on the day you pay. If you don't pay, the assistant stops answering and you owe nothing.</p>
-<h3>If you don't keep it</h3><p>Turn off call forwarding on your phone, so the calls you miss go to your own voicemail again. The steps are in your app, and we can help.</p>
+<h2 id="trial">Free trial</h2><p>New Voicemail Assistant customers get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. You give a payment method at checkout, and nothing is charged that day. It is one free trial for each business.</p>
+<h3>When it starts</h3><p>The ${TRIAL.days} days start when you finish checkout. Checkout shows the date they end.</p>
+<h3>When it ends</h3><p>After ${TRIAL.days} days we charge your payment method for the setup fee and the first month, at the prices shown at checkout on the day you started. After that we charge the monthly price every month until you cancel. If you use all ${TRIAL.minutes} minutes early, we contact you about what to do next, and we don't charge you early without your OK.</p>
+<h3>If you don't want to keep it</h3><p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> before the ${TRIAL.days} days are up and you pay nothing. What counts is when you send the email. Then turn off call forwarding on your phone, so the calls you miss go to your own voicemail again. The steps are in your app, and we can help.</p>
 <h2 id="paying">Paying</h2>
 <div class="rates"><table><thead><tr><th scope="col">Tool</th><th scope="col">Setup, one time</th><th scope="col">Price</th></tr></thead><tbody>
 <tr><th scope="row">Voicemail Assistant</th><td>${SETUP.terms}</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
 <tr><th scope="row">Marketplace Car Lister</th><td>None for one person. $499 for a dealership (2 or more people). The $499 setup covers one dealership location. Each extra location has its own setup fee.</td><td>$19 a month for one person. For a dealership, the monthly total depends on how many reps you have, and we tell you the total before you pay.</td></tr>
 <tr><th scope="row">Website Redesigner, Marketing</th><td colspan="2">We give you a price in writing first. It says what is included, when you pay, and what happens if you cancel. Nothing starts until you say yes.</td></tr></tbody></table></div>
-<p>Setup and the first month are charged when you buy. Checkout shows the total before you pay. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
-<h3>Monthly plans renew by themselves</h3><p>We charge your card every month, starting from the day you buy, until you cancel. There is no long contract and no cancellation fee.</p>
+<p>Setup and the first month are charged when you buy, or when your free trial ends if you started with one. Checkout shows the amounts first. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
+<h3>Monthly plans renew by themselves</h3><p>We charge your payment method every month, starting from the day you buy or the day your free trial ends, until you cancel. There is no long contract and no cancellation fee.</p>
 <h3>If a payment fails</h3><p>We may pause your tool until the payment goes through.</p>
 <h3>If a price changes</h3><p>We email you at least 30 days before you pay a new monthly price, so you can cancel first.</p>
 <h2 id="cancel">Canceling</h2><p>Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> from the address you bought with and say you want to cancel. Do this before your next monthly charge. Your tool keeps working until the end of the month you already paid for, and you are not charged again.</p>
@@ -326,7 +328,7 @@ const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
-const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [t.trial && `${TRIAL.days}-day free trial with no payment up front, then`, PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][3] || PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
+const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [t.trial && `${TRIAL.days}-day free trial, then`, PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][3] || PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
 // [wall, floor] colors must match `look` in site-3d.js. Pictures in img/home are taken from the 3D itself (stills.py).
 const ROOM = { intro: ['#eef0ea', '#ccd5ca'], voicemail: ['#e3ebe2', '#b9cabb'], monster: ['#efe9dd', '#d3c5ab'], website: ['#e2eaec', '#b7c9ce'], marketing: ['#f1e5de', '#d9bcab'], setter: ['#e8ebdc', '#c4cba6'], video: ['#ebe6ea', '#c8bcc8'] };
 const HOME = {   // order, one line and the everyday problem for each tool
@@ -339,7 +341,7 @@ const HOME = {   // order, one line and the everyday problem for each tool
 const homeCost = { voicemail: `<span class="free">${FREE}</span> Then $79 a month ${SETUP.html}`, monster: '$19 a month per person' };
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
-const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}">${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${t.trial ? '<p class="fine">No card needed. <a href="terms.html#trial">Free trial terms</a></p>' : ''}${shot(t.id)}</div>`;
+const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}">${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${t.trial ? '<p class="fine">Cancel anytime. <a href="terms.html#trial">Free trial terms</a></p>' : ''}${shot(t.id)}</div>`;
 writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="preload" href="/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${readFileSync('home.css', 'utf8')}</style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
@@ -363,11 +365,11 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 </html>
 `);
 writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
-writeFileSync('free-trial.html', shell(`Voicemail Assistant Free Trial, ${TRIAL.days} Days | USAPRE`, `Let an assistant answer the calls your business misses, free for ${TRIAL.days} days. No card, no payment up front. We set it up with you.`, 'free-trial.html', trial));
+writeFileSync('free-trial.html', shell(`Voicemail Assistant Free Trial, ${TRIAL.days} Days | USAPRE`, `Let an assistant answer the calls your business misses, free for ${TRIAL.days} days. We set it up with you, and you keep your own number.`, 'free-trial.html', trial));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
   const ld = { '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.audience || t.who.replace(/^For /, '') }, provider: { '@id': SITE + '#org' }, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'img/tools/' + t.id + '.jpg' };
-  if (!t.soon && num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock', ...(t.trial && { description: `${TRIAL.days}-day free trial, no payment up front` }) };
+  if (!t.soon && num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock', ...(t.trial && { description: `${TRIAL.days}-day free trial` }) };
   writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', { '@context': 'https://schema.org', '@graph': [ORG, ld, qaData(t.id), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'USAPRE', item: SITE }, { '@type': 'ListItem', position: 2, name: t.name, item: SITE + pageHref(t) }] }] }));
 }
 for (const g of guides) {
