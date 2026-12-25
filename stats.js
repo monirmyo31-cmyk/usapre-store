@@ -40,6 +40,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return;
     if (/buy\.stripe\.com|gumroad\.com/.test(a.hostname)) send(/free/.test(a.pathname) ? 'free_sample_click' : 'buy_click', { from_page: page, link_url: a.origin + a.pathname });
+    else if (/\/free-trial/.test(a.pathname)) send('trial_click', { from_page: page });
     else if (/#counter$/.test(a.href)) send('ask_click', { from_page: page, tool: new URL(a.href).searchParams.get('tool') || 'any' });
     else if (a.protocol === 'mailto:') send('email_click', { from_page: page });
   });

@@ -1,3 +1,5 @@
+// Voicemail Assistant free trial. The phone system counts the same days and minutes (lib/trial.mjs in the voicemail-assistant project).
+export const TRIAL = { days: 10, minutes: 200 };
 // Voicemail Assistant setup fee. To end the sale: set SALE = false, change the setup fee back to $399 on the same Stripe payment link, then rebuild.
 export const SALE = true;
 export const SETUP = SALE ? {

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voicemail Assistant Free Trial, 10 Days | USAPRE</title>
+<meta name="description" content="Let an assistant answer the calls your business misses, free for 10 days. No card, no payment up front. We set it up with you.">
+<link rel="canonical" href="https://usapre.com/free-trial.html">
+<meta property="og:site_name" content="USAPRE"><meta property="og:title" content="Voicemail Assistant Free Trial, 10 Days | USAPRE"><meta property="og:description" content="Let an assistant answer the calls your business misses, free for 10 days. No card, no payment up front. We set it up with you."><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/free-trial.html"><meta property="og:image" content="https://usapre.com/video/voicemail.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Voicemail Assistant Free Trial, 10 Days | USAPRE"><meta name="twitter:description" content="Let an assistant answer the calls your business misses, free for 10 days. No card, no payment up front. We set it up with you."><meta name="twitter:image" content="https://usapre.com/video/voicemail.jpg">
+<link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
+<link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="store.css?v=25">
+<script src="stats.js?v=4" defer></script>
+</head>
+<body>
+<header class="sign"><div class="wrap"><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg?v=3" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"></a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
+<main>
+<section class="band counter" id="counter"><div class="wrap"><div><h1>Try it free for 10 days.</h1><p>Voicemail Assistant answers the calls you miss, takes the message and books the visit. No card, no payment up front.</p>
+<ol class="next"><li><b>We set it up with you</b>Your services, your hours, your own number.</li><li><b>You talk to it first</b>Hear how it handles a customer before they do.</li><li><b>Your 10 days start</b>With the first missed call your phone sends to it. Up to 200 minutes of calls.</li><li><b>Keep it or don't</b>Not for you? You pay nothing. To keep it, it's $79 a month + <s><span class="sr">Regular price </span>$399</s> <span class="sr">now </span>$199 one-time setup <em class="off">Limited time: 50% off, ends January 31</em></li></ol></div>
+<form id="ask"><div class="pair"><label for="first">First name<input id="first" autocomplete="given-name" required></label><label for="last">Last name<input id="last" autocomplete="family-name" required></label></div>
+<label for="biz">Business name<input id="biz" autocomplete="organization" required></label>
+<label for="tel">Phone your customers call<input id="tel" type="tel" autocomplete="tel" required></label>
+<label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
+<button class="btn" type="submit">Start my free trial</button><p id="note" role="status">We'll call or email you to set it up. By starting, you agree to our <a href="terms.html#trial">terms</a>.</p></form>
+</div></section>
+<script>{
+const to="support@usapre.com",$=i=>document.getElementById(i),f=$('ask'),v=i=>$(i).value.trim();
+$('tel').addEventListener('input',()=>$('tel').setCustomValidity(''));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(v('tel').replace(/\D/g,'').length<10){$('tel').setCustomValidity('Type the whole number, with the area code.');$('tel').reportValidity();return}
+  const row={access_key:"a52c77fd-1d8d-43bd-b6a0-152c8e2ed6d3",subject:'Free trial: '+v('biz'),from_name:'usapre.com',email:v('mail'),Tool:'Voicemail Assistant, 10-day free trial','First name':v('first'),'Last name':v('last'),Business:v('biz'),Phone:v('tel')};
+  const send=f.querySelector('[type=submit]'),stop=new AbortController(),late=setTimeout(()=>stop.abort(),20000);
+  send.disabled=true;$('note').textContent='Sending...';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(row),signal:stop.signal});
+    if(!r.ok||!(await r.json()).success)throw 0;
+    document.dispatchEvent(new CustomEvent('asked',{detail:'voicemail_trial'}));
+    const h=document.createElement('h2'),p=document.createElement('p');h.textContent='Got it, '+v('first')+'.';h.tabIndex=-1;
+    p.textContent="We'll call or email you to set up your assistant for "+v('biz')+'. There is nothing to pay.';
+    f.replaceChildren(h,p);h.focus();
+  }catch{$('note').textContent='That did not send. Please try again, or write to '+to+'.';send.disabled=false}
+  clearTimeout(late);
+});
+}</script></main>
+<footer><div class="wrap"><b>USAPRE</b><a class="mail" href="mailto:support@usapre.com">support@usapre.com</a><a href="voicemail-assistant.html">Voicemail Assistant</a><a href="appointment-setter.html">Appointment Setter</a><a href="marketplace-car-lister.html">Marketplace Car Lister</a><a href="website-redesigner.html">Website Redesigner</a><a href="marketing.html">Marketing</a><a href="video-editing-tool.html">Video Editing Tool</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span>&copy; 2026 USAPRE</span></div></footer>
+</body>
+</html>
