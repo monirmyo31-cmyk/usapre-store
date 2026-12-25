@@ -1,12 +1,13 @@
 // Builds the store pages. Edit the settings below, then run:  node build.mjs
 // "node build.mjs --release" fails while the contact address is missing.
 import { guides } from './guides.mjs';
+import { SETUP } from './deal.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 
 const CONTACT_EMAIL = 'support@usapre.com';   // where "Get it set up" requests go
 const FORM_KEY = 'a52c77fd-1d8d-43bd-b6a0-152c8e2ed6d3';   // public key of the form delivery service (sends the store form to CONTACT_EMAIL)
 const PRICE = {             // shown on the yellow sticker; '' = "Ask for a price"
-  voicemail: ['$79', '/month', '+ $399 one-time setup'],
+  voicemail: ['$79', '/month', SETUP.html, SETUP.text],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
   monster: ['$19', '/month per person', ''],
 };
@@ -23,7 +24,7 @@ const art = {
 };
 
 const tools = [
-  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', seoTitle: 'Missed Call Answering Service for Small Business | USAPRE', seoDesc: 'Voicemail Assistant answers the calls your business misses, takes the message and books the visit. Keep your number. $79 a month plus $399 setup.', who: 'For trades, repair shops and local service businesses',
+  { id: 'voicemail', name: 'Voicemail Assistant', page: 'voicemail-assistant', seoTitle: 'Missed Call Answering Service for Small Business | USAPRE', seoDesc: `Voicemail Assistant answers the calls your business misses, takes the message and books the visit. Keep your number. $79 a month plus ${SETUP.short}.`, who: 'For trades, repair shops and local service businesses',
     short: 'Answers the calls you miss, takes the message and books the visit.',
     lead: "When you can't pick up, an assistant answers for your business, helps the caller and passes you the details.",
     status: 'Pay online now. Then we set it up with you, one business at a time. You keep your own number.', cta: 'Buy now', buy: 'https://buy.stripe.com/bJefZj1zla08eQKaMTbII00', job: "I miss calls while I'm working",
@@ -97,7 +98,7 @@ const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', mons
 const CANCEL = ['How do I cancel?', `Email ${CONTACT_EMAIL} before your next monthly charge. There is no cancellation fee, and it keeps working until the end of the month you paid for.`];
 const FAQ = {
   voicemail: [['What does the Voicemail Assistant do?', 'It answers calls your business misses, talks with the caller, takes the message and books a visit for you to confirm. You see the messages, bookings and call transcripts in a phone app.'],
-    ['How much does it cost?', '$79 a month plus a $399 one-time setup fee. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each.'],
+    ['How much does it cost?', `$79 a month plus a ${SETUP.say}. The month includes 200 minutes of answered calls, and extra minutes are 35 cents each.`],
     ['Do I keep my own phone number?', 'Yes. Your phone carrier forwards the calls you do not answer to your assistant. Your customers call the same number as always.'], CANCEL],
   monster: [['What does Marketplace Car Lister do?', 'It turns photos of a car into a ready-to-post ad. You type the mileage and your price, it fills in the details from the photos, and it writes the ad for Facebook Marketplace, Craigslist, Instagram and more.'],
     ['How much does it cost?', '$19 a month for one person, with no setup fee. A dealership with 2 or more people pays a $499 one-time setup fee plus a monthly total based on how many reps it has. The $499 setup covers one dealership location. Each extra location has its own setup fee.'],
@@ -115,7 +116,7 @@ const FAQ = {
   video: [['What will the Video Editing Tool do?', 'You upload a raw video and get it back edited, captioned and ready to post.'],
     ['Can I buy it now?', 'Not yet. It is still being built. Ask us to tell you when it is ready, and you pay nothing now.']],
   home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls and Marketplace Car Lister writes car ads. We also redesign websites and help with marketing.'],
-    ['How much do the tools cost?', 'Voicemail Assistant is $79 a month plus $399 one-time setup. Marketplace Car Lister is $19 a month for one person. Websites and marketing are priced for each business before any work starts.'],
+    ['How much do the tools cost?', `Voicemail Assistant is $79 a month plus a ${SETUP.say}. Marketplace Car Lister is $19 a month for one person. Websites and marketing are priced for each business before any work starts.`],
     ['Can the Voicemail Assistant use my phone number?', 'Yes. You keep your own number. Your phone carrier forwards the calls you do not answer to your assistant.'],
     CANCEL, ['How do I reach USAPRE?', `Use the contact form on usapre.com or email ${CONTACT_EMAIL}. We reply by email.`]] };
 const qa = id => FAQ[id].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`)}</p></details>`).join('');
@@ -141,7 +142,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=22">
+<link rel="stylesheet" href="store.css?v=23">
 <script src="stats.js?v=3" defer></script>
 </head>
 <body>
@@ -235,12 +236,12 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 
 mkdirSync('img', { recursive: true });
 const terms = `<section class="band"><div class="wrap legal"><h1>Terms of service</h1>
-<p>Last updated: December 23, 2026</p>
+<p>Last updated: December 25, 2026</p>
 <p>These terms cover what you buy from USAPRE (registered as USA Preservation LLC), and the call alert texts sent as part of the Voicemail Assistant. By paying, you agree to them for yourself or for the business you are buying for.</p>
 <ul class="jump"><li><a href="#paying">Paying</a></li><li><a href="#cancel">Canceling</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#using">Using the tools</a></li><li><a href="#texts">Call alert texts</a></li></ul>
 <h2 id="paying">Paying</h2>
 <div class="rates"><table><thead><tr><th scope="col">Tool</th><th scope="col">Setup, one time</th><th scope="col">Price</th></tr></thead><tbody>
-<tr><th scope="row">Voicemail Assistant</th><td>$399</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
+<tr><th scope="row">Voicemail Assistant</th><td>${SETUP.terms}</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
 <tr><th scope="row">Marketplace Car Lister</th><td>None for one person. $499 for a dealership (2 or more people). The $499 setup covers one dealership location. Each extra location has its own setup fee.</td><td>$19 a month for one person. For a dealership, the monthly total depends on how many reps you have, and we tell you the total before you pay.</td></tr>
 <tr><th scope="row">Website Redesigner, Marketing</th><td colspan="2">We give you a price in writing first. It says what is included, when you pay, and what happens if you cancel. Nothing starts until you say yes.</td></tr></tbody></table></div>
 <p>Setup and the first month are charged when you buy. Checkout shows the total before you pay. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
@@ -286,7 +287,7 @@ const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
-const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
+const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][3] || PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
 // [wall, floor] colors must match `look` in site-3d.js. Pictures in img/home are taken from the 3D itself (stills.py).
 const ROOM = { intro: ['#eef0ea', '#ccd5ca'], voicemail: ['#e3ebe2', '#b9cabb'], monster: ['#efe9dd', '#d3c5ab'], website: ['#e2eaec', '#b7c9ce'], marketing: ['#f1e5de', '#d9bcab'], setter: ['#e8ebdc', '#c4cba6'], video: ['#ebe6ea', '#c8bcc8'] };
 const HOME = {   // order, one line and the everyday problem for each tool
@@ -296,7 +297,7 @@ const HOME = {   // order, one line and the everyday problem for each tool
   marketing: ['Tell us what you sell and we help you get it in front of people.', 'We need more customers'],
   setter: ['Dials your leads for you and shows who it is while it rings.', 'I want to automate my dialing'],
   video: ['Upload your video and get it back edited, captioned and ready to post.', 'I need to hire someone to edit my videos'] };
-const homeCost = { voicemail: '$79 a month + $399 one-time setup', monster: '$19 a month per person' };
+const homeCost = { voicemail: '$79 a month ' + SETUP.html, monster: '$19 a month per person' };
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
 const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${TERMS_NOTE[t.id] ? `<p class="fine">${TERMS_NOTE[t.id]}</p>` : ''}${shot(t.id)}</div>`;

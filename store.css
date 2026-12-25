@@ -80,3 +80,4 @@ footer b{color:#fff;font-weight:800;font-size:1.15rem;flex-basis:100%}footer a{m
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .logo{display:inline-flex;align-items:center;gap:13px;height:36px}.logo img{width:auto;flex:none}.logo .u{height:84px}.logo .n{height:15px}.logo .flag{height:14px;border-radius:2px;box-shadow:0 0 0 1px #10231c1f}@media(max-width:800px){.logo{gap:10px}.logo .u{height:64px}.logo .n{height:12px}.logo .flag{height:11px}}@media(max-width:360px){.logo{gap:7px}.logo .u{height:54px}}
+.cost s{opacity:.62;font-weight:600}.cost .off{font-style:normal;color:#a3261b;white-space:nowrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
