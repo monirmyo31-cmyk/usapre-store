@@ -142,7 +142,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=23">
+<link rel="stylesheet" href="store.css?v=24">
 <script src="stats.js?v=3" defer></script>
 </head>
 <body>
