@@ -330,7 +330,9 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 <h2>More information</h2><p>Read our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p></div></section>`;
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
-const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 16;   // raise V when home.js changes
+const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 16,   // raise V when home.js changes
+  TALK = 1;
+const TRY_PAGE = 'hear-it-tv9h7mzq.html';
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
@@ -348,8 +350,8 @@ const homeCost = { voicemail: `<span class="free">${FREE}</span> Then $79 a mont
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
 const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}">${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${t.trial ? '<p class="fine">Cancel anytime. <a href="terms.html#trial">Free trial terms</a></p>' : ''}${shot(t.id)}</div>`;
-writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="preload" href="/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>${readFileSync('home.css', 'utf8')}</style>
+const homePage = tryIt => front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="preload" href="/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>${readFileSync('home.css', 'utf8')}${tryIt ? readFileSync('try/button.css', 'utf8') : ''}</style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
 <script src="stats.js?v=4" defer></script>
 <script>/* a dropped connection: ask for the page's script again, up to 8 times */function again(n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='home.js?v=${V}&r='+n;s.onerror=function(){n<8&&again(n+1)};document.head.append(s)},600*n)}</script>
@@ -357,7 +359,9 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 </head>
 <body>
 <header><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg?v=3" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="login" href="https://account.usapre.com/#login">Log in</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
-<main>
+${tryIt ? `<button id="try" type="button" aria-haspopup="dialog" title="Talk to our assistant"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>Try now</button>
+<script>{const b=document.getElementById('try'),get=()=>m||=import('./try/window.js?v=${TALK}').catch(e=>{m=0;throw e}),low=()=>b.classList.toggle('low',scrollY>(innerWidth<801?80:innerHeight*.5));let m;b.onpointerenter=b.onfocus=()=>{get().catch(()=>{})};b.onclick=()=>get().then(w=>w.open(b)).catch(()=>{location.href='contact.html#counter'});addEventListener('scroll',low,{passive:true});low()}</script>
+` : ''}<main>
 <section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"><div class="pane on" style="--room:${ROOM.intro[0]}"><h1>Tools that work while you work.</h1><p>Real tools for American businesses. They answer, book, post and sell.</p><div class="cta"><a class="go" href="#needs" data-go="1">See the tools</a></div>${shot('intro', true)}</div>${homeTools.map(paneOf).join('')}</div><script>{const e=document.querySelector('.pane');e.style.setProperty('--cut',e.firstElementChild.offsetTop+'px')}</script><i id="beam" aria-hidden="true"></i>
 <div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs">${homeTools.map(t => `<button type="button" aria-label="${t.name}">${t.name}</button>`).join('')}</div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
 <section id="needs"><h2>What do you need fixed?</h2><ul>${homeTools.map(t => `<li><button type="button">${HOME[t.id][1]}<span>${t.name}</span></button></li>`).join('')}</ul></section>
@@ -369,7 +373,9 @@ writeFileSync('index.html', front.slice(0, front.indexOf('<link rel="preload"'))
 <footer><b>USAPRE</b><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${homeTools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Screens show made-up examples.</span></footer>
 </body>
 </html>
-`);
+`;
+writeFileSync('index.html', homePage(false));
+writeFileSync(TRY_PAGE, homePage(true).replace('<title>', '<meta name="robots" content="noindex">\n<title>').replace(/<script src="stats\.js[^>]*><\/script>\n/, ''));
 writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
 writeFileSync('free-trial.html', shell(`Voicemail Assistant Free Trial, ${TRIAL.days} Days | USAPRE`, `Let an assistant answer the calls your business misses, free for ${TRIAL.days} days. We set it up with you, and you keep your own number.`, 'free-trial.html', trial));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
