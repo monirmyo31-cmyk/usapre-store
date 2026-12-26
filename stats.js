@@ -45,6 +45,7 @@
     else if (a.protocol === 'mailto:') send('email_click', { from_page: page });
   });
   document.addEventListener('asked', e => send('generate_lead', { tool: e.detail }));
+  document.addEventListener('tried', e => send('try_now', { step: e.detail }));
   let played = false;
   document.addEventListener('play', () => { if (!played) { played = true; send('video_play', { from_page: page }); } }, true);
 

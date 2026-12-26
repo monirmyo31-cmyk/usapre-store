@@ -147,7 +147,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="store.css?v=26">
-<script src="stats.js?v=4" defer></script>
+<script src="stats.js?v=5" defer></script>
 </head>
 <body>
 <header class="sign"><div class="wrap"><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg?v=3" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"></a><nav aria-label="Main"><a href="index.html">All tools</a><a href="contact.html#buying">How buying works</a><a class="login" href="https://account.usapre.com/#login">Log in</a><a class="help" href="contact.html#counter">Talk to us</a></nav></div></header>
@@ -268,7 +268,8 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 <p>There is no password. We email you a code each time you log in. Your browser keeps one cookie that remembers you are logged in, for up to 60 days, and a short-lived one while you type your code. They are not used for advertising, and we do not use visitor statistics on the account pages. We also count tries from an internet address for up to a day, to stop break-ins.</p>
 <p>Other people see only your first name and your idea on the feature board, and only after we approve the idea. We email you about new tools and offers only if you ticked that box, and you can untick it any time in your account.</p>
 <p>You can delete your account yourself on your account page. That removes your details, ideas and votes right away. Our backup copies are erased within 30 days. Messages you sent us and records of what you paid are kept as our business and tax rules need.</p>
-<h2 id="stats">Visitor statistics and cookies</h2><p>We use Google Analytics to understand how people use this website. It uses cookies and collects your approximate location (such as country, region and city, worked out from your internet connection), your type of device and browser, the site or ad that sent you here, the pages you view and for how long, and the buttons you press. It does not collect your exact GPS location or what you type in our form.</p>
+<h2 id="talks">Talking with our assistant</h2><p>If you press "Try now" on this website and talk or type with our assistant, we save what you and the assistant say for up to 30 days, so we can answer you and make the assistant better. With it we save the country your browser's time zone points to and the buttons you press in that window. We don't save your IP address with it, and we don't keep a recording of your voice. If you talk out loud, our phone service provider carries your voice and turns it into text. If you ask us to get back to you, we use the details you give us for that. Please don't give the assistant card numbers or passwords.</p>
+<h2 id="stats">Visitor statistics and cookies</h2><p>We use Google Analytics to understand how people use this website. It uses cookies and collects your approximate location (such as country, region and city, worked out from your internet connection), your type of device and browser, the site or ad that sent you here, the pages you view and for how long, and the buttons you press. It does not collect your exact GPS location, what you type in our form or what you say to our assistant.</p>
 <p>Google processes this information for us. We keep Google's advertising features turned off. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. If you are in Europe, we ask before turning this on.</p>
 <p><span id="stats-now" role="status"></span></p><p><button class="btn" type="button" id="stats-switch" hidden>Turn them off</button></p>
 <h2>Purchases</h2><p>Online purchases are completed on our checkout provider's site, under that provider's own privacy policy.</p>
@@ -332,7 +333,6 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
 const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 16,   // raise V when home.js changes
   TALK = 3;
-const TRY_PAGE = 'hear-it-tv9h7mzq.html';
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
@@ -353,7 +353,7 @@ const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style
 const homePage = tryIt => front.slice(0, front.indexOf('<link rel="preload"')) + `<link rel="preload" href="/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${readFileSync('home.css', 'utf8')}${tryIt ? readFileSync('try/button.css', 'utf8') : ''}</style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
-<script src="stats.js?v=4" defer></script>
+<script src="stats.js?v=5" defer></script>
 <script>/* a dropped connection: ask for the page's script again, up to 8 times */function again(n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='home.js?v=${V}&r='+n;s.onerror=function(){n<8&&again(n+1)};document.head.append(s)},600*n)}</script>
 <script type="module" src="home.js?v=${V}" onerror="again(1)"></script>
 </head>
@@ -369,13 +369,12 @@ ${tryIt ? `<button id="try" type="button" aria-haspopup="dialog" title="Talk to 
 <section id="ask"><h2>Questions</h2><div>${qa('home')}</div></section>
 <section id="talk"><h2>Tell us about your business.</h2><a class="go" href="contact.html#counter">Talk to us</a></section>
 </main>
-<noscript><style>.stage{height:auto;min-height:0}#bar{display:none}#panes,.pane{position:relative;inset:auto}.pane{visibility:visible;padding-top:110px}.room img:not([src]){display:none}</style></noscript>
+<noscript><style>#try{display:none}.stage{height:auto;min-height:0}#bar{display:none}#panes,.pane{position:relative;inset:auto}.pane{visibility:visible;padding-top:110px}.room img:not([src]){display:none}</style></noscript>
 <footer><b>USAPRE</b><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>${homeTools.map(t => `<a href="${pageHref(t)}">${t.name}</a>`).join('')}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>Screens show made-up examples.</span></footer>
 </body>
 </html>
 `;
-writeFileSync('index.html', homePage(false));
-writeFileSync(TRY_PAGE, homePage(true).replace('<title>', '<meta name="robots" content="noindex">\n<title>').replace(/<script src="stats\.js[^>]*><\/script>\n/, ''));
+writeFileSync('index.html', homePage(true));
 writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
 writeFileSync('free-trial.html', shell(`Voicemail Assistant Free Trial, ${TRIAL.days} Days | USAPRE`, `Let an assistant answer the calls your business misses, free for ${TRIAL.days} days. We set it up with you, and you keep your own number.`, 'free-trial.html', trial));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
