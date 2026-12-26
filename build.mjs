@@ -331,7 +331,7 @@ const optin = `<section class="band"><div class="wrap legal"><h1>How business ow
 
 const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answers missed calls, an appointment setter for insurance agents, a Facebook Marketplace car lister, plus websites and marketing.';
 const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 16,   // raise V when home.js changes
-  TALK = 2;
+  TALK = 3;
 const TRY_PAGE = 'hear-it-tv9h7mzq.html';
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
 const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
