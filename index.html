@@ -15,8 +15,8 @@
 </style>
 <script>/* old links to the form still work */if(/^#(counter|buying)$/.test(location.hash))location.replace('contact.html'+location.search+location.hash)</script>
 <script src="stats.js?v=4" defer></script>
-<script>/* a dropped connection: ask for the page's script again, up to 8 times */function again(n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='home.js?v=15&r='+n;s.onerror=function(){n<8&&again(n+1)};document.head.append(s)},600*n)}</script>
-<script type="module" src="home.js?v=15" onerror="again(1)"></script>
+<script>/* a dropped connection: ask for the page's script again, up to 8 times */function again(n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src='home.js?v=16&r='+n;s.onerror=function(){n<8&&again(n+1)};document.head.append(s)},600*n)}</script>
+<script type="module" src="home.js?v=16" onerror="again(1)"></script>
 </head>
 <body>
 <header><a class="logo" href="index.html"><img class="u" src="img/usapre-u.svg?v=3" alt="" width="84" height="84"><img class="n" src="img/usapre-name.svg" alt="USAPRE" width="542" height="100"></a><nav aria-label="Main"><a href="#needs">What we fix</a><a href="#how">How it works</a><a class="talk" href="contact.html#counter">Talk to us</a></nav></header>
