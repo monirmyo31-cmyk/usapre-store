@@ -135,6 +135,11 @@ const SOCIAL = ['https://www.facebook.com/profile.php?id=61598185731571', 'https
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
 const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/logo.png', description: 'USAPRE makes tools for American businesses that answer missed calls and write car listings, and redesigns websites and runs marketing. Based in Strongsville, Ohio.', areaServed: 'US', sameAs: SOCIAL,
   address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
+// Chat apps show the picture on the very first share only when the page tells them its size.
+const SHARE_ALT = { 'img/usapre-share.jpg': 'USAPRE logo, tools that work while you work: a laptop, phones, screens and a car' };
+const pictureSize = file => { const b = readFileSync(file); let i = 2; while (i < b.length && !(b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1]))) i += 2 + b.readUInt16BE(i + 2);
+  return `<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="${b.readUInt16BE(i + 7)}"><meta property="og:image:height" content="${b.readUInt16BE(i + 5)}">${SHARE_ALT[file] ? `<meta property="og:image:alt" content="${SHARE_ALT[file]}">` : ''}`; };
+
 const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,7 +148,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="https://usapre.com/${path}">${GOOGLE_VERIFY ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ''}
-<meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">
+<meta property="og:site_name" content="USAPRE"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://usapre.com/${path}"><meta property="og:image" content="${SITE}${image}">${pictureSize(image)}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -335,7 +340,7 @@ const HOME_DESC = 'Business tools from USAPRE: a voicemail assistant that answer
 const HOME_TITLE = 'USAPRE | Missed Call Answering, Car Ads and Website Redesign for Business', V = 16,   // raise V when home.js changes
   TALK = 3;
 // The front page is The Light: one product per screen. home.js and home.css are built from USAPRE Concepts/src (site.js, site.css).
-const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/home.jpg',
+const front = shell(HOME_TITLE, HOME_DESC, '', '', 'img/usapre-share.jpg',
   { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'USAPRE', alternateName: 'usapre.com', url: SITE, publisher: { '@id': SITE + '#org' } }, qaData('home')] });
 const costText = t => t.soon ? 'Coming soon' : PRICE[t.id] ? [t.trial && `${TRIAL.days}-day free trial, then`, PRICE[t.id][0] + PRICE[t.id][1], PRICE[t.id][3] || PRICE[t.id][2]].filter(Boolean).join(' ') : 'Ask for a price';
 // [wall, floor] colors must match `look` in site-3d.js. Pictures in img/home are taken from the 3D itself (stills.py).
@@ -376,7 +381,7 @@ ${tryIt ? `<button id="try" type="button" aria-haspopup="dialog" title="Talk to 
 </html>
 `;
 writeFileSync('index.html', homePage(true));
-writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/home.jpg'));
+writeFileSync('contact.html', shell('Contact USAPRE | Ask about a tool', 'Tell USAPRE what you need: a missed-call assistant, a car lister, a better website or ads. We reply by email.', 'contact.html', contact, 'img/usapre-share.jpg'));
 writeFileSync('free-trial.html', shell(`Voicemail Assistant Free Trial, ${TRIAL.days} Days | USAPRE`, `Let an assistant answer the calls your business misses, free for ${TRIAL.days} days. We set it up with you, and you keep your own number.`, 'free-trial.html', trial));
 const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
