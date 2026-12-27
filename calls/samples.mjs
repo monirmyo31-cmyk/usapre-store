@@ -1,0 +1,37 @@
+// The sample calls on the front page. To swap one: replace the MP3 in calls/ (or point `file` at a new one),
+// change the words in `lines` to match, and set `secs`. `wave` is only the drawing: 64 bar heights, 8 to 100.
+// Made-up people and businesses only. Never put a real customer's call here.
+export const samples = [
+  { id: 'emergency', file: 'calls/emergency.mp3', title: "The ice machine is down", sub: "A diner needs help right now", secs: 44,
+    wave: '57 57 37 98 84 76 48 93 77 56 73 60 73 63 66 55 54 59 76 64 51 57 52 55 70 63 33 71 84 49 74 93 71 36 72 68 39 73 18 61 60 81 68 71 75 76 24 100 64 56 41 75 90 51 65 40 78 53 94 63 51 90 81 26',
+    lines: [
+      ["Assistant", "Hi Rachel, you've reached Lakeside Kitchen Repair. Mike is on a job right now and can't pick up. I'm his assistant. I can take a message, answer questions, or book a service visit. How can I help?"],
+      ["Caller", "Yes. This is Rosie's Diner on Harbor Lane. We have an ice machine that is down, and we need immediate service."],
+      ["Assistant", "Got it, I'll mark this urgent. What's the full street address for Rosie's Diner on Harbor Lane?"],
+      ["Caller", "480 Harbor Lane, Springfield, Ohio."],
+      ["Assistant", "Thanks, Rachel. I've marked it urgent and sent it to Mike with the address at 480 Harbor Lane. He'll call you back on this number to confirm."],
+      ["Caller", "Okay."],
+      ["Assistant", "Anything else I can help with?"],
+      ["Caller", "No, thank you."],
+      ["Assistant", "Bye, Rachel."],
+      ["Assistant", "This call was answered by a Voicemail Assistant. Get your own at usapre.com."],
+    ] },
+  { id: 'booking', file: 'calls/booking.mp3', title: "Can you come today?", sub: "The same diner picks a time", secs: 64,
+    wave: '62 51 89 82 74 81 58 65 78 66 51 51 79 87 77 72 56 68 65 45 96 64 78 60 83 14 100 73 82 53 90 67 62 71 85 43 79 37 82 84 77 84 77 65 64 50 61 58 52 67 94 88 75 41 71 74 66 62 69 65 82 57 87 48',
+    lines: [
+      ["Assistant", "Hi Rachel, you've reached Lakeside Kitchen Repair. Mike is on a job right now and can't pick up. I'm his assistant. Are you calling about the ice machine at Rosie's Diner?"],
+      ["Caller", "Yes."],
+      ["Assistant", "Let me check what's open today. Today, Tuesday, we have 11 to noon, or 1 to 2 in the afternoon. Which works better for you?"],
+      ["Caller", "You have nothing earlier?"],
+      ["Assistant", "The earliest I have today is 11 AM. Tomorrow has an earlier window, Wednesday from 8..."],
+      ["Caller", "Why 11 AM?"],
+      ["Assistant", "I don't know why the morning is full. That's just the openings the schedule shows right now. If you need earlier, I can take a message and Mike can see what he can do. Or the 8 to 9 AM window tomorrow is open."],
+      ["Caller", "Let's do 11 AM."],
+      ["Assistant", "Let me confirm before I book. That's today, Tuesday, from 11 AM to noon, at 480 Harbor Lane in Springfield, for the ice machine that's down at Rosie's Diner. Is that right?"],
+      ["Caller", "Yes. Please confirm and let me know."],
+      ["Assistant", "You're booked for today, Tuesday, at 11 AM, at 480 Harbor Lane, for the ice machine. Mike will confirm the visit. Anything else I can help with?"],
+      ["Caller", "No."],
+      ["Assistant", "Thanks, Rachel. Bye."],
+      ["Assistant", "This call was answered by a Voicemail Assistant. Get your own at usapre.com."],
+    ] },
+];
