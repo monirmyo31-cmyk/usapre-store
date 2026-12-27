@@ -46,8 +46,11 @@
   });
   document.addEventListener('asked', e => send('generate_lead', { tool: e.detail }));
   document.addEventListener('tried', e => send('try_now', { step: e.detail }));
-  let played = false;
-  document.addEventListener('play', () => { if (!played) { played = true; send('video_play', { from_page: page }); } }, true);
+  const played = new Set();
+  document.addEventListener('play', e => {
+    const call = e.target.dataset?.call, id = call || 'video'; if (played.has(id)) return; played.add(id);
+    if (call) send('sample_call_play', { from_page: page, call }); else send('video_play', { from_page: page });
+  }, true);
 
   // On/off switch on the privacy page.
   const sw = document.getElementById('stats-switch');
