@@ -10,26 +10,31 @@ const slug = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const lower = s => s[0].toLowerCase() + s.slice(1);
 
 // Packages shown without a price, with a "Talk to us" button. Take a name out to show its price from the list again.
-const PRICE_ON_REQUEST = ['Pro'];
+const PRICE_ON_REQUEST = [];
 const priced = p => !PRICE_ON_REQUEST.includes(p.name);
 
 const monthly = list.packages.filter(p => p.billing === 'monthly');
 const once = list.packages.find(p => p.billing === 'once');
 const extra = name => list.extras.find(e => e.name === name);
 const from = Math.min(...monthly.filter(priced).map(p => p.price_usd));
+// Said on the page only while every monthly package costs the same per video.
+const rates = [...new Set(monthly.filter(priced).map(p => p.price_usd / p.videos))];
+const EACH = rates.length === 1 ? usd(rates[0]) : '';
+const range = field => [...new Set(list.packages.map(p => p[field]))].sort((a, b) => a - b);
+const [days, rounds] = [range('first_version_days'), range('revision_rounds_per_video')];
 const most = Math.max(...monthly.map(p => p.videos));
 const costOf = p => !priced(p) ? 'ask us for the price' : `${usd(p.price_usd)}${p.billing === 'once' ? ' once' : ' a month'}`;
 
 export const START = usd(from);
 export const PAGE = 'creative-studio.html';
-export const START_LINE = `From ${START} a month`;
+export const START_LINE = EACH ? `${EACH} a video, from ${START} a month` : `From ${START} a month`;
 const ask = p => `contact.html?tool=video${p ? '&pick=' + slug(p) : ''}#counter`;
 
 export const FAQ = [
   ['Do we have to film anything new?', 'No. We work from the videos you already have, such as old posts, phone clips, ads and event footage. If a clip is too dark, shaky or short to use, we tell you before we start.'],
   ['What counts as one finished video?', `One idea, edited up to your package's length, with captions and original music. A different idea or a different edit is a new video.`],
-  ['How do changes work?', `Each video comes with revision rounds. One round is one combined list of changes, sent within 7 days of getting the video.${extra('Extra revision round') ? ` Another round is ${usd(extra('Extra revision round').price_usd)}.` : ''} If we made the mistake, we fix it free and it doesn't use a round.`],
-  ['When do I get my videos?', `The first version is ready in ${[...new Set(list.packages.map(p => p.first_version_days))].sort((a, b) => a - b).join(' to ')} days, depending on your package. The days start once we have your clips and you've picked an idea.`],
+  ['How do changes work?', `Each video comes with ${rounds.length > 1 ? 'revision rounds' : many(rounds[0], 'revision round')}. One round is one combined list of changes, sent within 7 days of getting the video.${extra('Extra revision round') ? ` Another round is ${usd(extra('Extra revision round').price_usd)}.` : ''} If we made the mistake, we fix it free and it doesn't use a round.`],
+  ['When do I get my videos?', `The first version is ready in ${days.join(' to ')} days${days.length > 1 ? ', depending on your package' : ''}. The days start once we have your clips and you've picked an idea. After that, monthly videos arrive in weekly batches.`],
   ['Do you use AI?', 'Yes, to go through your footage, find ideas and speed up the editing. A person checks every video before you see it, and nothing is posted without your OK.'],
   ['Do you post the videos for us?', 'No. You get the finished files, ready to post on your own accounts.'],
   ['Will the videos bring me more customers?', "Nobody can promise views or sales, and we don't either. You get more good videos to post without filming more."],
@@ -57,7 +62,7 @@ const demo = `<div class="remix"><figure class="was">${clip('video/monster.mp4?v
 <script>/* a clean picture until you press play, and one video at a time */document.querySelectorAll('.remix video').forEach((v,i,all)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Play: '+v.closest('figure').querySelector('figcaption b').textContent);v.controls=false;v.after(b);b.onclick=()=>v.play().catch(()=>{v.controls=true;b.remove()});v.addEventListener('play',()=>{v.controls=true;b.remove();all.forEach(o=>o!==v&&o.pause())})})</script>`;
 const SAMPLE = "A sample we made from USAPRE's own video. The car and the price are made up.";
 
-const plan = p => `<li><h3>${esc(p.name)}</h3><p class="amount">${priced(p) ? `<b>${usd(p.price_usd)}</b> a month` : '<b>Ask us</b> for the price'}</p><p class="count">${many(p.videos, 'video')} a month</p><ul><li>Up to ${p.max_seconds} seconds each</li><li>${many(p.revision_rounds_per_video, 'revision round')} per video</li><li>${p.formats_per_video === 1 ? '1 format' : `${p.formats_per_video} formats`} per video</li><li>First version in ${p.first_version_days} days</li>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${ask(p)}">${priced(p) ? `Choose ${esc(p.name)}` : 'Talk to us'}</a></li>`;
+const plan = p => `<li><h3>${esc(p.name)}</h3><p class="amount">${priced(p) ? `<b>${usd(p.price_usd)}</b> a month` : '<b>Ask us</b> for the price'}</p><p class="count">${many(p.videos, 'video')} a month</p><ul><li>Up to ${p.max_seconds} seconds each</li><li>${many(p.revision_rounds_per_video, 'revision round')} per video</li><li>${p.formats_per_video === 1 ? '1 format' : `${p.formats_per_video} formats`} per video</li><li>First videos in ${p.first_version_days} days</li>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul><a class="btn" href="${ask(p)}">${priced(p) ? `Choose ${esc(p.name)}` : 'Talk to us'}</a></li>`;
 
 export const main = qa => `
 <section class="board t-video"><div class="wrap prod">
@@ -69,7 +74,7 @@ export const main = qa => `
 <div><h3>Send what you have</h3><p>Old posts, phone clips, ads. Tell us what you want more of, such as visits, bookings or calls.</p></div>
 <div><h3>Pick an idea</h3><p>We go through your footage and send you ideas for each video. You choose the one you like.</p></div>
 <div><h3>Say yes, then post</h3><p>Watch it, ask for changes, or approve it. Nothing goes out without your OK.</p></div></div></div></section>
-<section class="band" id="packages"><div class="wrap"><h2>Pick how many videos you need</h2>
+<section class="band" id="packages"><div class="wrap"><h2>Pick how many videos you need</h2>${EACH ? `\n<p class="lead">Monthly videos are ${EACH} each. Bigger packages add more videos and more formats.</p>` : ''}
 ${once ? `<div class="first"><div><h3>${esc(once.name)}: one video for ${usd(once.price_usd)}</h3><p>Up to ${once.max_seconds} seconds, ${many(once.revision_rounds_per_video, 'revision round')}, first version in ${once.first_version_days} days. Subscribe within 14 days and we take the ${usd(once.price_usd)} off your first month.</p></div><a class="btn" href="${ask(once)}">Try one video</a></div>` : ''}
 <ul class="plans">${monthly.map(plan).join('')}</ul>
 <p class="made">Monthly packages renew until you cancel. Need more than ${most} videos a month? <a href="${ask()}">Ask for a custom price</a>.</p></div></section>

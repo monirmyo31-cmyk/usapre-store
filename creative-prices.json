@@ -3,9 +3,9 @@
     {
       "name": "Starter",
       "billing": "monthly",
-      "price_usd": 299,
-      "videos": 4,
-      "max_seconds": 30,
+      "price_usd": 250,
+      "videos": 5,
+      "max_seconds": 60,
       "revision_rounds_per_video": 1,
       "formats_per_video": 1,
       "first_version_days": 7,
@@ -14,10 +14,10 @@
     {
       "name": "Growth",
       "billing": "monthly",
-      "price_usd": 549,
-      "videos": 8,
-      "max_seconds": 45,
-      "revision_rounds_per_video": 2,
+      "price_usd": 500,
+      "videos": 10,
+      "max_seconds": 60,
+      "revision_rounds_per_video": 1,
       "formats_per_video": 2,
       "first_version_days": 7,
       "features": []
@@ -25,23 +25,23 @@
     {
       "name": "Pro",
       "billing": "monthly",
-      "price_usd": 1099,
-      "videos": 16,
+      "price_usd": 1500,
+      "videos": 30,
       "max_seconds": 60,
-      "revision_rounds_per_video": 2,
+      "revision_rounds_per_video": 1,
       "formats_per_video": 3,
-      "first_version_days": 5,
+      "first_version_days": 7,
       "features": []
     },
     {
       "name": "Agency Plus",
       "billing": "monthly",
-      "price_usd": 960,
-      "videos": 24,
+      "price_usd": 2500,
+      "videos": 50,
       "max_seconds": 60,
-      "revision_rounds_per_video": 2,
+      "revision_rounds_per_video": 1,
       "formats_per_video": 3,
-      "first_version_days": 5,
+      "first_version_days": 7,
       "features": []
     },
     {
@@ -60,17 +60,12 @@
     {
       "name": "Extra video",
       "unit": "video",
-      "price_usd": 85
+      "price_usd": 50
     },
     {
       "name": "Extra revision round",
       "unit": "round",
       "price_usd": 25
-    },
-    {
-      "name": "Extra length",
-      "unit": "15 seconds",
-      "price_usd": 20
     },
     {
       "name": "Extra format",
@@ -109,6 +104,7 @@
     "Our own mistakes are fixed free and never use up a round.",
     "Unused videos do not roll over to the next month.",
     "We need signed permission for all footage before we deliver.",
-    "Every video is one minute or less, including any extra length."
+    "Every video is one minute or less.",
+    "Monthly videos arrive in weekly batches, not all at once."
   ]
 }
