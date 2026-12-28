@@ -1,0 +1,114 @@
+{
+  "packages": [
+    {
+      "name": "Starter",
+      "billing": "monthly",
+      "price_usd": 299,
+      "videos": 4,
+      "max_seconds": 30,
+      "revision_rounds_per_video": 1,
+      "formats_per_video": 1,
+      "first_version_days": 7,
+      "features": []
+    },
+    {
+      "name": "Growth",
+      "billing": "monthly",
+      "price_usd": 549,
+      "videos": 8,
+      "max_seconds": 45,
+      "revision_rounds_per_video": 2,
+      "formats_per_video": 2,
+      "first_version_days": 7,
+      "features": []
+    },
+    {
+      "name": "Pro",
+      "billing": "monthly",
+      "price_usd": 1099,
+      "videos": 16,
+      "max_seconds": 60,
+      "revision_rounds_per_video": 2,
+      "formats_per_video": 3,
+      "first_version_days": 5,
+      "features": []
+    },
+    {
+      "name": "Agency Plus",
+      "billing": "monthly",
+      "price_usd": 960,
+      "videos": 24,
+      "max_seconds": 60,
+      "revision_rounds_per_video": 2,
+      "formats_per_video": 3,
+      "first_version_days": 5,
+      "features": []
+    },
+    {
+      "name": "First Remix",
+      "billing": "once",
+      "price_usd": 99,
+      "videos": 1,
+      "max_seconds": 30,
+      "revision_rounds_per_video": 1,
+      "formats_per_video": 1,
+      "first_version_days": 7,
+      "features": []
+    }
+  ],
+  "extras": [
+    {
+      "name": "Extra video",
+      "unit": "video",
+      "price_usd": 85
+    },
+    {
+      "name": "Extra revision round",
+      "unit": "round",
+      "price_usd": 25
+    },
+    {
+      "name": "Extra length",
+      "unit": "15 seconds",
+      "price_usd": 20
+    },
+    {
+      "name": "Extra format",
+      "unit": "format",
+      "price_usd": 15
+    },
+    {
+      "name": "Rush delivery, 24 hours",
+      "unit": "video",
+      "price_usd": 50
+    },
+    {
+      "name": "AI voiceover",
+      "unit": "video",
+      "price_usd": 20
+    }
+  ],
+  "included_in_all": [
+    "Creative concept",
+    "Editing and sound mix",
+    "Captions",
+    "Original music",
+    "Quality check",
+    "Final download"
+  ],
+  "not_included": [
+    "Filming",
+    "Ad spend",
+    "Posting to your accounts",
+    "Raw project files"
+  ],
+  "rules": [
+    "One revision round is one combined list of changes, sent within 7 days of receiving the video.",
+    "A new concept counts as a new video, not a revision.",
+    "Changing the format means the same video resized; a different edit is a new video.",
+    "Our own mistakes are fixed free and never use up a round.",
+    "Unused videos do not roll over to the next month.",
+    "We need signed permission for all footage before we deliver.",
+    "Every video is one minute or less, including any extra length."
+  ]
+}

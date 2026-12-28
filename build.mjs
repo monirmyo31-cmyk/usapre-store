@@ -2,6 +2,7 @@
 // "node build.mjs --release" fails while the contact address is missing.
 import { guides } from './guides.mjs';
 import { SETUP, TRIAL, TRIAL_CHECKOUT } from './deal.mjs';
+import * as studio from './creative.mjs';
 import { samples } from './calls/samples.mjs';
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 
@@ -11,6 +12,7 @@ const PRICE = {             // shown on the yellow sticker; '' = "Ask for a pric
   voicemail: ['$79', '/month', SETUP.html, SETUP.text],
   setter: ['$99', '/month per agent', '+ $499 one-time setup'],
   monster: ['$19', '/month per person', ''],
+  video: ['From ' + studio.START, '/month', ''],   // from creative-prices.json
 };
 
 const shadow = (y, r = 84) => `<ellipse cx="120" cy="${y}" rx="${r}" ry="8" fill="#b9c9e0"/>`;
@@ -82,21 +84,12 @@ const tools = [
     demo: `<div class="card"><i>Request</i><b>Ads for a repair shop</b><p>We want more calls from people who live near us.</p></div><div class="card"><b>Your ad plan</b><p>Ready for you to look over</p><div class="chips"><span class="on">Looks good</span><span>Change something</span></div></div>`,
     facts: ['There is no set price. It depends on what you want to run.', 'You know the price and your ad budget before you decide.', "Nobody can promise how many customers an ad will bring, and we don't either."] },
 
-  { id: 'video', name: 'Video Editing Tool', page: 'video-editing-tool', soon: true, seoTitle: 'Video Editing for Small Business, Coming Soon | USAPRE', seoDesc: 'Upload a raw video and get it back edited, captioned and ready to post. Coming soon. Ask us to tell you when it is ready.', who: 'For businesses and creators who post video',
-    short: 'Being built: upload your videos and get them back edited, captioned and ready to post.',
-    lead: 'You film it and upload it. The tool is being built to handle the editing, captions and subtitles.',
-    status: "Not on sale yet. Ask to be told when it's ready and you pay nothing now.", cta: "Tell me when it's ready", job: 'I film videos but never get them edited',
-    feats: [['Upload your video', 'Send the raw clip straight from your phone or computer.'],
-      ['Editing', 'Turn raw footage into a clean finished video.'],
-      ['Captions and subtitles', 'Words on screen, so people can follow with the sound off.'],
-      ['Ready to post', 'Get back a finished video that looks good for your audience.']],
-    demoNote: 'How it is planned to work', demo: `<div class="card"><b>1. Upload</b><p>Your raw video</p></div><div class="card"><b>2. Edit and caption</b><p>The tool does this part</p></div><div class="card"><b>3. Download</b><p>Your finished video, ready to post</p></div>`,
-    facts: ['This tool is still being built, so details can change.', 'No price has been set and no payment is taken.'] },
+  studio.TOOL,
 ];
 
 const FREE = `${TRIAL.days} days free.`;
 const price = t => t.soon ? '<span class="price soon">Coming soon</span>' : PRICE[t.id] ? `<div class="cost">${t.trial ? `<b class="free">${FREE}</b>` : ''}<span class="price">${t.trial ? 'Then ' : ''}<b>${PRICE[t.id][0]}</b>${PRICE[t.id][1]}</span>${PRICE[t.id][2] ? `<span class="fee">${PRICE[t.id][2]}</span>` : ''}</div>` : '<span class="price">Ask for a price</span>';
-const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', setter: 'A calendar and a phone showing a booked appointment', video: 'A video being edited and captioned on a monitor' };
+const PIC = { voicemail: 'Voicemail Assistant answering a call on a phone', monster: 'A white car in front of a phone showing its finished ad', website: 'A redesigned roofing website on a laptop', marketing: 'An ad for a local business on a standing screen', setter: 'A calendar and a phone showing a booked appointment', video: 'A business video being cut and captioned on a monitor' };
 const CANCEL = ['How do I cancel?', `Email ${CONTACT_EMAIL} before your next monthly charge. There is no cancellation fee, and it keeps working until the end of the month you paid for.`];
 const TRY = `You get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. The days start when you finish checkout, and we set it up with you. Cancel before the ${TRIAL.days} days are up and you pay nothing. If you keep it, you pay the setup fee and the first month when the free days end.`;
 const FAQ = {
@@ -118,11 +111,10 @@ const FAQ = {
   setter: [['What will Appointment Setter do?', 'It dials your list one lead at a time and shows who it is while it rings. You do the talking. If a lead calls back, the assistant answers and books a time.'],
     ['Can I buy it now?', 'Not yet. Ask us to tell you when it is ready, and you pay nothing now.'],
     ['Who is it for?', 'Insurance agents and agencies. You are responsible for your own licensing, calling permissions and company approvals.']],
-  video: [['What will the Video Editing Tool do?', 'You upload a raw video and get it back edited, captioned and ready to post.'],
-    ['Can I buy it now?', 'Not yet. It is still being built. Ask us to tell you when it is ready, and you pay nothing now.']],
-  home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls and Marketplace Car Lister writes car ads. We also redesign websites and help with marketing.'],
+  video: studio.FAQ,
+  home: [['What is USAPRE?', 'USAPRE makes tools for American businesses and is based in Strongsville, Ohio. Voicemail Assistant answers missed calls and Marketplace Car Lister writes car ads. Creative Studio turns videos you already have into new ones. We also redesign websites and help with marketing.'],
     ['Can I try the Voicemail Assistant for free?', `Yes. ${TRY}`],
-    ['How much do the tools cost?', `Voicemail Assistant is free for ${TRIAL.days} days, then $79 a month plus a ${SETUP.say}. Marketplace Car Lister is $19 a month for one person. Websites and marketing are priced for each business before any work starts.`],
+    ['How much do the tools cost?', `Voicemail Assistant is free for ${TRIAL.days} days, then $79 a month plus a ${SETUP.say}. Marketplace Car Lister is $19 a month for one person. ${studio.homeFaq} Websites and marketing are priced for each business before any work starts.`],
     ['Can the Voicemail Assistant use my phone number?', 'Yes. You keep your own number. Your phone carrier forwards the calls you do not answer to your assistant.'],
     CANCEL, ['How do I reach USAPRE?', `Use the contact form on usapre.com or email ${CONTACT_EMAIL}. We reply by email.`]] };
 const qa = id => FAQ[id].map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace(CONTACT_EMAIL, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`)}</p></details>`).join('');
@@ -134,7 +126,7 @@ const pageHref = t => `${t.page}.html`;
 const SITE = 'https://usapre.com/';
 const SOCIAL = ['https://www.facebook.com/profile.php?id=61598185731571', 'https://www.youtube.com/@usaprecom', 'https://www.linkedin.com/company/usaprecom'];   // add Instagram / YouTube here when they exist
 const GOOGLE_VERIFY = '';   // Google Search Console verification code, once the owner has one
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/logo.png', description: 'USAPRE makes tools for American businesses that answer missed calls and write car listings, and redesigns websites and runs marketing. Based in Strongsville, Ohio.', areaServed: 'US', sameAs: SOCIAL,
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: 'USAPRE', legalName: 'USA Preservation LLC', url: SITE, email: CONTACT_EMAIL, logo: SITE + 'img/logo.png', description: 'USAPRE makes tools for American businesses that answer missed calls and write car listings, makes new marketing videos from footage a business already has, redesigns websites and runs marketing. Based in Strongsville, Ohio.', areaServed: 'US', sameAs: SOCIAL,
   address: { '@type': 'PostalAddress', streetAddress: '17785 Whitney Road', addressLocality: 'Strongsville', addressRegion: 'OH', postalCode: '44136', addressCountry: 'US' } };
 // Chat apps show the picture on the very first share only when the page tells them its size.
 const SHARE_ALT = { 'img/usapre-share.jpg': 'USAPRE logo, tools that work while you work: a laptop, phones, screens and a car' };
@@ -153,7 +145,7 @@ const shell = (title, desc, path, main, image = 'video/voicemail.jpg', ld = null
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}${image}">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 <link rel="icon" href="/favicon.ico?u=2" sizes="48x48"><link rel="icon" href="/img/striped-u-96.png?u=2" sizes="96x96" type="image/png"><link rel="icon" href="/img/striped-u-192.png?u=2" sizes="192x192" type="image/png"><link rel="icon" href="/img/striped-u.svg?u=2" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/striped-u-180.png?u=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0f3d2e">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="store.css?v=26">
+<link rel="stylesheet" href="store.css?v=27">
 <script src="stats.js?v=6" defer></script>
 </head>
 <body>
@@ -178,6 +170,7 @@ const contact = `
 <label for="mail">Your email<input id="mail" type="email" autocomplete="email" required></label>
 <label for="biz">Your business<input id="biz" autocomplete="organization"></label>
 <label for="site" id="site-row" hidden>Your website now<input id="site" inputmode="url" autocomplete="url" placeholder="yourbusiness.com, or none yet"></label>
+${studio.formFields}
 <label for="msg"><span id="ask-what">What do you need it to do?</span><textarea id="msg"></textarea></label>
 <button class="btn" type="submit">Send</button><p id="note" role="status">This goes straight to us. We reply to your email.</p></form>
 </div></section>
@@ -186,8 +179,10 @@ const to=${JSON.stringify(CONTACT_EMAIL)},key=${JSON.stringify(FORM_KEY)},$=i=>d
 if(q&&[...$('tool').options].some(o=>o.value===q))$('tool').value=q;
 const whole=()=>document.querySelector('[name=plan]:checked').value==='team';
 const quote=()=>{if(!whole())return '$19 a month';const n=Number($('people').value);return Number.isInteger(n)&&n>=2&&n<=200?'$'+(n*1330/100).toLocaleString('en-US',{minimumFractionDigits:2}).replace('.00','')+' a month':''};
-const asks={website:'What do you want to change?',marketing:'What do you want to promote?'};
-const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('plans').hidden=$('tool').value!=='monster';$('site-row').hidden=$('tool').value!=='website';$('reps').hidden=!whole();document.querySelector('.teamout').textContent=quote()||($('people').value?'Type a number from 2 to 200.':'');document.querySelector('.setupfee').hidden=!quote()};
+const vid=()=>$('tool').value==='video';
+const asks={website:'What do you want to change?',marketing:'What do you want to promote?',video:'What do you want your videos to do?'};
+const plans=()=>{$('ask-what').textContent=asks[$('tool').value]||'What do you need it to do?';$('plans').hidden=$('tool').value!=='monster';$('site-row').hidden=$('tool').value!=='website';$('studio-row').hidden=!vid();$('own').required=vid();$('reps').hidden=!whole();document.querySelector('.teamout').textContent=quote()||($('people').value?'Type a number from 2 to 200.':'');document.querySelector('.setupfee').hidden=!quote()};
+if([...$('pick').options].some(o=>o.value===ask.get('pick')))$('pick').value=ask.get('pick');
 if(ask.get('plan')==='team')document.querySelector('[value=team]').checked=true;
 $('tool').addEventListener('change',plans);$('people').addEventListener('input',plans);document.querySelectorAll('[name=plan]').forEach(r=>r.addEventListener('change',plans));plans();
 $('ask').addEventListener('submit',async e=>{
@@ -198,6 +193,7 @@ $('ask').addEventListener('submit',async e=>{
   if(car){row.Plan=whole()?'Whole dealership, '+$('people').value+' reps':'One person';row.Price=quote()+(whole()?', plus $499 one-time setup':'')}
   row.Name=$('who').value;row.Business=$('biz').value||'none given';
   if($('tool').value==='website')row['Website now']=$('site').value||'none given';
+  if(vid()){row.Package=$('pick').selectedOptions[0].text;row['Their videos']=$('social').value||'none given';row['Owns the footage']=$('own').checked?'yes, confirmed':'no'}
   row.Message=$('msg').value||'none given';
   const send=$('ask').querySelector('[type=submit]'),stop=new AbortController(),late=setTimeout(()=>stop.abort(),20000);
   send.disabled=true;$('note').textContent='Sending...';
@@ -210,9 +206,10 @@ $('ask').addEventListener('submit',async e=>{
   clearTimeout(late);send.disabled=false;
 });
 }</script>
-<section class="band mist" id="buying"><div class="wrap"><h2>Two ways to buy</h2><div class="ways">
+<section class="band mist" id="buying"><div class="wrap"><h2>How buying works</h2><div class="ways">
 <div><h3>Have it set up for you</h3><p>Voicemail Assistant (${TRIAL.days} days free), Marketplace Car Lister</p><ol><li>Start your free trial, or tell us which tool you want and what your business does.</li><li>We set it up with your business details.</li><li>You try it first, then decide.</li></ol></div>
 <div><h3>Tell us what you want</h3><p>Website Redesigner, Marketing</p><ol><li>Contact us and tell us exactly what you want.</li><li>We give you a price.</li><li>If you say yes, we get to work.</li></ol></div>
+<div><h3>Pick a package</h3><p>Creative Studio</p><ol><li>Choose <a href="${studio.PAGE}#packages">how many videos</a> you need and show us your footage.</li><li>We check that we can use it and send you a payment link.</li><li>You pick the ideas and approve the videos.</li></ol></div>
 </div></div></section>`;
 
 // The free trial page: who they are, then we set it up with them.
@@ -271,6 +268,7 @@ const privacy = `<section class="band"><div class="wrap legal"><h1>Privacy polic
 <h2>How we use it</h2><p>We use this information only to pass your message or booking request to the business you called, and to send that business a text message about your call.</p>
 <h2>Text messages</h2><p>Text messages are sent only to the business owner about calls to their business. We do not sell or share phone numbers or text message opt-in data with third parties for marketing purposes.</p>
 <h2>Asking about a tool</h2><p>If you use the form on this site or email us, we use what you send to reply to you and set the tool up. A form delivery service passes the form to us by email. It keeps a copy for up to three years, and may record your IP address, browser and the page you sent it from.</p>
+<h2 id="footage">Videos you send us</h2><p>If you use Creative Studio, we keep the footage, brand details and comments you send so we can make your videos. We do not sell them or use them for another customer.</p>
 <h2 id="account">Your account</h2><p>If you create an account, we keep your first and last name, your email address, your business name if you add it, whether you want offers by email, the ideas and votes you send, and which of our tools you have. We use this to log you in, show you your tools, answer you and run the feature board. If you buy a tool, we look up your plan at our checkout provider using your email address. We never see your card number.</p>
 <p>There is no password. We email you a code each time you log in. Your browser keeps one cookie that remembers you are logged in, for up to 60 days, and a short-lived one while you type your code. They are not used for advertising, and we do not use visitor statistics on the account pages. We also count tries from an internet address for up to a day, to stop break-ins.</p>
 <p>Other people see only your first name and your idea on the feature board, and only after we approve the idea. We email you about new tools and offers only if you ticked that box, and you can untick it any time in your account.</p>
@@ -287,7 +285,7 @@ mkdirSync('img', { recursive: true });
 const terms = `<section class="band"><div class="wrap legal"><h1>Terms of service</h1>
 <p>Last updated: December 26, 2026</p>
 <p>These terms cover what you buy or try from USAPRE (registered as USA Preservation LLC), and the call alert texts sent as part of the Voicemail Assistant. By paying or starting a free trial, you agree to them for yourself or for the business you are buying for.</p>
-<ul class="jump"><li><a href="#trial">Free trial</a></li><li><a href="#paying">Paying</a></li><li><a href="#cancel">Canceling</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#using">Using the tools</a></li><li><a href="#texts">Call alert texts</a></li></ul>
+<ul class="jump"><li><a href="#trial">Free trial</a></li><li><a href="#paying">Paying</a></li><li><a href="#cancel">Canceling</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#using">Using the tools</a></li><li><a href="#studio">Creative Studio</a></li><li><a href="#texts">Call alert texts</a></li></ul>
 <h2 id="trial">Free trial</h2><p>New Voicemail Assistant customers get ${TRIAL.days} days free, with up to ${TRIAL.minutes} minutes of answered calls. You give a payment method at checkout, and nothing is charged that day. It is one free trial for each business.</p>
 <h3>When it starts</h3><p>The ${TRIAL.days} days start when you finish checkout. Checkout shows the date they end.</p>
 <h3>When it ends</h3><p>After ${TRIAL.days} days we charge your payment method for the setup fee and the first month, at the prices shown at checkout on the day you started. After that we charge the monthly price every month until you cancel. If you use all ${TRIAL.minutes} minutes early, we contact you about what to do next, and we don't charge you early without your OK.</p>
@@ -296,6 +294,7 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <div class="rates"><table><thead><tr><th scope="col">Tool</th><th scope="col">Setup, one time</th><th scope="col">Price</th></tr></thead><tbody>
 <tr><th scope="row">Voicemail Assistant</th><td>${SETUP.terms}</td><td>$79 a month, with 200 minutes of answered calls. Extra minutes are 35 cents each.</td></tr>
 <tr><th scope="row">Marketplace Car Lister</th><td>None for one person. $499 for a dealership (2 or more people). The $499 setup covers one dealership location. Each extra location has its own setup fee.</td><td>$19 a month for one person. For a dealership, the monthly total depends on how many reps you have, and we tell you the total before you pay.</td></tr>
+${studio.termsRow}
 <tr><th scope="row">Website Redesigner, Marketing</th><td colspan="2">We give you a price in writing first. It says what is included, when you pay, and what happens if you cancel. Nothing starts until you say yes.</td></tr></tbody></table></div>
 <p>Setup and the first month are charged when you buy, or when your free trial ends if you started with one. Checkout shows the amounts first. Tools marked "Coming soon" are not on sale, and we take no payment for them.</p>
 <h3>Monthly plans renew by themselves</h3><p>We charge your payment method every month, starting from the day you buy or the day your free trial ends, until you cancel. There is no long contract and no cancellation fee.</p>
@@ -318,6 +317,7 @@ const terms = `<section class="band"><div class="wrap legal"><h1>Terms of servic
 <h3>Turning off an account</h3><p>We can turn off an account used for fraud, spam, illegal calls or to harm others. If we close a tool for any other reason, we give you 30 days' notice and refund the time you paid for and did not get.</p>
 <h3>Limits</h3><p>The tools are provided as they are. As far as the law allows, we are not responsible for lost sales, lost calls or other indirect losses, and the most we owe you for a problem is what you paid us in the three months before it happened.</p>
 <h3>Law and changes</h3><p>The laws of Ohio apply to these terms. If we change them, we post the new version here and email customers on a monthly plan at least 30 days before it applies to them.</p>
+${studio.terms}
 <h2 id="texts">Call alert texts</h2><p>This part covers the call alert text messages sent by USAPRE (registered as USA Preservation LLC) as part of the Voicemail Assistant.</p>
 <h3>What the program is</h3><p>The program is called USAPRE Voicemail Assistant call alerts. Our phone assistant answers calls that a business owner misses. After a call, we text the owner the caller's name, phone number and message, or their booking request. We do not send marketing texts in this program.</p>
 <h3>Who gets the texts</h3><p>Only business owners who use the Voicemail Assistant and have agreed to get these texts on the cell number they gave us.</p>
@@ -352,8 +352,8 @@ const HOME = {   // order, one line and the everyday problem for each tool
   website: ['Got a good website? We make it better. Got a bad one? We fix it up.', 'My website needs an upgrade'],
   marketing: ['Tell us what you sell and we help you get it in front of people.', 'We need more customers'],
   setter: ['Dials your leads for you and shows who it is while it rings.', 'I want to automate my dialing'],
-  video: ['Upload your video and get it back edited, captioned and ready to post.', 'I need to hire someone to edit my videos'] };
-const homeCost = { voicemail: `<span class="free">${FREE}</span> Then $79 a month ${SETUP.html}`, monster: '$19 a month per person' };
+  video: ['Send us the videos you already have and get new ones, ready to post.', studio.TOOL.job] };
+const homeCost = { voicemail: `<span class="free">${FREE}</span> Then $79 a month ${SETUP.html}`, monster: '$19 a month per person', video: studio.START_LINE };
 const shot = (id, first) => { const set = [640, 1000, 1600].map(w => `img/home/${id}-${w}.webp ${w}w`).join(', '); return `<div class="room" style="--floor:${ROOM[id][1]}" aria-hidden="true"><img ${first ? `src="img/home/${id}-1000.webp" srcset="${set}" fetchpriority="high"` : `data-src="${set}"`} sizes="(max-width:800px) 100vw, 60vw" alt="" draggable="false"></div>`; };
 const homeTools = Object.keys(HOME).map(id => tools.find(t => t.id === id));
 const paneOf = t => `<div class="pane" role="group" aria-label="${t.name}" style="--room:${ROOM[t.id][0]}"><h2>${t.name}</h2><p>${HOME[t.id][0]}</p><b class="cost">${homeCost[t.id] || (t.soon ? 'Coming soon' : 'Ask for a price')}</b><div class="cta"><a class="go" href="${href(t)}">${t.cta}</a><a class="more" href="${pageHref(t)}">See how it works</a></div>${t.trial ? '<p class="fine">Cancel anytime. <a href="terms.html#trial">Free trial terms</a></p>' : ''}${shot(t.id)}</div>`;
@@ -379,6 +379,7 @@ ${tryIt ? `<button id="try" type="button" aria-haspopup="dialog" title="Talk to 
 <section id="top" class="stage" aria-roledescription="carousel" aria-label="Our tools"><canvas id="gl" aria-hidden="true"></canvas><div id="panes"><div class="pane on" style="--room:${ROOM.intro[0]}"><h1>We answer the calls you miss.</h1><p>Voicemail Assistant picks up when you can't, takes the message and books the visit.</p><b class="cost"><span class="free">${FREE}</span> Then $79 a month ${SETUP.plain}</b><div class="cta"><a class="go" href="${VM.trial}">${VM.cta}</a><button class="more" id="hear" type="button">Hear a sample call</button></div>${shot('intro', true)}</div>${homeTools.map(paneOf).join('')}</div><script>{const e=document.querySelector('.pane');e.style.setProperty('--cut',e.firstElementChild.offsetTop+'px')}</script><i id="beam" aria-hidden="true"></i>
 <div id="bar"><button id="prev" type="button" aria-label="Previous tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="tabs">${homeTools.map(t => `<button type="button" aria-label="${t.name}">${t.name}</button>`).join('')}</div><button id="next" type="button" aria-label="Next tool"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
 ${assistant}
+${studio.homeSection}
 <section id="needs"><h2>What do you need fixed?</h2><ul>${homeTools.map(t => `<li><button type="button">${HOME[t.id][1]}<span>${t.name}</span></button></li>`).join('')}</ul></section>
 <section id="how"><h2>We do the setup. You try it first.</h2><div class="steps"><div><h3>Tell us what you need</h3><p>Pick a tool, or just describe the problem.</p></div><div><h3>We set it up</h3><p>With your business name, your hours and your prices.</p></div><div><h3>You try it</h3><p>Test it yourself before your customers ever use it.</p></div></div></section>
 <section id="ask"><h2>Questions</h2><div>${qa('home')}</div></section>
@@ -396,7 +397,8 @@ const num = p => (p && p[0] ? p[0].replace(/\D/g, '') : null);
 for (const t of tools) {
   const ld = { '@type': 'Service', name: t.name, description: t.lead || t.short, audience: { '@type': 'Audience', audienceType: t.audience || t.who.replace(/^For /, '') }, provider: { '@id': SITE + '#org' }, areaServed: 'US', url: SITE + pageHref(t), image: SITE + 'img/tools/' + t.id + '.jpg' };
   if (!t.soon && num(PRICE[t.id])) ld.offers = { '@type': 'Offer', price: num(PRICE[t.id]), priceCurrency: 'USD', url: SITE + pageHref(t), availability: 'https://schema.org/InStock', ...(t.trial && { description: `${TRIAL.days}-day free trial` }) };
-  writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), product(t), 'video/' + t.id + '.jpg', { '@context': 'https://schema.org', '@graph': [ORG, ld, qaData(t.id), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'USAPRE', item: SITE }, { '@type': 'ListItem', position: 2, name: t.name, item: SITE + pageHref(t) }] }] }));
+  if (t === studio.TOOL) ld.offers = studio.OFFERS;
+  writeFileSync(pageHref(t), shell(t.seoTitle || `${t.name} ${t.who.replace(/^For /, 'for ')} | USAPRE`, t.seoDesc || `${t.short} ${t.who}.`, pageHref(t), t === studio.TOOL ? studio.main(qa('video')) : product(t), t === studio.TOOL ? 'img/tools/video.jpg' : 'video/' + t.id + '.jpg', { '@context': 'https://schema.org', '@graph': [ORG, ld, qaData(t.id), { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'USAPRE', item: SITE }, { '@type': 'ListItem', position: 2, name: t.name, item: SITE + pageHref(t) }] }] }));
 }
 for (const g of guides) {
   const t = tools.find(t => t.id === g.tool), ld = { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebPage', name: g.h1, description: g.desc, url: SITE + g.page, about: { '@type': 'Service', name: t.name, url: SITE + pageHref(t), provider: { '@id': SITE + '#org' } } }, { '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@type': 'BreadcrumbList', itemListElement: [['USAPRE', SITE], [t.name, SITE + pageHref(t)], [g.name, SITE + g.page]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }] };
@@ -411,6 +413,7 @@ writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.
 // Old address of the car tool, kept so links already sent out still work.
 writeFileSync('website-builder.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Website Redesigner | USAPRE</title><link rel="canonical" href="https://usapre.com/website-redesigner.html"><meta http-equiv="refresh" content="0; url=website-redesigner.html"><p><a href="website-redesigner.html">Website Redesigner</a></p></html>');
 writeFileSync('upload-monster.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Marketplace Car Lister | USAPRE</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=marketplace-car-lister.html"><p><a href="marketplace-car-lister.html">Marketplace Car Lister</a></p></html>');
+writeFileSync('video-editing-tool.html', `<!doctype html><html lang="en"><meta charset="utf-8"><title>Creative Studio | USAPRE</title><link rel="canonical" href="${SITE}${studio.PAGE}"><meta http-equiv="refresh" content="0; url=${studio.PAGE}"><p><a href="${studio.PAGE}">Creative Studio</a></p></html>`);
 writeFileSync('privacy.html', shell('Privacy policy | USAPRE', 'How USAPRE handles information.', 'privacy.html', privacy));
 writeFileSync('terms.html', shell('Terms of service | USAPRE', 'USAPRE terms: prices, monthly billing, how to cancel, refunds, and call alert texts.', 'terms.html', terms));
 writeFileSync('text-alerts.html', shell('Call alert text consent | USAPRE', 'How business owners agree to USAPRE call alert texts.', 'text-alerts.html', optin));
